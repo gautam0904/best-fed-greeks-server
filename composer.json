@@ -30,14 +30,23 @@
     },
     "require": {
         "php": ">=5.5.9",
-        "october/rain": "~1.0",
-        "october/system": "~1.0",
-        "october/backend": "~1.0",
-        "october/cms": "~1.0",
+        "october/rain": "1.0.476",
+        "october/system": "1.0.476",
+        "october/backend": "1.0.476",
+        "october/cms": "1.0.476",
         "laravel/framework": "5.5.*",
         "wikimedia/composer-merge-plugin": "dev-master",
         "kreait/firebase-php": "^4.35",
-        "barryvdh/laravel-cors": "^0.11.0"
+        "barryvdh/laravel-cors": "^0.11.0",
+        "symfony/css-selector": "^3.4",
+        "symfony/translation": "^3.4",
+        "symfony/debug": "^3.4",
+        "symfony/http-kernel": "^3.4",
+        "symfony/http-foundation": "^3.4",
+        "symfony/event-dispatcher": "^3.4",
+        "symfony/routing": "^3.4",
+        "symfony/finder": "^3.4",
+        "symfony/console": "^3.4"
     },
     "require-dev": {},
     "autoload-dev": {
