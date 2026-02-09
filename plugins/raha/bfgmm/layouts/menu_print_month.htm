@@ -1,0 +1,52 @@
+<html>
+    <head>
+    	<title>{{ title }} Menu for {{ house_name }}</title>
+        <style type="text/css" media="screen">
+            {{ css|raw }}
+        </style>
+    </head>
+    <body >
+		<table>
+			<thead>
+				<tr>
+					<th colspan="7" class="center">
+						{{ title }} Menu for {{ house_name }}
+					</th>
+				</tr>
+				<tr>
+					{% for header in headers %}
+						<th>{{ header }}</th>
+					{% endfor %}
+				</tr>
+			</thead>
+			<tbody>
+				<tr>
+					{% set dow = startDow %}
+					{% for day in days %}
+						{% if dow % 7 == 0  and not loop.last and not loop.first%}
+							</tr><tr>
+						{% endif %}
+
+						<td>
+							{{ day.display }}
+							{% if dishes_by_day[day.date] is defined %}
+								{% for dish in dishes_by_day[day.date]['dishes'] %}
+									<div>{{ dish.meal_type }}</div>
+									<div>{{ dish.name }}</div>
+								{% endfor %}
+							{% else %}
+								No meal dishes planned
+							{% endif %}
+						</td>
+
+						{% if loop.last %}
+							</tr>
+						{% endif %}
+
+						{% set dow = dow + 1 %}
+					{% endfor %}
+				</tr>
+			</tbody>
+		</table>
+    </body>
+</html>

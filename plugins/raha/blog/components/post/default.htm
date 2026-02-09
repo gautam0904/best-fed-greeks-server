@@ -1,0 +1,113 @@
+{% if render_category %}
+    {% component 'proBlogList' %}
+{% else %}
+    <div class="blog-post-body">
+        {% set content_parsed = parseBlogPost(post_item.content) %}
+
+        {% if content_parsed %}
+        <div class="grid-x blog-main-container">
+            <div class="cell small-12 large-10 large-offset-1">
+                <div class="grid-x grid-padding-x blog-post-list-container">
+                    <!--TESTING-->
+                    <section class="small-12 large-8 cell add-padding-md-up">
+                    <div class="grid-x post-content-container shadow">
+                        <div class="cell small-12 post-content">
+                            <h1 class="title">{{ post_item.title }}</h1>
+                            <h2 class="publication-info">
+                                By
+                                {{ author.first_name }} {{ author.last_name }} | {{ post_item.published_at|date('F d, Y') }}
+                            </h2>
+                            
+                            {% if post_item.featured_images[0]['path'] %}
+                                <div class="expanded grid-x featured-image-container">
+                                    <div class="small-12 cell">
+                                        <img class="featured-list-image" src="{{post_item.featured_images[0]['path']}}">
+                                    </div>
+                                </div>
+                            {% endif %}
+                            <div class="grid-x grid-padding-x">
+                                <div class="cell small-12 meta-content">
+                                    <div class="word-cloud-container">
+                                        {% if post_item.categories_id %}
+                                            Category:
+                                            {% for category in categories %}
+                                                {% if category.id == post_item.categories_id %}
+                                                    <a href="{{ parentPage|page({'filter': category.slug,'slug': null }) }}/" class="category-bubble">{{ category.name }}</a>
+                                                {% endif %}
+                                            {% endfor %}
+                                        {% endif %}
+                                        
+                                        {% if post_item.tags is not empty %}
+                                            | <!-- This line is the separator (pipe character)-->
+                                            Tags:
+                                            {% for tag in post_item.tags %}
+                                                <a href="{{ searchpage|page({'filter': 'tag','slug': tag.slug }) }}/" class="tag-bubble">{{ tag.name }}{% if not loop.last %}, {% endif %}</a>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <p class="excerpt">
+                                {% for content in content_parsed %}
+                                    {% if content.partial %}
+                                        {% partial content.partial %}
+                                    {% else %}
+                                        {{ content|raw }}
+                                    {% endif %}
+                                {% endfor %}
+                            </p>
+        
+                            <a class="blog-button button large" href="/resources">Back to Resources</a>
+                        </div>
+                    </div>
+                    </section>
+                    <div class="small-12 large-4 cell add-padding-md-up">
+                        <div class="grid-x">
+                            <div class="cell small-12 filters-container shadow">
+                                {% component 'searchForm' %}
+                                {% component 'proBlogArchive' %}
+                                {% component 'proBlogCategories' %}
+                                {% component 'proBlogTags' %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% endif %}
+    </div>
+
+    {% put scripts %}
+        <script type="text/javascript">
+        $(document).ready(function(){
+            $('pre code').each(function(){
+                $(this).parent().addClass('prettyprint');
+            });
+            prettyPrint();
+        });
+        </script>
+    {% endput %}
+
+    {% if embedly %}
+        {% put scripts %}
+            <script type="text/javascript">
+            $(document).ready(function(){
+              $('.blog-post-body a').each(function(){
+                if($(this).text() == 'embedly'){
+                    $(this).addClass('embedly');
+                    var w = $(this).parent().parent().width();
+                    $(this).embedly({
+                        key: '{{embedly}}',
+                        query: {
+                            maxwidth: w,
+                        },
+                    });
+                }
+              });
+            });
+            </script>
+        {% endput %}
+    {% endif %}
+{% endif %}

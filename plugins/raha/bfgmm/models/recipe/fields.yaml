@@ -1,0 +1,78 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+
+
+tabs:
+    fields:
+        name:
+            tab: Main Info
+            label: Recipe Name
+            description: The name of the recipe
+            span: left
+            required: true
+        
+        bfg_recipe_category:
+            tab: Main Info
+            label: Category
+            type: dropdown
+            placeholder: Pick a Category
+            span: right
+            required: true
+        serving_amount:
+            tab: Main Info
+            label: Serving Amount
+            type: number
+            placeholder: 0
+            default: 0
+            span: left
+        photo:
+            tab: Main Info
+            label: Add a Feature Photo
+            type: fileupload
+            mode: image
+            imageHeight: 300
+            span: right
+
+        public:
+            tab: Main Info
+            type: switch
+            label: Publicly Available On Website?
+        description:
+            tab: Main Info
+            label: Description
+            type: textarea
+
+        ingredients:
+            tab: Preparation Info
+            label: Ingredients
+            type: repeater
+            maxItems: 100
+            form:
+                fields:
+                    name:
+                        placeholder: Ingredient Name
+                        type: text
+                        span: full
+                    amount:
+                        placeholder: 0
+                        type: number
+                        span: left
+                    bfg_unit_of_measurement_id:
+                        type: dropdown
+                        placeholder: U.O.M
+                        span: right
+            # placeholder: Please fill out detailed instructions.
+            size: small
+            span: left
+
+        directions:
+            tab: Preparation Info
+            label: Directions
+            type: richeditor
+            toolbarButtons: bold|italic|formatOL
+            placeholder: Please fill out detailed instructions.
+            size: giant
+            span: right

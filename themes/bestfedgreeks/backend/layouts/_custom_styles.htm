@@ -1,0 +1,22 @@
+<?php
+    use Backend\Models\BrandSetting;
+    use Backend\Models\EditorSetting;
+    use Cms\Classes\Controller;
+
+    $controller = new Controller();
+    $theme = $controller->getTheme();
+    $backend_css_path = $theme->getPath($theme->getDirName() . '/assets/css/app_backend.css');
+
+    $css_backend_url = $controller->themeUrl('assets/css/app_backend.css?mtime=' . filemtime($backend_css_path));
+?>
+<link rel="stylesheet" href="<?=$css_backend_url?>"></link>
+<?php if (BrandSetting::isConfigured() || BrandSetting::isBaseConfigured()): ?>
+    <style>
+        <?= BrandSetting::renderCss() ?>
+    </style>
+<?php endif ?>
+<?php if (EditorSetting::isConfigured()): ?>
+    <style>
+        <?= EditorSetting::renderCss() ?>
+    </style>
+<?php endif ?>

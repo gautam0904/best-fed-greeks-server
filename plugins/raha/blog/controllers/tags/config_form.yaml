@@ -1,0 +1,18 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: Tags
+form: ~/plugins/raha/blog/models/tag/fields.yaml
+modelClass: RAHA\Blog\Models\Tag
+default-redirect: raha/blog/tags
+
+create:
+    title: raha.blog::lang.backend.tag.toolbar.create
+    redirect: raha/blog/tags/update/:id
+    redirectClose: raha/blog/tags
+
+update:
+    title: raha.blog::lang.backend.tag.toolbar.edit
+    redirect: raha/blog/tags
+    redirectClose: raha/blog/tags

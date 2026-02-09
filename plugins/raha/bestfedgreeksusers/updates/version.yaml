@@ -1,0 +1,66 @@
+1.0.1:
+    - First version
+    - add_core_schema.php
+1.0.2:
+    - Add meal plan repeats
+    - add_meal_plan_repeats.php
+1.0.3:
+    - Add house emails
+    - add_meal_plan_summary_emails.php
+1.0.4:
+    - Add meal plan sign ups option
+    - add_enable_meal_plan_signup.php
+1.0.5:
+    - Add option values
+    - add_option_values.php
+1.0.6:
+    - Add ratings
+    - add_ratings.php
+1.0.7:
+    - Technical support
+    - add_technical_support.php
+1.0.8:
+    - Add user diet preferences
+    - add_user_diet_preferences.php
+1.0.9:
+    - Add house chef to houses
+    - add_house_chef_to_houses.php
+1.0.10:
+    - Add test student login to house
+    - add_test_student_login_to_house.php
+1.1.0:
+    - Add extra fields to comments/meal ratings
+    - add_extra_fields_comments_ratings.php
+1.1.1:
+    - Add house chat messages
+    - add_house_chat_messages.php
+1.1.2:
+    - Add parent house so menus can be copied on approval
+    - add_parent_house_id_to_bfg_houses.php
+1.1.3:
+    - Add push notifications
+    - add_push_notifications.php
+2.0.0:
+    - Add meal plan time slot fields
+    - add_meal_plan_time_slot_fields.php
+2.0.1:
+    - Add key values table
+    - add_key_values.php
+2.0.2:
+    - Add live out student designation
+    - add_live_out_student_designation.php
+2.0.3:
+    - Add soft delete for houses
+    - add_soft_delete_fields_to_house.php
+3.0.0:
+    - Add public contacts table
+    - add_bfg_public_contacts.php
+3.0.1:
+    - Add work with us contacts
+    - add_bfg_work_with_us_contacts.php
+3.1.0:
+    - Add meal likes
+    - add_meal_likes.php
+3.1.1:
+    - Add house chat message interaction
+    - add_house_chat_message_interaction.php

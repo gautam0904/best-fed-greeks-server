@@ -1,0 +1,18 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: Categories
+form: ~/plugins/raha/blog/models/category/fields.yaml
+modelClass: RAHA\Blog\Models\Category
+default-redirect: raha/blog/categories
+
+create:
+    title: raha.blog::lang.backend.category.toolbar.create
+    redirect: raha/blog/categories/update/:id
+    redirectClose: raha/blog/categories
+
+update:
+    title: raha.blog::lang.backend.category.toolbar.edit
+    redirect: raha/blog/categories
+    redirectClose: raha/blog/categories

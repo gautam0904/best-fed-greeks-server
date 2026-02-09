@@ -1,0 +1,14 @@
+{% if blogTags is not empty%}
+    <aside class="blog-tags filter-list-container">
+        <h2 class="header">{{ 'Tags'|_ }}</h2>
+        <ul class="list">
+            {% for tag in blogTags %}
+                {% set postCount = tag.postCount %}
+                <li {% if tag.slug == blogCurrentTagSlug %}class="active"{% endif %}>
+                    <a href="{{ blogTagPage|page({'filter': 'tag', 'slug': tag.slug }) }}/">{{ tag.name }}</a> 
+                    <!--<span class="badge">{{ postCount }}</span>-->
+                </li>
+            {% endfor %}
+        </ul>
+    </aside>
+{% endif %}

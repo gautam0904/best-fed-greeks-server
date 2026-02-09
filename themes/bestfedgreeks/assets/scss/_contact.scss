@@ -1,0 +1,63 @@
+/**********************************
+* Project Name: Best Fed Greeks | Contact Page SCSS
+* Author: Kelvin Minter
+***********************************/
+
+.contact-cta {
+	color:white;
+	background: transparentize($primary-color, .45);	
+}
+
+.contact-form-tag {
+	padding-top: 2.5rem;
+	padding-bottom: 2.5rem;
+	background: url('../../assets/img/seamless-bg-1.jpg') repeat center center fixed;
+}
+
+.contact-container {
+	padding-top: 1.5rem;
+	padding-bottom: 1.5rem;
+
+	.contact-form {
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem;
+		color: $primary-color;
+		background-color: $white;
+        -webkit-box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.25);
+        -moz-box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.25);
+        box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.25);
+
+		label {
+			text-transform: uppercase;
+			line-height: 2.5rem;
+			margin: .85rem 0rem;
+		}
+
+		h1 {
+			color: $primary-color;
+			font-size: 2rem;
+			font-weight: bold;
+			padding: 1.5rem 0rem;
+			text-align: center;
+			text-transform: uppercase;
+
+			strong {
+				color: $swatch-3;
+			}
+		}
+
+		h3 {
+			text-transform: capitalize;
+		}
+
+		img {
+			width: 100%;
+			margin-bottom: 6rem;
+		}
+
+		input[type="text"], textarea {
+			background-color: transparentize(gray, .9);
+		}
+	}
+
+}

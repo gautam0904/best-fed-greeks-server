@@ -1,0 +1,261 @@
+/* General */
+label {
+	line-height: 1.6rem;
+}
+
+.grid-header {
+	background-color: #ff9e18;
+    color: white;
+    padding: 10px;
+}
+
+.grid-cell {
+	padding: 10px;
+}
+
+.no-top-margin {
+	margin-top: 0rem;
+}
+
+.cursor-pointer {
+	cursor:pointer;
+}
+
+.ui.checkbox .box, .ui.checkbox label {
+	margin-left: -20px;
+	font-weight: bold;
+	font-size: 1.1rem;
+	color: #2a3e51 !important;
+}
+
+.ui.toggle.checkbox > input[type=checkbox] {
+	cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 34px;
+    opacity: 0!important;
+    outline: 0;
+    z-index: 3;
+    width: 17px;
+    height: 17px;
+}
+
+.ui.checkbox input[type=checkbox], .ui.checkbox input[type=radio] {
+	cursor: pointer;
+    position: absolute;
+    top: 0;
+    left: 17px;
+    opacity: 0!important;
+    outline: 0;
+    z-index: 3;
+    width: 17px;
+    height: 17px;
+}
+
+.house-actions {
+	float:right;
+}
+
+.header {
+	background-color: #12284C;
+	color: white !important;
+	padding: 1.5em;
+	border-top-left-radius: .25em;
+	border-top-right-radius: .25em;
+}
+
+.green h4, .green i, .green span, span.green, h4.green {
+	color: #21ba45 !important;
+}
+
+.yellow h4, .yellow i, .yellow, span.yellow, h4.yellow {
+	color: #fbbd08!important;
+}
+
+.orange h4, .orange i, .orange, span.orange, h4.orange {
+	color: #f5b238 !important;
+}
+
+.red h4, .red i, .red span, span.red, h4.red {
+	color: red !important;
+}
+
+.blue h4, .blue i, .blue span, span.blue, h4.blue {
+	color: #2889f1 !important;
+}
+
+/* Menu Week Details Popup*/
+
+.by-day-status-list .day-status-date {
+	margin-bottom: 0px;
+}
+
+.by-day-status-list .item {
+	margin-bottom: 2em;
+}
+
+/*Other*/
+
+.checklist-check i {
+	font-size: 1.5em;
+}
+
+.edit-meal-service h3 {
+	margin-top: .6rem;
+	margin-bottom: .6rem;
+	color: #2a3e51 !important;
+}
+
+.edit-meal-service div.column:first-child {
+	background-color: #ff9e18;
+	color: white;
+}
+
+.edit-meal-service > .ui.grid.segment {
+	border-radius: 0px;
+}
+
+.ui .modal {
+    width: 60% !important;
+    height: 80% !important;
+    overflow-y: hidden;
+}
+
+.ui .modal .content .selection {
+	width: 50% !important;
+}
+
+.ui .house-settings-modal {
+    width: 90% !important;
+    height: 80% !important;
+    overflow-y: hidden;
+}
+
+
+.header-text {
+	margin-bottom: 1rem;
+}
+
+.generic-message-modal {
+    max-width: 25% !important;
+    max-height: 25% !important;
+}
+
+.message {
+	color: #666;
+	font-size: 1.25rem;
+}
+
+
+.meal-plan-status-overview h3 {
+	line-height: 2rem;
+}
+
+.meal-plan-status-overview b {
+	line-height: 2rem;
+}
+
+.meal-plan-summary-list h2{
+	font-size: 1.5rem;
+}
+
+/*************************
+EDIT HOUSE OPTIONS MODULE
+**************************/
+
+.parent-house-label {
+	width: 100%;
+}
+
+/****************
+HOUSE LIST MODULE
+*****************/
+
+.house-name {
+	font-size: 1.25rem;
+	font-weight: bold;
+	padding: 2rem 1rem 1rem;
+}
+
+.house-actions {
+	font-size: 1.25rem;
+	font-weight: bold;
+	padding: 1rem;
+	margin: 1rem;
+	background-color: #21ba45;
+	color: white;
+}
+
+.house-list-header {
+	font-size: 2rem;
+}
+
+.add-house-button {
+	font-size: 1.25rem;
+	margin: -1rem 0rem 1rem;
+	float: right;
+}
+
+/*****************
+HOUSE ROSTER MODAL
+******************/
+
+.day-status-date {
+	font-size: 1.25rem;
+	text-transform: capitalize;
+	padding: 1.5rem;
+}
+
+.roster-dietary-preference {
+	text-transform: capitalize !important;
+}
+
+
+.summary-section-container {
+	padding: 6rem;
+}
+
+.summary-section-title {
+	font-size: 2rem;
+	margin-bottom: 1rem;
+}
+
+.summary-meal-type {
+	font-size: 1.5rem;
+	color: green;
+}
+
+.summary-score {
+	font-size: 1.5rem;
+}
+
+.ui.button.details-button {
+	float: right;
+	margin: -1.5rem 0rem 2rem;
+}
+
+.clear-float {
+	clear: right;
+}
+
+.summary-requests-highlight {
+	font-size: 1.5rem;
+	color: green;
+}
+
+.chef-rating-score {
+	font-size: 1.5rem;
+}
+
+.chef-rating-summary-details {
+	font-size: 1.5rem;
+	color: green;
+}
+
+.meal-rating-item {
+	font-size: 1.5rem;;
+}
+
+.weekly-checklist>.ui.divided.list>.item{
+	padding: 1rem;
+}

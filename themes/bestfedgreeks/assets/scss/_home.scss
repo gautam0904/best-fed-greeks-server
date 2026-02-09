@@ -1,0 +1,69 @@
+/**********************************
+Project Name: RAHA Web Design V 2.0 | Home Page SCSS
+Author: Joaquin Minter
+Last Edit: 20161211
+Last Edit By: Joaquin Minter
+***********************************/
+
+.home-container {
+
+	.home-hero-image {
+	    background: url("../img/chinese-food-at-the-serving-line.jpg") no-repeat center center;    
+	    background-color: #cccccc;
+	    z-index: 0;
+	    padding: 2rem;
+	    h1 {
+	    	font-size: 2.5rem;
+	    	text-transform: capitalize;
+	    	display: inline;
+		    background-color: #FD8204;
+		    border-radius: $global-radius;
+		    padding: 0.5em 1em;
+		    line-height: 6rem;
+		    -webkit-box-decoration-break: clone;
+		    box-decoration-break: clone;
+		    color: #fefefe;
+	    
+		    @include breakpoint (small down) {
+		    	font-size: 1.5rem;
+		    	line-height: 4rem;
+		    }
+	    }
+	}
+
+	.section-title {
+		background-color: $primary-color;
+		color: $white;
+		text-align: center;
+		text-transform: capitalize;
+		font-size: 2rem;
+
+		h2 {
+			padding: 1.55rem;
+
+			strong {
+				font-weight: 900;
+			}
+		}
+
+	}
+
+	.home-section {
+		margin-top: 1.75rem;
+		margin-bottom: 2.25rem;
+
+		h1, h2, h3, h4, h5, h6 {
+			text-transform: capitalize;
+			font-weight: 700;
+			color: $primary-color;
+		}
+
+		ul {
+			li {
+				font-size: 1.3rem;
+				color: $secondary-color;
+			}
+		}
+	}
+
+}

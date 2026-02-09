@@ -1,0 +1,56 @@
+title = "Our Work"
+url = "/our-work/:page?"
+layout = "default"
+meta_title = "A Collection of Culinary Creations"
+meta_description = "This is a showcase of some of the meals that we have cooked for our chapters. We love what we do and are proud to show off some of our favorite meals"
+is_hidden = 0
+robot_index = "index"
+robot_follow = "follow"
+
+[showcaseItems portfolioItems]
+pageNumber = "{{ :page }}"
+itemsPerPage = 9
+noItemsMessage = "No items found"
+sortOrder = "sort_order asc"
+categoryPage = "portfolio-category"
+itemPage = "portfolio-item"
+
+[showcaseCategories portfolioCategories]
+slug = "{{ :slug }}"
+displayEmpty = 1
+categoryPage = "portfolio-category"
+==
+<!-- Breadcrumbs  -->
+
+<div class="row btw-breadcrumbs show-for-medium"> 
+
+    <div class="small-12 medium-6 columns">
+        <h2>OUR WORK</h2>
+    </div>
+
+    <div class="small-12 medium-6 columns end">
+        <nav aria-label="You are here:" role="navigation">
+          <ul class="breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><span class="show-for-sr">Current: </span> Our Work</li>
+          </ul>
+        </nav>
+    </div>
+
+</div>
+
+
+<div class="row portfolio-container">
+    <div class="small-12 medium-12 large-3 columns">
+        <h3>Our Culinary Showcase</h3>
+        <hr>    
+        <p>This is a showcase of some of the meals that we have cooked for our chapters. We love what we do and are proud to show off some of our favorite meals. If you are interested in what we do and would like to know more please contact us.</p>
+        <a href="/contact-us"><button class="button large expanded success"><strong>REQUEST MORE INFO</strong></button></a>
+    </br>
+    <!-- {% component 'portfolioCategories' %} -->
+    </div>
+    <div class="small-12 medium-12 large-9 columns">
+        {% component 'portfolioItems' %}
+    </div>
+    
+</div>

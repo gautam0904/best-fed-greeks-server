@@ -1,0 +1,20 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+
+  name:
+    label: raha.blog::lang.backend.category.fields.name
+    span: left
+
+  slug:
+    label: raha.blog::lang.backend.category.fields.slug
+    span: right
+    attributes:
+        data-input-preset: 'input[name="Category[name]"]'
+
+  # generate:
+  #   label: raha.blog::lang.createcategory.labels.generate
+  #   span: left
+  #   type: checkbox

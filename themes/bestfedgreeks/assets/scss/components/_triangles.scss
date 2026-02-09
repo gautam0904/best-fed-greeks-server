@@ -1,0 +1,28 @@
+.arrow-right {
+    width: 0px;
+    height: 0px;
+    border-top: 40px solid transparent;
+    border-bottom: 40px solid transparent;
+    border-left: 40px solid $white;
+    border-right: 40px solid transparent;
+    margin-top: 2.5rem;
+}
+
+.arrow-left {
+    width: 0px;
+    height: 0px;
+    border-top: 40px solid transparent;
+    border-bottom: 40px solid transparent;
+    border-left: 40px solid transparent;
+    border-right: 40px solid $white;
+    margin-top: 2.5rem;
+}
+
+.arrow-down {
+    width: 0px;
+    height: 0px;
+    border-top: 55px solid transparentize($primary-color, .45);
+    border-bottom: 55px solid transparent;
+    border-left: 55px solid transparent;
+    border-right: 55px solid transparent;
+}

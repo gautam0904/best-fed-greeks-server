@@ -1,0 +1,35 @@
+.menus-container {
+
+/** CTA | Homepage Only **/
+
+	.bfg-menus-cta {
+		color: $white;
+
+/** Sets the background responsive fixed image **/
+		background: url('../../assets/img/roasted-artichokes.jpg') no-repeat center center fixed; 
+		-webkit-background-size: cover;
+		-moz-background-size: cover;
+		-o-background-size: cover;
+		background-size: cover;
+		height: 100%;
+
+		.menus-article {
+			margin-top: 7rem;
+			background-color: rgba(0, 0, 0, .65);
+
+			h3 {
+				padding: 2rem 2rem 0rem 2rem;
+			}
+
+			p {
+				padding: 0rem 2rem;
+				font-weight: 200;
+				font-size: 1.2rem;
+			}
+
+			.menus-button {
+				padding: 0rem 2rem 2rem 2rem;
+			}
+		}
+	}
+}

@@ -1,0 +1,913 @@
+[08:12:13] Using gulpfile /var/www/html/rahawebdesign.com/themes/raha_v2/gulpfile.js
+[08:12:13] Starting 'watch'...
+[08:12:14] Finished 'watch' after 43 ms
+[21:58:59] Starting 'styles'...
+[21:59:04] Finished 'styles' after 5.8 s
+[22:08:18] Starting 'styles'...
+[22:08:18] Starting 'scripts'...
+[22:08:24] Finished 'scripts' after 5.89 s
+[22:08:25] Finished 'styles' after 7.6 s
+[23:04:01] Starting 'styles'...
+[23:04:01] 'styles' errored after 224 ms
+[23:04:01] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/app.scss
+Error: media query expression must begin with '('
+        on line 17 of assets/scss/app.scss
+>> @import 'components/submit-button'
+   ----------------------------------^
+
+Details:
+    formatted: Error: media query expression must begin with '('
+        on line 17 of assets/scss/app.scss
+>> @import 'components/submit-button'
+   ----------------------------------^
+
+    column: 35
+    line: 17
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/app.scss
+    status: 1
+    messageFormatted: assets/scss/app.scss
+Error: media query expression must begin with '('
+        on line 17 of assets/scss/app.scss
+>> @import 'components/submit-button'
+   ----------------------------------^
+
+    messageOriginal: media query expression must begin with '('
+    relativePath: assets/scss/app.scss
+[23:08:28] Starting 'styles'...
+[23:08:30] Finished 'styles' after 1.86 s
+[23:09:56] Starting 'styles'...
+[23:09:58] Finished 'styles' after 1.9 s
+[23:10:02] Starting 'styles'...
+[23:10:04] Finished 'styles' after 1.62 s
+[23:10:13] Starting 'styles'...
+[23:10:15] Finished 'styles' after 1.62 s
+[23:18:18] Starting 'styles'...
+[23:18:20] Finished 'styles' after 1.74 s
+[23:19:54] Starting 'styles'...
+[23:19:56] Finished 'styles' after 1.84 s
+[23:20:00] Starting 'styles'...
+[23:20:02] Finished 'styles' after 1.72 s
+[23:20:16] Starting 'styles'...
+[23:20:18] Finished 'styles' after 1.81 s
+[23:20:41] Starting 'styles'...
+[23:20:41] 'styles' errored after 248 ms
+[23:20:41] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/components/_submit-button.scss
+Error: argument `$amount` of `transparentize($color, $amount)` must be between 0 and 1
+
+       Backtrace:
+       	assets/scss/components/_submit-button.scss:2, in function `transparentize`
+       	assets/scss/components/_submit-button.scss:2
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($primary-color, 20%);
+   ------------------^
+
+Details:
+    formatted: Error: argument `$amount` of `transparentize($color, $amount)` must be between 0 and 1
+
+       Backtrace:
+       	assets/scss/components/_submit-button.scss:2, in function `transparentize`
+       	assets/scss/components/_submit-button.scss:2
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($primary-color, 20%);
+   ------------------^
+
+    column: 19
+    line: 2
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/components/_submit-button.scss
+    status: 1
+    messageFormatted: assets/scss/components/_submit-button.scss
+Error: argument `$amount` of `transparentize($color, $amount)` must be between 0 and 1
+
+       Backtrace:
+       	assets/scss/components/_submit-button.scss:2, in function `transparentize`
+       	assets/scss/components/_submit-button.scss:2
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($primary-color, 20%);
+   ------------------^
+
+    messageOriginal: argument `$amount` of `transparentize($color, $amount)` must be between 0 and 1
+
+Backtrace:
+	assets/scss/components/_submit-button.scss:2, in function `transparentize`
+	assets/scss/components/_submit-button.scss:2
+    relativePath: assets/scss/components/_submit-button.scss
+[23:21:07] Starting 'styles'...
+[23:21:08] Finished 'styles' after 1.84 s
+[23:21:34] Starting 'styles'...
+[23:21:35] 'styles' errored after 238 ms
+[23:21:35] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/components/_submit-button.scss
+Error: Undefined variable: "$seconday-color".
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($seconday-color, .4);
+   ---------------------------------^
+
+Details:
+    formatted: Error: Undefined variable: "$seconday-color".
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($seconday-color, .4);
+   ---------------------------------^
+
+    column: 34
+    line: 2
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/components/_submit-button.scss
+    status: 1
+    messageFormatted: assets/scss/components/_submit-button.scss
+Error: Undefined variable: "$seconday-color".
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($seconday-color, .4);
+   ---------------------------------^
+
+    messageOriginal: Undefined variable: "$seconday-color".
+    relativePath: assets/scss/components/_submit-button.scss
+[23:22:50] Starting 'styles'...
+[23:22:50] 'styles' errored after 220 ms
+[23:22:50] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/components/_submit-button.scss
+Error: Undefined variable: "$medium-grey".
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($medium-grey, .4);
+   ---------------------------------^
+
+Details:
+    formatted: Error: Undefined variable: "$medium-grey".
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($medium-grey, .4);
+   ---------------------------------^
+
+    column: 34
+    line: 2
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/components/_submit-button.scss
+    status: 1
+    messageFormatted: assets/scss/components/_submit-button.scss
+Error: Undefined variable: "$medium-grey".
+        on line 2 of assets/scss/components/_submit-button.scss
+>> 	background-color:transparentize($medium-grey, .4);
+   ---------------------------------^
+
+    messageOriginal: Undefined variable: "$medium-grey".
+    relativePath: assets/scss/components/_submit-button.scss
+[23:22:59] Starting 'styles'...
+[23:23:01] Finished 'styles' after 1.82 s
+[23:23:35] Starting 'styles'...
+[23:23:36] Finished 'styles' after 1.81 s
+[23:24:13] Starting 'styles'...
+[23:24:15] Finished 'styles' after 1.9 s
+[23:26:35] Starting 'styles'...
+[23:26:37] Finished 'styles' after 1.87 s
+[20:06:12] Starting 'styles'...
+[20:06:14] Finished 'styles' after 1.84 s
+[20:06:19] Starting 'styles'...
+[20:06:21] Finished 'styles' after 1.67 s
+[20:08:38] Starting 'styles'...
+[20:08:39] Finished 'styles' after 1.84 s
+[20:08:45] Starting 'styles'...
+[20:08:47] Finished 'styles' after 1.8 s
+[20:29:10] Starting 'styles'...
+[20:29:11] 'styles' errored after 588 ms
+[20:29:11] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 212
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:29:40] Starting 'styles'...
+[20:29:41] 'styles' errored after 563 ms
+[20:29:41] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 212
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:31:04] Starting 'styles'...
+[20:31:04] 'styles' errored after 551 ms
+[20:31:04] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 212
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:33:16] Starting 'styles'...
+[20:33:18] Finished 'styles' after 2.03 s
+[20:40:35] Starting 'styles'...
+[20:40:37] Finished 'styles' after 1.98 s
+[20:40:50] Starting 'styles'...
+[20:40:52] Finished 'styles' after 1.91 s
+[20:41:14] Starting 'styles'...
+[20:41:16] Finished 'styles' after 1.79 s
+[20:41:26] Starting 'styles'...
+[20:41:28] Finished 'styles' after 1.89 s
+[20:41:57] Starting 'styles'...
+[20:41:59] Finished 'styles' after 1.91 s
+[20:43:13] Starting 'styles'...
+[20:43:13] 'styles' errored after 186 ms
+[20:43:13] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: Invalid CSS after "	}": expected "}", was "?"
+        on line 162 of assets/scss/_header.scss
+>> 	}
+   --^
+
+Details:
+    formatted: Error: Invalid CSS after "	}": expected "}", was "?"
+        on line 162 of assets/scss/_header.scss
+>> 	}
+   --^
+
+    column: 3
+    line: 162
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: Invalid CSS after "	}": expected "}", was "?"
+        on line 162 of assets/scss/_header.scss
+>> 	}
+   --^
+
+    messageOriginal: Invalid CSS after "	}": expected "}", was "?"
+    relativePath: assets/scss/_header.scss
+[20:43:14] Starting 'styles'...
+[20:43:16] Finished 'styles' after 1.98 s
+[20:43:33] Starting 'styles'...
+[20:43:35] Finished 'styles' after 1.89 s
+[20:46:09] Starting 'styles'...
+[20:46:11] Finished 'styles' after 1.93 s
+[20:46:14] Starting 'styles'...
+[20:46:16] Finished 'styles' after 1.85 s
+[20:47:20] Starting 'styles'...
+[20:47:20] 'styles' errored after 571 ms
+[20:47:20] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    column: 1
+    line: 212
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .raha-header-background-color" on line 280 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:48:06] Starting 'styles'...
+[20:48:06] 'styles' errored after 551 ms
+[20:48:06] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 234 of assets/scss/_header.scss
+        on line 166 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 234 of assets/scss/_header.scss
+        on line 166 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    column: 1
+    line: 166
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 234 of assets/scss/_header.scss
+        on line 166 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .raha-header-background-color" on line 234 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:48:28] Starting 'styles'...
+[20:48:29] 'styles' errored after 555 ms
+[20:48:29] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 212
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+        on line 212 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 280 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:49:11] Starting 'styles'...
+[20:49:11] 'styles' errored after 547 ms
+[20:49:11] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 233 of assets/scss/_header.scss
+        on line 165 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 233 of assets/scss/_header.scss
+        on line 165 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 165
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 233 of assets/scss/_header.scss
+        on line 165 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 233 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:49:15] Starting 'styles'...
+[20:49:15] 'styles' errored after 559 ms
+[20:49:15] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 162
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 230 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:49:22] Starting 'styles'...
+[20:49:23] 'styles' errored after 571 ms
+[20:49:23] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    column: 1
+    line: 162
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:49:31] Starting 'styles'...
+[20:49:32] 'styles' errored after 574 ms
+[20:49:32] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    column: 1
+    line: 162
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+        on line 162 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .raha-header-background-color" on line 230 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:49:54] Starting 'styles'...
+[20:49:55] 'styles' errored after 583 ms
+[20:49:55] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 226 of assets/scss/_header.scss
+        on line 158 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 226 of assets/scss/_header.scss
+        on line 158 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 158
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 226 of assets/scss/_header.scss
+        on line 158 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 226 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:50:11] Starting 'styles'...
+[20:50:11] 'styles' errored after 550 ms
+[20:50:11] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    column: 1
+    line: 163
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .mesler-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .mesler-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .mesler-header-background-color" on line 231 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:50:28] Starting 'styles'...
+[20:50:28] 'styles' errored after 557 ms
+[20:50:28] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    column: 1
+    line: 163
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:50:34] Starting 'styles'...
+[20:50:34] 'styles' errored after 553 ms
+[20:50:34] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+Details:
+    formatted: Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    column: 1
+    line: 163
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_header.scss
+    status: 1
+    messageFormatted: assets/scss/_header.scss
+Error: You may not @extend an outer selector from within @media.
+       You may only @extend selectors within the same directive.
+       From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+        on line 163 of assets/scss/_header.scss
+>> .raha-header-background-color {
+   ^
+
+    messageOriginal: You may not @extend an outer selector from within @media.
+You may only @extend selectors within the same directive.
+From "@extend .raha-header-background-color" on line 231 of assets/scss/_header.scss
+
+    relativePath: assets/scss/_header.scss
+[20:51:09] Starting 'styles'...
+[20:51:11] Finished 'styles' after 1.96 s
+[20:40:41] Starting 'styles'...
+[20:40:41] 'styles' errored after 546 ms
+[20:40:41] Error in plugin 'gulp-sass'
+Message:
+    bower_components/foundation-sites/scss/util/_color.scss
+Error: argument `$color` of `red($color)` must be a color
+
+       Backtrace:
+       	bower_components/foundation-sites/scss/util/_color.scss:19, in function `red`
+       	bower_components/foundation-sites/scss/util/_color.scss:19, in function `color-luminance`
+       	bower_components/foundation-sites/scss/util/_color.scss:44, in function `color-contrast`
+       	bower_components/foundation-sites/scss/util/_color.scss:63, in function `color-pick-contrast`
+       	bower_components/foundation-sites/scss/components/_badge.scss:59, in mixin `foundation-badge`
+       	assets/scss/app.scss:28
+        on line 19 of bower_components/foundation-sites/scss/util/_color.scss
+>>   $rgba: red($color), green($color), blue($color);
+   ---------^
+
+Details:
+    formatted: Error: argument `$color` of `red($color)` must be a color
+
+       Backtrace:
+       	bower_components/foundation-sites/scss/util/_color.scss:19, in function `red`
+       	bower_components/foundation-sites/scss/util/_color.scss:19, in function `color-luminance`
+       	bower_components/foundation-sites/scss/util/_color.scss:44, in function `color-contrast`
+       	bower_components/foundation-sites/scss/util/_color.scss:63, in function `color-pick-contrast`
+       	bower_components/foundation-sites/scss/components/_badge.scss:59, in mixin `foundation-badge`
+       	assets/scss/app.scss:28
+        on line 19 of bower_components/foundation-sites/scss/util/_color.scss
+>>   $rgba: red($color), green($color), blue($color);
+   ---------^
+
+    column: 10
+    line: 19
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/bower_components/foundation-sites/scss/util/_color.scss
+    status: 1
+    messageFormatted: bower_components/foundation-sites/scss/util/_color.scss
+Error: argument `$color` of `red($color)` must be a color
+
+       Backtrace:
+       	bower_components/foundation-sites/scss/util/_color.scss:19, in function `red`
+       	bower_components/foundation-sites/scss/util/_color.scss:19, in function `color-luminance`
+       	bower_components/foundation-sites/scss/util/_color.scss:44, in function `color-contrast`
+       	bower_components/foundation-sites/scss/util/_color.scss:63, in function `color-pick-contrast`
+       	bower_components/foundation-sites/scss/components/_badge.scss:59, in mixin `foundation-badge`
+       	assets/scss/app.scss:28
+        on line 19 of bower_components/foundation-sites/scss/util/_color.scss
+>>   $rgba: red($color), green($color), blue($color);
+   ---------^
+
+    messageOriginal: argument `$color` of `red($color)` must be a color
+
+Backtrace:
+	bower_components/foundation-sites/scss/util/_color.scss:19, in function `red`
+	bower_components/foundation-sites/scss/util/_color.scss:19, in function `color-luminance`
+	bower_components/foundation-sites/scss/util/_color.scss:44, in function `color-contrast`
+	bower_components/foundation-sites/scss/util/_color.scss:63, in function `color-pick-contrast`
+	bower_components/foundation-sites/scss/components/_badge.scss:59, in mixin `foundation-badge`
+	assets/scss/app.scss:28
+    relativePath: bower_components/foundation-sites/scss/util/_color.scss
+[20:55:36] Starting 'styles'...
+[20:55:36] 'styles' errored after 308 ms
+[20:55:36] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_home.scss
+Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+Details:
+    formatted: Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+    column: 19
+    line: 43
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_home.scss
+    status: 1
+    messageFormatted: assets/scss/_home.scss
+Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+    messageOriginal: Undefined variable: "$custom-radius".
+    relativePath: assets/scss/_home.scss
+[20:55:46] Starting 'styles'...
+[20:55:47] 'styles' errored after 283 ms
+[20:55:47] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_home.scss
+Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+Details:
+    formatted: Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+    column: 19
+    line: 43
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_home.scss
+    status: 1
+    messageFormatted: assets/scss/_home.scss
+Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+    messageOriginal: Undefined variable: "$custom-radius".
+    relativePath: assets/scss/_home.scss
+[20:56:33] Starting 'styles'...
+[20:56:33] 'styles' errored after 293 ms
+[20:56:33] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_about-us.scss
+Error: Undefined variable: "$swatch-3".
+        on line 31 of assets/scss/_about-us.scss
+>> 				color: $swatch-3;
+   -----------^
+
+Details:
+    formatted: Error: Undefined variable: "$swatch-3".
+        on line 31 of assets/scss/_about-us.scss
+>> 				color: $swatch-3;
+   -----------^
+
+    column: 12
+    line: 31
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_about-us.scss
+    status: 1
+    messageFormatted: assets/scss/_about-us.scss
+Error: Undefined variable: "$swatch-3".
+        on line 31 of assets/scss/_about-us.scss
+>> 				color: $swatch-3;
+   -----------^
+
+    messageOriginal: Undefined variable: "$swatch-3".
+    relativePath: assets/scss/_about-us.scss
+[20:57:53] Starting 'styles'...
+[20:57:53] 'styles' errored after 271 ms
+[20:57:53] Error in plugin 'gulp-sass'
+Message:
+    assets/scss/_home.scss
+Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+Details:
+    formatted: Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+    column: 19
+    line: 43
+    file: /var/www/html/rahawebdesign.com/themes/raha_v2/assets/scss/_home.scss
+    status: 1
+    messageFormatted: assets/scss/_home.scss
+Error: Undefined variable: "$custom-radius".
+        on line 43 of assets/scss/_home.scss
+>> 			border-radius: $custom-radius;
+   ------------------^
+
+    messageOriginal: Undefined variable: "$custom-radius".
+    relativePath: assets/scss/_home.scss
+[20:58:07] Starting 'styles'...
+[20:58:10] Finished 'styles' after 2.65 s

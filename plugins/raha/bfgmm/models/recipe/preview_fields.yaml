@@ -1,0 +1,8 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+    name:
+        type: partial
+        path: ~/plugins/raha/bfgmm/controllers/recipes/_preview_form.htm

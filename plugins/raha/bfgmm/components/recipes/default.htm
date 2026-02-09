@@ -1,0 +1,62 @@
+<section class="grid-x grid-padding-x recipes-container">
+    <div class="cell small-12 large-12">
+        <div class="grid-x grid-padding-x">
+            <div class="cell small-12 show-for-large large-4 recipes-filter">
+                <aside class="search-form search-form-main">
+                    <div class="input-group grid-x search-container valign-middle">
+                        <div class="small-12 cell large-collapse">
+                            <input type="text" name="search" class="form-control search-field" placeholder="Search by Keyword" value="{{ search }}">
+                        </div>
+                    </div>
+                    <div class="filter-types">
+                        <fieldset>
+                            <legend>Filter by Dish Type</legend>
+                            <input name="dish_type" id="breakfast-filter-main" type="checkbox" value="breakfast" {{ 'breakfast' in dish_types ? 'checked' : '' }}><label for="breakfast-filter-main">Breakfast</label><br/>
+                            <hr>
+                            <input name="dish_type" id="brunch-filter-main" type="checkbox" value="brunch" {{ 'brunch' in dish_types ? 'checked' : '' }}><label for="brunch-filter-main">Brunch</label><br/>
+                            <hr>
+                            <input name="dish_type" id="lunch-filter-main" type="checkbox" value="lunch" {{ 'lunch' in dish_types ? 'checked' : '' }}><label for="lunch-filter-main">Lunch</label><br/>
+                            <hr>
+                            <input name="dish_type" id="dinner-filter-main" type="checkbox" value="dinner" {{ 'dinner' in dish_types ? 'checked' : '' }}><label for="dinner-filter-main">Dinner</label><br/>
+                            <hr>
+                            <input name="dish_type" id="entree-filter-main" type="checkbox" value="entree" {{ 'entree' in dish_types ? 'checked' : '' }}><label for="entree-filter-main">Entrees</label><br/>
+                            <hr>
+                            <input name="dish_type" id="sides-filter-main" type="checkbox" value="sides" {{ 'sides' in dish_types ? 'checked' : '' }}><label for="sides-filter-main">Sides</label><br/>
+                            <hr>
+                            <input name="dish_type" id="desserts-filter-main" type="checkbox" value="desserts" {{ 'desserts' in dish_types ? 'checked' : '' }}><label for="desserts-filter-main">Desserts</label>
+                            <hr>
+                        </fieldset>
+                    </div>
+                    <button class="large expanded primary button apply-recipe-filters-main" type="button" data-close>Apply Filters</button>
+                </aside>
+            </div> 
+            <div class="cell small-12 large-8 add-padding-md-up recipe-list">
+                {% if recipes | length == 0 %}
+                    <h2>No recipes found</h2>
+                {% endif %}
+
+                {% for recipe in recipes %}
+                    <div class="grid-x recipe-item shadow">
+                        <div class="cell small-12 medium-6 large-4">
+                            {% if recipe.photo %}
+                                <img src="{{ recipe.photo.getPath() }}" class="recipe-feature-image" alt="{{ recipe.name }}">
+                            {% endif %}
+                        </div>
+                        <div class="cell small-12 medium-6 large-8 recipe-snippet">
+                            <h1>{{ recipe.name }}</h1>
+                            <p>{{ recipe.bfg_recipe_category.name }}<br/>{{ recipe.description | nl2br }}</p>
+                            <a href="/recipe/{{ recipe.id }}" class="button primary large">View Recipe</a>
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>     
+        </div>
+    </div>
+    <div class="cell small-12 large-offset-4">
+        {{ recipes.render|raw }}
+    </div>
+</section>
+
+
+{% partial 'recipes-filter-mobile-menu' %}

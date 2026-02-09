@@ -1,0 +1,243 @@
+/** Overrides Global Styles **/
+
+.row section div h2 {
+    padding: .25rem 1.15rem;
+}
+
+.row section div p {
+    padding: 0rem 1.15rem;
+}
+
+#primary-row p {
+    text-align: left;
+}
+
+#secondary-row p {
+    text-align: left;
+}
+
+.portfolio-wrapper #secondary-row p {
+    padding-left: 2.75rem;
+}
+
+/** This styles out the blog pages **/
+
+.blog-photo {
+    border-radius: 8px 8px 8px 8px;
+    -moz-border-radius: 8px 8px 8px 8px;
+    -webkit-border-radius: 8px 8px 8px 8px;
+    border: 0px solid #000000;
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+}
+
+.row #main-blog-content aside a {
+    text-align: left;
+    font-size: 1.5rem;
+}
+
+.row #main-blog-content aside a:hover {
+    color: #EAE0FF;
+}
+
+.row #main-blog-content aside a:active {
+    color: #EAE0FF;
+}
+
+.is-accordion-submenu-parent > a::after {
+    content: '';
+    display: block;
+    width: 0;
+    height: 0;
+    border: inset 6px;
+    border-color: #fff transparent transparent;
+    border-top-style: solid;
+    border-bottom-width: 0;
+    position: absolute;
+    top: 50%;
+    margin-top: -4px;
+    right: 1rem;
+}
+
+ul.category-list{
+    list-style-type: none;
+}
+
+ul.tag-list{
+    list-style-type: none;
+}
+
+
+.row #main-blog-content p {
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 2.75rem;
+    color: #333; }
+
+#main-blog-content section .large.button {
+    margin-top: 1.5rem;
+    width: 45%;
+    font-size: 1.25rem;
+}
+ 
+ #main-blog-content hr{
+     margin-top: 4rem;
+     margin-bottom: 4rem;
+ }
+ 
+ /** Styles the search button on the blog sidebar widget **/
+ 
+ aside .input-group .form-control{
+     width: 85%;
+     float: left;
+ }
+ 
+aside .input-group-btn {
+     width: 100%;
+     padding-left:0rem;
+     padding-top:0rem;
+     background-color: #ff7e22;
+     border-radius: 0px 8px 8px 0px;
+     float: left;
+     height: 2.45rem;
+ }
+ 
+ aside .input-group .btn-default.search_now {
+     width: 15%;
+ }
+ 
+aside .input-group .fa {
+    font-size: 1.25rem;
+    margin-top:.6rem;
+    color: #fff;
+    text-align: center;
+}
+
+/** Sets the hover color styles to the main navigation **/
+
+.row.nav-container a:hover{
+    color: #EAE0FF;
+}
+.row.nav-container a:active{
+    color: #EAE0FF;
+}
+
+/**Clears padding on the share buttons above the comment section**/
+
+.clear-padding div{
+    padding: 0rem 0rem !important;
+}
+
+/** This styles out the social media bar at the bottom **/
+
+footer .float-right {
+    margin-right: 2.5rem;
+}
+
+#social-share-buttons {
+    margin-top: 2.5rem;
+}
+
+#social-share-buttons a{
+    color: white;
+    font-size: 1.75rem;
+    margin-right: 1rem;
+    margin-left: 1rem;
+}
+
+/**This section is for targeting a medium screen**/
+
+
+@media screen and (max-width: 1200px) {
+    
+     #social-share-buttons {
+         margin-top: .5rem;
+         margin-bottom: 1.75rem;
+     }
+    
+    #social-share-buttons .float-center{
+        margin-left: 2.5rem;
+    }
+    
+    footer h3 {
+        text-align: center;
+        float: none;
+        margin-top: -.75rem;
+        margin-bottom: 2rem;
+    }
+    #main-blog-content section .large.button {
+        font-size: 1rem;
+    }
+    aside .input-group .fa {
+        font-size: 1rem;
+        color: #fff;
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+
+/**This section is for targeting a small screen**/
+
+@media screen and (max-width: 1024px) { 
+    
+    #social-share-buttons a{
+        font-size: 1.45rem;
+    }
+    
+     #social-share-buttons .float-center{
+        margin-left: .85rem;
+    }
+    
+    #main-blog-content section .large.button {
+        width: 100%;
+    }
+    .row #main-blog-content section {
+    padding: 2.25rem 2.25rem;
+    }
+    .row #main-blog-content section h3 {
+    text-align: center;
+    }
+    .portfolio-wrapper #secondary-row section {
+    width: 100%;
+    }
+    .portfolio-item a {
+    margin-left: auto;
+    margin-right: auto;
+    } 
+    .portfolio-item a.button {
+    width: 85%;
+    }
+    .contact-form {
+    width: 85%;
+    margin-left: auto;
+    margin-right: auto;
+    }
+ }
+ 
+ @media screen and (max-width: 850px) { 
+     #social-share-buttons .float-center{
+        margin-left: -.5rem;
+    }
+ }
+ 
+@media screen and (max-width: 780px) { 
+     #social-share-buttons .float-center{
+        margin-left: -1.1rem;
+    }
+ }
+ 
+@media screen and (max-width: 690px) { 
+     #social-share-buttons .float-center{
+        margin-left: -2.5rem;
+    }
+ }
+ 
+ @media screen and (max-width: 600px) { 
+     #social-share-buttons .float-center{
+        margin-left: -4.15rem;
+    }
+ }
+ 
+ 

@@ -1,0 +1,9 @@
+1.0.1:
+    - First version of Showcase
+    - create_items_table.php
+    - create_categories_table.php
+    - seed_all_tables.php
+1.0.2: Fixes bug where Showcase menu item is hidden even with correct permissions.
+1.0.3: Added support for multilingual fields, compatible with RainLab.Translate.
+1.0.4: Update item reorder page to new system reordering feature.
+1.0.5: Add detailed icon to navigation.

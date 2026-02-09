@@ -1,0 +1,35 @@
+description = "Reviews from our Chapters"
+==
+function onStart() {
+    $count = $this->testimonials->count();
+    $random = $this->testimonials->random(min($count, 10));
+    $this->page['testimonials'] = $random->toArray();
+}
+==
+<div class="testimonials orbit" role="region" aria-label="Chapter Reviews" data-orbit>
+  <ul class="orbit-container">
+    <button class="orbit-previous orbit-navigation"><span class="show-for-sr">Previous Slide</span><i class="fa fa-chevron-left"></i></button>
+    <button class="orbit-next orbit-navigation"><span class="show-for-sr">Next Slide</span><i class="fa fa-chevron-right"></i></button>
+    {% for testimonial in this.page.testimonials %}
+        <li class="orbit-slide {{ loop.first ? 'is-active' }}">
+        	<div class="row">
+        	    <div class="large-3 small-2 columns">&nbsp;</div>
+                <div class="large-6 small-8 columns text-center">
+    	            <div class="media-object">
+    	            	<div class="media-object-section main-section testimonial-content-container">
+    			            <h3>{{ testimonial.author }}</h3>
+        
+        					{% if testimonial.author_tag %}
+        		                <h4>{{ testimonial.author_tag }}</h4>
+        		            {% endif %}
+        		            
+        		            {{testimonial.content|raw}}
+    		            </div>
+                    </div>
+                </div>
+                <div class="large-3 small-2 columns">&nbsp;</div>
+            </div>
+        </li>
+    {% endfor %}
+   </ul>
+</div>

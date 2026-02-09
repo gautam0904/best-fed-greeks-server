@@ -1,0 +1,53 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+
+    # id:
+    #     label: rainlab.user::lang.user.id
+    #     invisible: true
+
+    location:
+        label: "Location"
+        searchable: true
+        select: bfg_house_locations.name
+
+    house:
+        label: "House"
+        searchable: true
+        relation: house
+        select: name
+
+    username:
+        label: rainlab.user::lang.user.username
+        searchable: true
+        invisible: true
+
+    name:
+        label: rainlab.user::lang.user.name
+        searchable: true
+
+    # surname:
+    #     label: rainlab.user::lang.user.surname
+    #     searchable: true
+    #     invisible: true
+
+    email:
+        label: rainlab.user::lang.user.email
+        searchable: true
+
+    created_at:
+        label: rainlab.user::lang.user.created_at
+        type: timetense
+    activated_at:
+        label: Activated At
+        type: timetense
+    # last_seen:
+    #     label: rainlab.user::lang.user.last_seen
+    #     type: timetense
+
+    # is_guest:
+    #     label: rainlab.user::lang.user.is_guest
+    #     type: switch
+    #     invisible: true

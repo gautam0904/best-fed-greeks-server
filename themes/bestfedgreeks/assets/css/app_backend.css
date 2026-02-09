@@ -1,0 +1,237 @@
+/****************
+RESET STYLES
+*****************/
+
+.ui.grid  {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.ui.grid>.column:not(.row) {
+	margin: 0 !important;
+	padding: 0 !important;
+
+}
+
+.row {
+	margin: 0 !important;
+	padding: 0 !important;
+}
+html, body, div, span, applet, object, iframe, table, caption,
+tbody, tfoot, thead, tr, th, td, del, dfn, em, font, img, ins,
+kbd, q, s, samp, small, strike, strong, sub, sup, tt, var,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre, a, abbr,
+acronym, address, big, cite, code, dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend {
+	font-family: Helvetica Neue,Helvetica,Arial,sans-serif !important; 	
+}
+
+/****************
+MODAL STYLES
+*****************/
+
+
+.ui.modal {
+		width: 40%;
+		height: 50%;
+		margin-top: 6rem;
+		margin-left: auto;
+		margin-right: auto;
+}
+
+.ui .modal .content {
+	padding: 1rem;
+}
+
+.ui .modal .content .selection {
+	width: 100%;
+}
+
+.ui .modal .content .selection .item{
+	text-transform: capitalize;
+	font-weight: bold;
+	font-size: 1.15rem;
+	color: #294551;
+}
+
+.ui .modal .content .selection .default{
+	text-transform: uppercase;
+	font-weight: bold;
+}
+
+.ui.modal>.header:not(.ui) {
+	background-color: #ff9e18;
+	color: white;
+	text-transform: uppercase;	
+}
+
+.ui.modal .header {
+	background-color: #ff9e18;
+	color: white;
+	text-transform: uppercase;	
+}
+
+.change-house-modal>::-webkit-scrollbar {
+    display: none; 
+}
+
+.ui .recipe-modal .actions>.button {
+	margin-bottom: .75rem;
+	margin-left: 0rem;
+}
+
+
+/*********************
+CUSTOM GRID STRUCTURE
+**********************/
+
+.bfg-row, .bfg-1-column, .bfg-2-column, .bfg-3-column,
+.bfg-4-column, .bfg-5-column, .bfg-6-column, .bfg-7-column,
+.bfg-8-column, .bfg-9-column, .bfg-10-column {
+	padding: 1.25rem;
+}
+
+.bfg-1-column, .bfg-2-column, .bfg-3-column,
+.bfg-4-column, .bfg-5-column, .bfg-6-column, .bfg-7-column,
+.bfg-8-column, .bfg-9-column, .bfg-10-column {
+	float: left;
+}
+
+.bfg-row {
+	width: 100%;
+}
+
+.bfg-1-column {
+	width: 10%;
+}
+
+.bfg-2-column {
+	width: 20%;
+}
+
+.bfg-3-column {
+	width: 30%;
+}
+
+.bfg-4-column {
+	width: 40%;
+}
+
+.bfg-5-column {
+	width: 50%;
+}
+
+.bfg-6-column {
+	width: 60%;
+}
+
+.bfg-7-column {
+	width: 70%;
+}
+
+.bfg-8-column {
+	width: 80%;
+}
+
+.bfg-9-column {
+	width: 90%;
+}
+
+.bfg-10-column {
+	width: 100%;
+}
+
+
+
+/*********************
+RECIPE PREVIEW STYLES
+**********************/
+
+
+/* Recipe Hero Styling */
+
+.recipe-hero {
+}
+
+.recipe-hero img {
+	width: 100%;
+	margin-bottom: 0rem;
+}
+
+.recipe-hero h1 {
+	background-color: #ff9e18;
+	color: white;
+	text-align: center;
+	line-height: 4.25rem;
+	font-size: 2.5rem;
+	margin-bottom: 0;
+	border-radius: 6px 6px 0px 0px;
+}
+
+.serving-size {
+	letter-spacing: 1px;
+	background-color: #ff9e18;
+	color: white;
+	text-align: center;
+	line-height: 3rem;
+	font-size: 1.5rem;
+	margin: 0rem;
+	border-radius: 0px 0px 6px 6px;
+}
+
+/* Recipe Ingredients Table Styling */
+
+.recipe-ingredients h2 {
+	color: #1e3038;
+}
+
+.recipe-ingredients table {
+	width: 100%;
+}
+
+.recipe-ingredients tr {
+	padding: 1rem;
+}
+
+.recipe-ingredients td {
+	font-size: 1.75rem;
+	line-height: 3.5rem;
+	padding: 1rem;
+}
+
+.recipe-ingredients tr:nth-child(even) {
+	background-color: #f2f2f2;
+}
+
+.table-ingredient-name {
+	text-align: left;
+}
+
+.table-ingredient-amount {
+	text-align: right;
+}
+
+/* Recipe Directions Styling */
+
+.recipe-directions {
+	color: #1e3038;
+}
+
+.recipe-directions p {
+	color: #33515e;
+	white-space: pre-wrap;
+	font-size: 1.5rem;
+}
+
+.recipe-directions ol {
+	color: #33515e;
+	font-size: 1.5rem;
+}
+
+/*** Calendar Overrides ***/
+
+.fc-widget-header .fc-close {
+	padding: 2px 4px 4px;
+	margin-top: -5px;
+	margin-bottom: 4px;
+}

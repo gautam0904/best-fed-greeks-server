@@ -1,0 +1,156 @@
+$hero-height: 80vh;
+
+.home-hero-section {
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, .25),
+            rgba(0, 0, 0, .25)
+        ),
+        url('../img/Home-Heroes.jpg') center center no-repeat;
+    background-size: cover;
+    height: $hero-height;
+    text-align: left;
+    display: -webkit-flex; /* Safari */
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+    justify-content: left;
+    position: relative;
+    @include breakpoint(small only) {
+        background: 
+            linear-gradient(
+                rgba(0, 0, 0, .5),
+                rgba(0, 0, 0, .5)
+            ),
+            url('../img/Home-Heroes.jpg') left bottom no-repeat;
+        background-size: cover;
+        height: unset;
+        text-align: left;
+        display: -webkit-flex; /* Safari */
+        display: flex;
+        -webkit-align-items: baseline;
+        align-items: baseline;
+        justify-content: left;
+        position: relative;
+    }
+
+    .hero-section-text {
+        max-width: 60%;
+        position: absolute;
+        top: 5%;
+        left: 40%;
+        color: $white;
+        padding: 4rem;
+        @include breakpoint(medium only) {
+            max-width: 80%;
+            top: 0;
+            left: 20%;
+        }
+        @include breakpoint(small only) {
+            max-width: 100%;
+            position: unset;
+            padding: 2rem 1rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+            text-shadow: 1px 1px 2px $black;
+        }
+        h1 {
+            font-size: 4rem;
+            line-height: 4.1rem;
+            @include breakpoint(small only) {
+                font-size: 3.25rem;
+                line-height: 3.26rem;
+            }
+        }
+        p {
+            font-size: 2.25rem;
+            @include breakpoint(small only) {
+                font-size: 2rem;
+            }
+        }
+        a {
+            font-size: 2rem;
+            font-weight: 600;
+        }
+        .button.hollow {
+            border: 2px solid $white;
+            color: $white;
+            @include breakpoint(small only) {
+                width: 100%;
+            }
+            &:hover {
+                border: 2px solid $white;
+                background-color: $white;
+                color: $dark-gray;
+            }
+        }
+    }
+}
+
+.bfg-formula {
+    .cell {
+        padding: 4rem;
+        @include breakpoint(small only) {
+            padding: 2rem 1rem;
+        }
+    }
+    h1 {
+        font-size: 2.8rem;
+        color: $primary-color;
+    }
+}
+
+.quote-hero {
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, .75),
+            rgba(0, 0, 0, .75)
+        ),
+        url('../img/fresh-salad.jpg') center center no-repeat;
+    background-size: cover;
+    text-align: right;
+    display: -webkit-flex; /* Safari */
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+    justify-content: left;
+    position: relative;
+    @include breakpoint(medium down) {
+        text-align: left;
+    }
+
+    .hero-section-text {
+        color: $white;
+        padding: 2rem;
+        @include breakpoint(medium down) {
+            position: unset;
+            padding: 2rem 1rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+            text-shadow: 1px 1px 2px $black;
+        }
+        p {
+            font-size: 2.5rem;
+            @include breakpoint(small only) {
+                font-size: 2rem;
+            }
+        }
+        .signature {
+            font-family: 'Beth Ellen', cursive;
+        }
+        .button.hollow {
+            border: 2px solid $white;
+            color: $white;
+            @include breakpoint(small only) {
+                width: 100%;
+            }
+            &:hover {
+                border: 2px solid $white;
+                background-color: $white;
+                color: $dark-gray;
+            }
+        }
+    }
+}

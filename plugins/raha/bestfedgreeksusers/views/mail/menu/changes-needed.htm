@@ -1,0 +1,13 @@
+subject = "{{ house }} House Menu Needs Changes For {{ week }}"
+layout = "bfg"
+==
+<p>
+	{{ house }} menu for {{ week }} needs changes.
+</p>
+{% if notes %}
+	<p>
+		Here are the changes needed:<br/>
+		<span style="white-space:pre">{{ notes }}</span>
+	</p>
+{% endif %}
+<p>Please visit the backend area <a href="{{ backend_url }}">here</a> to change this menu</p>

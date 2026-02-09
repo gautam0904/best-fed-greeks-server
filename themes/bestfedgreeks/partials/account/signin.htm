@@ -1,0 +1,63 @@
+<form
+    data-request-success="loginAjaxSuccess(context, data)"
+    data-request-complete="loginAjaxComplete(context, data)"
+    data-request="onSignin">
+    <div class="form-group">
+        <label for="userSigninLogin">{{ loginAttributeLabel }}</label>
+        <input
+            name="login"
+            type="text"
+            class="form-control"
+            id="userSigninLogin"
+            placeholder="Enter your {{ loginAttributeLabel|lower }}" />
+    </div>
+
+    <div class="form-group">
+        <label for="userSigninPassword">Password</label>
+        <input
+            name="password"
+            type="password"
+            class="form-control"
+            id="userSigninPassword"
+            placeholder="Enter your password" />
+    </div>
+
+    <button type="submit" class="success expanded button">Sign in</button>
+</form>
+<a href="/reset-password"><button type="button" class="success expanded button"><strong>RESET PASSWORD</strong></button></a>
+<p>
+You'll need to register through app to access help videos.<br/>
+You can click "App Login" in the menu at the top or download the "Best Fed Greeks" app on your phone.<br/>
+For help registering, click <a href="{{ 'assets/help/How To Register.pdf' | theme}}" style="color:blue" target="_blank">here</a>.
+</p>
+<script type="text/javascript">
+function loginAjaxSuccess(context, data) {
+
+}
+function loginAjaxComplete(context, data) {
+    var d = null
+
+    try {
+        d = $.parseJSON(data.responseText);
+    }
+    catch(e) {
+
+    }
+
+    if(!d || !d['success']) {
+        $('#form-after-send-modal h1').html('Error');
+        $('#form-after-send-modal p').html(d && d.result ? d.result : '');
+    }
+
+    if(d && d['success']) {
+        document.location.href = '/portal';
+        return;
+    }
+
+    $('#form-send-load-modal').foundation('close');
+    $('#form-after-send-modal').foundation('open');
+}
+$('button[name="registerBtn"]').on('click', function() {
+    $('#form-send-load-modal').foundation('open');
+});
+</script>

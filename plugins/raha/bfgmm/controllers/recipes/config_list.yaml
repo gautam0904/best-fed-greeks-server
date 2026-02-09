@@ -1,0 +1,41 @@
+# ===================================
+#  List Behavior Config
+# ===================================
+
+# List Title
+title: Recipes
+
+# Model List Column configuration
+list: ~/plugins/raha/bfgmm/models/recipe/columns.yaml
+
+# Model Class name
+modelClass: Raha\Bfgmm\Models\Recipe
+
+# Link URL for each record
+# recordUrl: raha/bfgmm/recipes/update/:id
+recordUrl: raha/bfgmm/recipes/preview/:id
+
+# Message to display if the list is empty
+noRecordsMessage: There are no recipes
+
+# Records to display per page
+recordsPerPage: 20
+
+# Display checkboxes next to each record
+showCheckboxes: true
+
+# # Displays the list column set up button
+# showSetup: true
+
+# # Filter widget configuration
+filter: config_filter.yaml
+
+# Toolbar widget configuration
+toolbar:
+
+    # Partial for toolbar buttons
+    buttons: list_toolbar
+
+    # Search widget configuration
+    search:
+        prompt: Search...

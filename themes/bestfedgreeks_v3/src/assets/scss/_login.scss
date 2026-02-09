@@ -1,0 +1,50 @@
+.sign-in-bg {
+
+/** Sets the background responsive fixed image **/
+		background: url('../../assets/img/roasted-artichokes.jpg') repeat center center fixed;
+		height: 100%;
+
+
+	.form-container {
+		padding: 2.5rem;
+		background-color: $white;
+        -webkit-box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.25);
+        -moz-box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.25);
+        box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.25);
+
+		.form-divider {
+			margin: 4rem 0;
+		}
+
+		h3 {
+			color: $primary-color;
+			text-align: center;
+			text-transform: capitalize;
+		}
+
+		label {
+			visibility: hidden;
+		}
+
+		.button {
+			color: $white;
+			margin-top: 1.75rem;
+			font-weight: bold;
+			font-size: 1.25rem;
+			text-transform: uppercase;
+
+			&:link {
+				color: $white;
+			}
+
+			&:hover {
+				color: $white;
+			}
+
+			&:active {
+				color: $white;
+			}
+
+		}
+	}
+}

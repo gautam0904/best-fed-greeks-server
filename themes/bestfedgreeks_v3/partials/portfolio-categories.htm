@@ -1,0 +1,23 @@
+==
+{% if categoryTitle is not defined %}
+	{% set categoryTitle = "Categories" %}
+{% endif %}
+
+{% if displayItemCount is not defined %}
+    {% set displayItemCount = false %}
+{% endif %}
+
+<aside class="filter-list-container">
+	<h5 class="header">{{ categoryTitle }}</h5>
+    <ul class="list">
+        {% for category in categories %}
+            {% set itemCount = category.item_count %}
+            <li {% if category.slug == currentCategorySlug %}class="active"{% endif %}>
+                <a href="{{ category.url }}">{{ category.name }}</a> 
+                {% if itemCount and displayItemCount %}
+                    <span class="primary badge">{{ itemCount }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</aside>

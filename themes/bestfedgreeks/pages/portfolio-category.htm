@@ -1,0 +1,38 @@
+title = "Portfolio Category"
+url = "/portfolio-category/:slug/:page?"
+layout = "default"
+is_hidden = 0
+robot_index = "index"
+robot_follow = "follow"
+
+[showcaseItems portfolioItems]
+pageNumber = "{{ :page }}"
+categoryFilter = "{{ :slug }}"
+itemsPerPage = 9
+noItemsMessage = "No items found"
+sortOrder = "sort_order asc"
+categoryPage = "portfolio-category"
+itemPage = "portfolio-item"
+==
+<?php
+function onEnd()
+{
+    // Optional - set the page title to the category name
+    if ($this['category'])
+        $this->page->title = $this['category']->name;
+}
+?>
+==
+{% if not category %}
+    <h2>Category not found</h2>
+{% else %}
+    <div class="top-bar mesler-top-bar">
+        <div class="float-left valign-middle portfolio-category-header-container row">
+            <div class="small-3 columns"><a href="/our-work" class="back-to-portfolio-from-item"><i class="fa fa-arrow-left"></i>Back To Portfolio</a></div>
+            <div class="small-6 text-center columns"><h2>{{ category.name }} Portfolio Items</h2></div>
+            <div class="small-3 columns">&nbsp;</div>
+        </div>
+    </div>
+
+    {% component 'portfolioItems' %}
+{% endif %}

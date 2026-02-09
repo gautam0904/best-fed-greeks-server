@@ -1,0 +1,198 @@
+body {
+	font-family: helvetica !important; 
+}
+
+/*********************
+PDF STYLING
+**********************/
+
+/* TABLE STYLES */
+
+table {
+	border-collapse: collapse;
+}
+
+th, tr, td {
+	text-align: center;
+ 	margin-bottom: 0rem;
+}
+
+td{
+ 	border-left: 1px solid #ddd;
+}
+
+td:first-of-type{
+ 	border-left: 0px solid #ccc;
+}
+
+.bfg-menu-table-data {
+	padding: 2rem;
+	margin-right: auto; 
+	margin-left: auto;
+}
+
+.pdf-meal-type {
+	font-size: 1.2rem;
+	font-weight: bold;
+	text-transform: uppercase;
+	letter-spacing: 1px;
+	color: #F6BE00;
+	padding-bottom: .5rem;
+}
+
+.brunch-table {
+	width: 100%;
+	margin-top: .5rem;
+}
+
+.pdf-day-display {
+	font-size: 1rem;
+	font-weight: bold;
+	letter-spacing: 1px;
+	text-transform: uppercase;
+	color: black;
+}
+
+.pdf-dish-name {
+	font-size: .8rem;
+	font-style: italic;
+	padding: 0rem 1.75rem .75rem;
+    vertical-align: top;
+}
+
+.brunch_dishes_by_day {
+	font-size: .8rem;
+	font-style: italic;
+	padding: 0rem 1.75rem .75rem;
+    vertical-align: top;
+
+}
+
+
+/* HEADER STYLES */
+
+.bfg-menu-header-container {
+	background-color: black !important;
+	border-radius: 6px 6px 0px 0px;
+	border-bottom: 6px solid black;
+	padding: 1rem;
+}
+
+.bfg-menu-header {
+	width: 100%;
+}
+
+span {
+	color: white;
+}
+
+h3 {
+	text-align: center;
+}
+
+.bfg-menu-header td {
+	border: 0px solid black !important;
+}
+
+img	{
+	width: 900%;
+}
+
+.bfg-menu-table-combined-container {
+	background-color: rgba(255, 255, 255, 0.85) !important;
+	border-radius: 0px 0px 0px 0px;
+	padding: 1rem .5rem .5rem;
+}
+
+.bfg-menu-header-title {
+	color: #F6BE00;
+	font-size: 1.5rem;
+	text-transform: uppercase;
+}
+
+.bfg-menu-header-date-range {
+	color: #F6BE00;
+	font-size: 1.2rem;
+	text-transform: uppercase;
+}
+
+.bfg-menu-chef-name {
+	color: #F6BE00;
+	font-size: .9rem;
+}
+
+.bfg-menu-footer-container {
+	background-color: black !important;
+	border-radius: 0px 0px 6px 6px;
+	border-top: 6px solid black;
+}
+
+.bfg-menu-footer {
+	color: white;
+	text-align: center;
+}
+
+.bfg-menu-footer p {
+	margin-top: 10px;
+	padding-top: 0rem;
+	color: white;
+}
+
+.bfg-menu-footer a {
+	font-weight: bold;
+	text-decoration: none;
+	color: white;
+}
+
+.bfg-app-container {
+	width: 50%;
+	margin-left: auto;
+	margin-right: auto;
+	border: 0px solid black;
+}
+
+.bfg-app-container td{
+	border: 0px solid black;
+}
+
+.app-logo img {
+	width: 150px;
+	padding-bottom: 25px;
+}
+
+.bfg-disclaimer {
+	font-size: 1.25rem;
+	line-height: .5rem;
+	padding-top: .25rem;
+	margin-bottom: 0rem;
+	text-align: center;
+	color: white;
+}
+
+@page {
+  margin: 0rem;
+
+}
+
+/****************
+GLOBAL STYLES 
+*****************/
+
+hr {
+
+    border: 0;
+    height: 1px;
+    background: #ddd;
+}
+
+.half-width	{
+	width: 50%;
+}
+
+.left-align {
+	text-align: left;
+}
+
+.right-align {
+	text-align: right;
+}

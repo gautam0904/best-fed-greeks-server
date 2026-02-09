@@ -1,0 +1,16 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: responsiv.showcase::lang.category.menu_label
+form: ~/plugins/responsiv/showcase/models/category/fields.yaml
+modelClass: Responsiv\Showcase\Models\Category
+defaultRedirect: responsiv/showcase/categories
+
+create:
+    redirect: responsiv/showcase/categories/update/:id
+    redirectClose: responsiv/showcase/categories
+
+update:
+    redirect: responsiv/showcase/categories
+    redirectClose: responsiv/showcase/categories

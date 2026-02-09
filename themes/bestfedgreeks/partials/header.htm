@@ -1,0 +1,46 @@
+==
+<div class="raha-sticky-header" data-sticky-container>
+    <div class="raha-header title-bar is-at-top is-anchored" data-sticky data-options="marginTop:0; stickyOn:small" style="width:100%">
+        <div class="title-bar-left">
+            <a href="/"><img src="{{ 'assets/img/best-fed-greeks-logo-2018.png'|theme }}" class="logo"></a>
+        </div>
+        
+        <div class="title-bar-right raha-menu-icon" data-responsive-toggle="main-menu" data-hide-for="large">
+            <button class="menu-text" type="button" data-toggle><h1><i class="fi-list"></i></h1></button>
+        </div>
+        <div class="top-bar" id="main-menu">
+            <div class="top-bar-right" id="raha-main-nav">  
+            
+              <ul class="vertical medium-horizontal dropdown menu" data-dropdown-menu>
+                  <li>
+                    <a href="/">Home</a>
+                  </li>
+                  <li>
+                    <a href="/benefits">Benefits</a>
+                  </li>
+                  <li>
+                    <a href="/our-work">Our Work</a>
+                  </li>
+                  <li>
+                    <a href="/contact-us">Contact Us</a>
+                  </li>
+                  {% if user %}
+                      <li class='contact-button-container'>
+                        <a class="contact-button" href="/portal">Portal</a>
+                      </li>
+                      <li class='contact-button-container'>
+                        <a class="contact-button" href="/logout">Logout</a>
+                      </li>
+                  {% else %}
+                      <li class='contact-button-container'>
+                        <a class="contact-button" href="https://app.bestfedgreeks.com" title="Student Portal Login" target="_blank">App Login</a>
+                      </li>
+                      <li class='contact-button-container'>
+                        <a class="contact-button" href="/login">Help</a>
+                      </li>
+                  {% endif %}
+              </ul>
+            </div>
+        </div>
+    </div>
+</div>

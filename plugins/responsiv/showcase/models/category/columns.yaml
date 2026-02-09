@@ -1,0 +1,18 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+
+    name:
+        label: responsiv.showcase::lang.category.name
+        searchable: true
+
+    slug:
+        label: responsiv.showcase::lang.category.slug
+        searchable: true
+
+    description:
+        label: responsiv.showcase::lang.category.description
+        searchable: true
+        invisible: true

@@ -1,0 +1,29 @@
+<?php Block::put('breadcrumb') ?>
+    <ul>
+        <li><a href="<?= Backend::url('raha/bfgmm/recipes') ?>">Recipes</a></li>
+        <li>Create Recipe</li>
+    </ul>
+<?php Block::endPut() ?>
+
+<?= Form::open(['class'=>'layout']) ?>
+    
+    <div class="form-buttons">
+        <div class="loading-indicator-container">
+            <button
+                type="button"
+                data-request="onSave"
+                data-request-data="close:true"
+                data-hotkey="ctrl+enter, cmd+enter"
+                data-load-indicator="Creating Recipe..."
+                class="btn btn-primary oc-icon-check-circle">
+                Create
+            </button>
+            <a class="btn btn-primary oc-icon-times-circle pull-right" href="<?= Backend::url('raha/bfgmm/recipes') ?>">Cancel</a>
+        </div>
+    </div>
+
+    <div class="layout-row">
+        <?= $this->formRender() ?>
+    </div>
+
+<?= Form::close() ?>

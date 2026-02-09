@@ -1,0 +1,66 @@
+.bfg-footer {
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, .25),
+            rgba(0, 0, 0, .25)
+        ),
+        url("../img/Wood-Texture.jpg") no-repeat center center; 
+	-webkit-background-size: cover;
+	-moz-background-size: cover;
+	-o-background-size: cover;
+	background-size: cover; 
+    background-color: $white;
+    border-bottom: 10px solid $primary-color;
+    padding: 2rem 4rem;
+    @include breakpoint(small only) {
+        padding: 1rem;
+    }
+    .footer-logo {
+        img {
+            width: 175px;
+            @include breakpoint(medium only) {
+                -moz-transition: all .2s ease-in;
+                -o-transition: all .2s ease-in;
+                -webkit-transition: all .2s ease-in;
+                transition: all .2s ease-in;
+                width: 175px;
+            }
+            @include breakpoint(small only) {
+                -moz-transition: all .2s ease-in;
+                -o-transition: all .2s ease-in;
+                -webkit-transition: all .2s ease-in;
+                transition: all .2s ease-in;
+                width: 150px;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    }
+
+    .social-media-icons {
+        @include breakpoint(small only) {
+            padding-top: 1.5rem;
+        }
+        img {
+            padding: 1rem;
+            width: 80%;
+            @include breakpoint(small only) {
+                width: 50%;
+            }
+        }
+    }
+}
+
+.bottom-bar {
+    padding: 1.5rem 5rem 1rem;
+    background-color: $secondary-color;
+    h5 {
+        font-size: 1rem;
+        color: $white;
+    }
+    @include breakpoint(medium down) {
+        text-align: center;
+        padding: 1.5rem 3rem 1rem;
+    }
+}

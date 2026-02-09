@@ -1,0 +1,11 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+
+    name:
+        label: raha.blog::lang.backend.category.columns.name
+
+    slug:
+        label: raha.blog::lang.backend.category.columns.slug

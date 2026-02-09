@@ -1,0 +1,29 @@
+<nav aria-label="You are here:" role="navigation" class="shadow show-for-medium">
+    <ul class="breadcrumbs">
+        <li><a href="{{ backUrl }}">Recipes</a></li>
+        <li>
+        <span class="show-for-sr">Current: </span> {{ recipe.name }}
+        </li>
+    </ul>
+</nav>
+<div class="grid-x grid-padding-x recipe-container">
+    <div class="cell small-12 large-6">
+        {% if recipe.photo %}
+            <img src="{{ recipe.photo.getPath() }}" class="recipe-feature-image" alt="{{ recipe.name }}">
+        {% endif %}
+    </div>
+    <div class="cell small-12 large-6 recipe-details">
+        <h1>{{ recipe.name }}</h1>
+        <p>{{ recipe.bfg_recipe_category.name }}<br/>{{ recipe.description | nl2br }}</p>
+        {% if ingredients | length > 0 %}
+            <ul class="ingredients-list">
+                {% for ingredient in ingredients %}
+                    <li><span>{{ (ingredient.amount ?: '') }} {{ ingredient.uom }}</span> {{ ingredient.name }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+        <h2>Directions</h2>
+        <hr>
+        <p>{{ recipe.directions | raw}}</p>
+    </div>
+</div>

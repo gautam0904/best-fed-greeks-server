@@ -1,0 +1,109 @@
+<html>
+    <head>
+    	<title>{{ title }} for {{ house_name }}</title>
+        <style type="text/css" media="screen">
+            {{ css|raw }}
+        </style>
+    </head>
+    <body style="background: url({{ 'dist/assets/img/PDF-Menu-Design-bg-food.jpg'|theme }}) top left no-repeat;">
+	    <div class="pdf-printable-menu-container">
+	    	<div class="bfg-menu-table-data">
+		    	<div class="bfg-menu-header-container">
+		    		<table class="bfg-menu-header">
+	    				<tr>
+	    					<td class="bfg-header-logo">
+	    						<img src="{{ 'dist/assets/img/logos/BFG_logo-vertical_white.png'|theme }}">
+	    					</td>
+	    					<td class="bfg-header-info">
+		    					<h3>
+									<span class="bfg-menu-header-title">{{ house_name }}<br>Weekly Menu</span><br><span class="bfg-menu-chef-name">Presented By: Chef {{ chef_name }}</span><br>
+									<span class="bfg-menu-header-date-range">{{ date_range }}</span>
+								</h3>
+							</td>
+	    				</tr>
+		    		</table>
+		    	</div>
+
+		    	{% if menu_dish_rows | length == 0 %}
+		    		<div class="bfg-menu-table-combined-container">
+		    			<h2>Menu is not finalized yet. Please check back again later.</h2>
+		    		</div>
+		    	{% endif %}
+
+	    		<div class="bfg-menu-table-combined-container">
+	    			<table style='width:100%'>
+						<thead>
+						{% if dishes_by_meal_type_day|keys|length > 0 %}
+							<tr>
+								{% for mealType in dishes_by_meal_type_day|keys %}
+									<th style="width: {{ dishes_by_meal_type_day[mealType]['width'] }}%" class='pdf-meal-type'>{{ mealType}}</th>
+								{% endfor %}
+							</tr>
+						{% endif %}
+						</thead>
+						<tbody>
+							{% for row in menu_dish_rows %}
+								<tr>
+									{% for cell in row %}
+										{% if cell['display'] != '' %}
+											<td class='{{ cell["cls"] }}'>{{ cell['display'] }}</td>
+										{% else %}
+											<td>&nbsp;</td>
+										{% endif %}
+									{% endfor %}
+								</tr>
+							{% endfor %}
+						</tbody>
+					</table>
+					<hr>
+				{% if has_brunch %}
+					<table class="brunch-table">
+						<thead>
+							<tr>
+								<th class='pdf-meal-type'>Brunch</th>
+							</tr>
+						</thead>
+						<tbody>
+							{% for day in brunch_dishes_by_day|keys %}
+								<tr>
+									<td class='pdf-day-display'>
+										{{ day }}
+									</td>
+								</tr>
+								<tr>
+									<td class="brunch_dishes_by_day">
+										{{ brunch_dishes_by_day[day]['dishes'] | join(', ') }}
+									</td>
+								</tr>
+							{% endfor %}
+
+							{% if brunch_dishes_by_day_count == 2 %}
+								<td class='brunch_dishes_by_day'>&nbsp;</td>
+							{% endif %}
+						</tbody>
+					</table>
+				{% endif %}
+	    		</div>
+
+				<div class="bfg-menu-footer-container">
+		    		<div class="bfg-menu-footer">
+						<h3 class="bfg-disclaimer">* Menu is subject to change without notice.</h3>
+		    			<p>Easily view menus, request late plates, and much more by<br />downloading the <strong>Best Fed Greeks</strong> app.</p>
+		    		</div>
+		    		<table class="bfg-app-container">
+	    				<tr>
+	    					<td class="app-logo">
+	    						<img src="{{ 'dist/assets/img/app-stores_apple store.png'|theme }}">
+							</td>
+	    					<td class="app-logo">
+	    						<img src="{{ 'dist/assets/img/app-stores_google play.png'|theme }}">
+							</td>
+						</tr>
+					</table>
+				</div>
+							
+			</div>
+	    </div>
+
+    </body>
+</html>

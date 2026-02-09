@@ -1,0 +1,20 @@
+subject = "Join Our Crew Contact from {{ name | raw }}"
+layout = "bfg"
+==
+
+Name: {{ name }}
+Email: {{ from_email }}
+Campus: {{ phone_number }}
+City: {{ city }}
+State: {{ state }}
+Tell us about yourself?
+{{ formatted_custom_message | raw }}
+==
+
+<p>Name: {{ name }}</p>
+<p>Email: {{ from_email }}</p>
+<p>Campus: {{ phone_number }}</p>
+<p>City: {{ city }}</p>
+<p>State: {{ state }}</p>
+<p>Tell us about yourself?
+{{ formatted_custom_message | raw }}</p>

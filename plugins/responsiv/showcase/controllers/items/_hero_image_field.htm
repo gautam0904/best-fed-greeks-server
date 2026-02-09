@@ -1,0 +1,10 @@
+<?php
+    if ($image = $record->hero_image()->first())
+        $thumb = $image->getThumb(48, null, 'landscape');
+    else
+        $thumb = 'http://placehold.it/48x48';
+?>
+
+<div style="padding: 5px">
+    <img src="<?= $thumb ?>" alt="<?= $record->title ?>" />
+</div>

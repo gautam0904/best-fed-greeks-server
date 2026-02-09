@@ -1,0 +1,13 @@
+subject = "BFG Technical Support For {{ house_name }} From {{ email }}"
+layout = "bfg"
+==
+
+From email {{ email }}
+
+Issue below:
+{{ issue }}
+==
+
+From email {{ email }}<br/><br/>
+Issue below:<br/>
+{{ issue | nl2br }}

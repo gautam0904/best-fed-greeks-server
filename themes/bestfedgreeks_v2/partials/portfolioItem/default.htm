@@ -1,0 +1,38 @@
+==
+function onStart() {
+	$this->addJs('assets/js/portfolio_item.js');
+}
+==
+
+<section class="grid-x grid-padding-x stripe-1 shadow portfolio-item-container">
+    <div class="cell small-12 large-7 align-self-middle stripe-text">
+		<h3>
+			<span class="item-title">{{ item.title }}</span> |
+
+			{% if item.tagline %}
+				<span class="item-tagline">{{ item.tagline }}</span>
+			{% endif %}
+		</h3>
+		{% if item.description %}
+            <p>{{ item.description }}</p>
+        {% endif %}
+        <a href="/our-work" class="button hollow large"><i class="fas fa-chevron-left"></i> Back To Portfolio</a>
+    </div>
+    <div class="cell small-12 large-5 align-self-middle stripe-image">
+		<img 
+		src="{{ item.hero_image.getPath() }}"
+		class="float-center"
+		style="width: 100%; height: 100%; object-fit: cover;"
+		>
+	</div>
+	<div class="grid-x">
+		{% for image in item.images %}
+			<div class="cell small-12 medium-6 large-4 gallery-image-container">
+				<figure>
+					<img src="{{ image.path }}">
+				</figure>
+			</div>
+		{% endfor  %}
+	</div>
+</section>
+

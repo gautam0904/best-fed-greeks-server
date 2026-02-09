@@ -1,0 +1,22 @@
+input.rh-submit-button {
+	background-color: $swatch-7;
+	color: $white;
+	border-radius: $custom-radius;
+	border: 0px solid $white;
+	margin: 1rem 0rem;
+
+	&:link {
+		background-color: $swatch-7;
+		color: $white;
+	}
+
+	&:hover {
+		background-color: darken($swatch-7, 5%);
+		color: $white;
+	}
+
+	&:active {
+		background-color: darken($swatch-7, 5%);
+		color: $white;
+	}
+}    

@@ -1,0 +1,51 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+    id:
+        label: responsiv.showcase::lang.item.id
+        searchable: true
+        invisible: true
+
+    hero_image:
+        label: false
+        type: partial
+        path: hero_image_field
+        sortable: false
+        width: 60px
+        cssClass: column-compact
+
+    title:
+        label: responsiv.showcase::lang.item.title
+        searchable: true
+
+    categories:
+        label: responsiv.showcase::lang.item.categories
+        relation: categories
+        select: name
+        searchable: true
+
+    is_visible:
+        label: responsiv.showcase::lang.items.column_is_visible
+        type: switch
+        width: 10%
+
+    created_at:
+        label: responsiv.showcase::lang.item.created_at
+        type: datetime
+        invisible: true
+
+    updated_at:
+        label: responsiv.showcase::lang.item.updated_at
+        type: datetime
+        invisible: true
+
+    completed_at:
+        label: responsiv.showcase::lang.item.completed_at
+        type: datetime
+        invisible: true
+
+    sort_order:
+        label: responsiv.showcase::lang.item.sort_order
+        invisible: true

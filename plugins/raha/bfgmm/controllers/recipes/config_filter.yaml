@@ -1,0 +1,26 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+
+scopes:
+
+    category:
+        label: Category
+        modelClass: Raha\Bfgmm\models\RecipeCategory
+        conditions: bfg_recipe_category_id in (:filtered)
+        nameFrom: name
+    public:
+        label: Public
+        type: switch
+        conditions:
+            - public <> true
+            - public = true
+    # status:
+    #     label: Status
+    #     conditions: status in (:filtered)
+    #     default: 
+    #         published: Published
+    #         draft: Draft
+    #     options:
+    #         published: Published
+    #         draft: Draft

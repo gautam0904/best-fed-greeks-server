@@ -1,0 +1,93 @@
+.bfg-footer {
+    padding: 2rem 4rem;
+
+    background-color: $secondary-color;
+    @include breakpoint(small only) {
+        padding: .25rem;
+    }
+
+    .social-icons {
+        padding-top: 1em;
+        padding-bottom: 1em;
+    }
+
+    .copyright-text {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .footer-logo {
+        @include breakpoint(small) {
+            padding-top: 1em;
+        }
+
+        .button {
+             color:white;
+             border-color: white;
+             width: 75%;
+
+             margin: 0;
+
+            @include breakpoint(small) {
+                padding-top: 1em;
+                width: 100%;
+            }
+        }
+
+        img {
+            width: 175px;
+            @include breakpoint(medium only) {
+                -moz-transition: all .2s ease-in;
+                -o-transition: all .2s ease-in;
+                -webkit-transition: all .2s ease-in;
+                transition: all .2s ease-in;
+                width: 175px;
+            }
+            @include breakpoint(small only) {
+                -moz-transition: all .2s ease-in;
+                -o-transition: all .2s ease-in;
+                -webkit-transition: all .2s ease-in;
+                transition: all .2s ease-in;
+                width: 150px;
+                display: block;
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    }
+
+    a {
+        color: white;
+        font-family: 'Work Sans';
+        font-weight: 400;
+    }
+
+    .social-media-icons {
+        @include breakpoint(small only) {
+            padding-top: 1.5rem;
+        }
+        img {
+            padding: 1rem;
+            width: 75px;
+            @include breakpoint(small only) {
+                width: 60px;
+                display: inline;
+                margin-left: unset;
+                margin-right: unset;
+            }
+        }
+    }
+}
+
+.bottom-bar {
+    padding: 1.5rem 5rem 1rem;
+    background-color: $secondary-color;
+    h5 {
+        font-size: 1rem;
+        color: $white;
+    }
+    @include breakpoint(medium down) {
+        text-align: center;
+        padding: 1.5rem 3rem 1rem;
+    }
+}

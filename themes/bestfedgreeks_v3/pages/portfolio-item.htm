@@ -1,0 +1,52 @@
+title = "Portfolio Item"
+url = "/old-portfolio-item/:slug"
+layout = "default"
+is_hidden = 0
+robot_index = "index"
+robot_follow = "follow"
+
+[showcaseItem portfolioItem]
+slug = "{{ :slug }}"
+categoryPage = "portfolio-category"
+
+[showcaseCategories portfolioCategories]
+slug = "{{ :slug }}"
+displayEmpty = 1
+categoryPage = "portfolio-category"
+
+[showcaseBrands portfolioBrands]
+slug = "{{ :slug }}"
+displayEmpty = 1
+brandPage = "portfolio-brand"
+==
+<?php
+function onStart() {
+    // Optional - set the page title to the item title
+    if (isset($this['item'])) {
+        $this->page->title = $this['item']->title;
+    }
+}
+
+function onEnd()
+{
+/*echo "<pre>".print_r ($_SERVER,true)."</pre>";
+    exit;*/
+    $this->page->referer = isset($_SERVER['HTTP_REFERER']) ? $_SERVER['HTTP_REFERER'] : '/portfolio';
+
+    if(strpos($this->page->referer, 'portfolio-category') !== false) {
+        $this->page->backToName = 'Back To Portfolio Category';
+    }
+    elseif(strpos($this->page->referer, 'portfolio-brand') !== false) {
+        $this->page->backToName = 'Back To Portfolio Brand';
+    }
+    else {
+        $this->page->backToName = 'Back To Our Work';
+    }
+}
+?>
+==
+{% if not item %}
+    <div class="grid-x empty-message"><h2>Item not found</h2></div>
+{% else %}
+    {% component 'portfolioItem' %}
+{% endif %}

@@ -1,0 +1,38 @@
+<div class="item-list">
+    {% for item in items %}
+        <div class="col-md-4">
+            <h4><a href="{{ item.url }}">{{ item.title }}</a></h4>
+            {% if item.hero_image %}
+                <p><img src="{{ item.hero_image.getPath() }}" class="img-responsive"></p>
+            {% endif %}
+            <div class="content">
+                {% if item.tagline %}
+                    {{ item.tagline }}
+                {% else %}
+                    {{ item.description }}
+                {% endif %}
+            </div>
+        </div>
+    {% else %}
+        <p class="no-data">{{ noItemsMessage }}</p>
+    {% endfor %}
+</div>
+
+{% if items.lastPage > 1 %}
+    <ul class="pagination">
+        {% if items.currentPage > 1 %}
+            <li><a href="{{ this.page.baseFileName|page({ (pageParam): (items.currentPage-1) }) }}">&larr; Prev</a></li>
+        {% endif %}
+
+        {% for page in 1..items.lastPage %}
+            <li class="{{ items.currentPage == page ? 'active' : null }}">
+                <a href="{{ this.page.baseFileName|page({ (pageParam): page }) }}">{{ page }}</a>
+            </li>
+        {% endfor %}
+
+        {% if items.lastPage > items.currentPage %}
+            <li><a href="{{ this.page.baseFileName|page({ (pageParam): (items.currentPage+1) }) }}">Next &rarr;</a></li>
+        {% endif %}
+    </ul>
+{% endif %}
+

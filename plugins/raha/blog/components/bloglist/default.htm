@@ -1,0 +1,113 @@
+
+
+{% if render_post %}
+    <nav aria-label="You are here:" role="navigation" class="shadow show-for-medium">
+        <ul class="breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li><a href="/resources">Resources</a></li>
+            <li>
+            <span class="show-for-sr">Current: </span> {{ post_item.title }}
+            </li>
+        </ul>
+    </nav>
+    {% component 'proBlogPost' %}
+{% else %}
+    <nav aria-label="You are here:" role="navigation" class="shadow show-for-medium">
+        <ul class="breadcrumbs">
+            <li><a href="/">Home</a></li>
+            <li>
+            <span class="show-for-sr">Current: </span> Resources
+            </li>
+        </ul>
+    </nav>
+    <div class="grid-x blog-main-container">
+        <div class="cell small-12 large-10 large-offset-1">
+            <div class="grid-x grid-padding-x blog-post-list-container">
+                <section class="small-12 large-8 cell add-padding-md-up">
+                    {% for post in blogPosts %}
+                        {% set category_slug = '' %}
+                        {% set category_name = '' %}
+
+                        {% for category in __SELF__.categories %}
+                            {% if category.id == post.categories_id %}
+                                {% set category_slug = category.slug %}
+                                {% set category_name = category.name %}
+                            {% endif %}
+                        {% endfor %}
+
+                        <div class="grid-x post-content-container shadow">
+                            <div class="cell small-12 post-content">
+                                <h1 class="title">{{ post.title }}</h1>
+                                <h2 class="publication-info">
+                                    By {% set author = getAuthorInfo(post.user_id) %}
+                                    {{ author.first_name }} {{ author.last_name }} | {{ post.published_at|date('F d, Y') }}
+                                </h2>
+                                
+                                {% if post.featured_image %}
+                                    <img class="featured-list-image" src="{{ post.featured_image.getPath() }}">
+                                {% endif %}
+                                <div class="grid-x grid-padding-x">
+                                    <div class="cell small-12 meta-content">
+                                        <div class="word-cloud-container">
+                                            {% if post.categories_id %}
+                                                Category:
+                                                {% if blogCurrentCategorySlug %}
+                                                    <a href="">{{ category_name }}</a>
+                                                {% else %}
+                                                    <a href="/resources/category/{{category_slug}}/" class="category-bubble">{{ category_name }}</a>
+                                                {% endif %}
+                                            {% endif %}
+                                            {% if post.tags|length > 0 %}
+                                                | <!-- This line is the separator (pipe character)-->
+                                                Tags:
+                                                {% for tag in post.tags %}
+                                                    <a href="{{ searchpage|page({'filter': 'tag','slug': tag.slug }) }}/" class="tag-bubble">{{ tag.name }}{% if not loop.last %}, {% endif %}</a>
+                                                {% endfor %}
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <p class="excerpt">
+                                    {% if post.excerpt %}
+                                        {{ post.excerpt | nl2br}}
+                                    {% endif %}
+                                </p>
+            
+                                <a class="blog-button button large" href="{{ __SELF__.postRender(post.parent)|page({'filter': category_slug, 'slug': post.slug }) }}/">READ MORE</a>
+                            </div>
+                        </div>
+                    {% else %}
+                        <div class="grid-x">
+                            <div class="no-blog-found small-12">
+                                <div class="text-center">
+                                    <h1>No Posts Found</h1>
+                                    <h2>Check Out Our Work in the Meantime!</h2>
+                                    <a href="/our-work"><button class="button large primary">SEE OUR WORK</button></a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </section>
+                <div class="small-12 large-4 cell add-padding-md-up">
+                    <div class="grid-x">
+                        <div class="cell small-12 filters-container shadow">
+                            {% component 'searchForm' %}
+                            {% component 'proBlogArchive' %}
+                            {% component 'proBlogCategories' %}
+                            {% component 'proBlogTags' %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if enable_rss %}
+    <div id="problog_feed">
+        <a href="{{ rss_feed }}" target="_blank"><span class="rss_image"></span> {{ 'Get RSS Feed'|_ }}</a>
+    </div>
+    {% endif %}
+    {% if pagination > 0 %}
+        {{blogPosts.render|raw}}
+    {% endif %}
+{% endif %}

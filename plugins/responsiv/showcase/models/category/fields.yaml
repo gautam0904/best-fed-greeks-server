@@ -1,0 +1,26 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+
+    name:
+        label: responsiv.showcase::lang.category.name
+        placeholder: responsiv.showcase::lang.category.name_placeholder
+        span: left
+
+    slug:
+        label: responsiv.showcase::lang.category.slug
+        span: right
+        placeholder: responsiv.showcase::lang.category.slug_placeholder
+        preset: name
+
+    description:
+        label: responsiv.showcase::lang.category.description
+        type: textarea
+        size: small
+
+    content:
+        label: responsiv.showcase::lang.category.content
+        type: richeditor
+        size: large

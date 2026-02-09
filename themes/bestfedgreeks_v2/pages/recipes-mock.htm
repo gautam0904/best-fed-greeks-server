@@ -1,0 +1,89 @@
+title = "Best Fed Greeks | The Best Recipes"
+url = "/recipes-mock"
+layout = "default"
+meta_title = "Best Fed Greeks | The Best Recipes"
+meta_description = "We are a catering company in Lawrence, KS who work hard to provide a healthy and stress-free catering experience. Our mission is to work with our clients closely to deliver a 5-star experience."
+is_hidden = 0
+seo_keywords = "serve, food, catering, experience, healthy,  5-star,  Lawrence, KS"
+robot_index = "index"
+robot_follow = "follow"
+==
+
+<section class="grid-x grid-padding-x recipes-container">
+    <div class="cell small-12 large-12">
+        <div class="grid-x grid-padding-x">
+            <div class="cell small-12 show-for-large large-4 recipes-filter">
+                <aside class="search-form">
+                    <div class="input-group grid-x search-container valign-middle">
+                        <div class="small-2 cell large-collapse">
+                            <button class="btn btn-default search-now" type="button">
+                                <span class="input-group-btn">
+                                    <span class="fa fa-search"></span>
+                                </span>
+                            </button>
+                        </div>
+                        <div class="small-10 cell large-collapse">
+                            <input type="text" name="keyword" class="form-control search-field" id="keyword" placeholder="Search by Keyword" value="{{ search_slug }}">
+                        </div>
+                    </div>
+                    <div class="filter-types">
+                        <fieldset">
+                            <legend>Filter by Dish Type</legend>
+                            <input id="checkbox1" type="checkbox"><label for="checkbox1">Breakfast</label><br/>
+                            <hr>
+                            <input id="checkbox2" type="checkbox"><label for="checkbox2">Brunch</label><br/>
+                            <hr>
+                            <input id="checkbox3" type="checkbox"><label for="checkbox3">Lunch</label><br/>
+                            <hr>
+                            <input id="checkbox3" type="checkbox"><label for="checkbox3">Dinner</label><br/>
+                            <hr>
+                            <input id="checkbox3" type="checkbox"><label for="checkbox3">Entrees</label><br/>
+                            <hr>
+                            <input id="checkbox3" type="checkbox"><label for="checkbox3">Sides</label><br/>
+                            <hr>
+                            <input id="checkbox3" type="checkbox"><label for="checkbox3">Deserts</label>
+                            <hr>
+                        </fieldset>
+                    </div>
+                </aside>
+            </div> 
+            <div class="cell small-12 large-8 add-padding-md-up recipe-list">
+                <div class="grid-x recipe-item shadow">
+                    <div class="cell small-12 medium-6 large-4">
+                        <img src="{{ 'dist/assets/img/BFG-muffins.jpg'|theme }}" class="recipe-feature-image" alt="Muffins">
+                    </div>
+                    <div class="cell small-12 medium-6 large-8 recipe-snippet">
+                        <h1>Blueberry Muffins</h1>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Exercitationem quasi temporibus a eos illo labore totam saepe, vitae recusandae nobis magni quidem voluptas porro? Fuga doloribus at consequuntur libero fugiat.</p>
+                        <a href="/recipe" class="button primary large">View Recipe</a>
+                    </div>
+                </div>
+                <!--THESE LIST ITEMS ARE FILLER AND CAN BE DELETED AFTER MADE DYNAMIC-->
+                <div class="grid-x recipe-item shadow">
+                    <div class="cell small-12 medium-6 large-4">
+                        <img src="{{ 'dist/assets/img/BFG-muffins.jpg'|theme }}" class="recipe-feature-image" alt="Muffins">
+                    </div>
+                    <div class="cell small-12 medium-6 large-8 recipe-snippet">
+                        <h1>Blueberry Muffins</h1>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Exercitationem quasi temporibus a eos illo labore totam saepe, vitae recusandae nobis magni quidem voluptas porro? Fuga doloribus at consequuntur libero fugiat.</p>
+                        <a href="/recipe" class="button primary large">View Recipe</a>
+                    </div>
+                </div>
+                <div class="grid-x recipe-item shadow">
+                    <div class="cell small-12 medium-6 large-4">
+                        <img src="{{ 'dist/assets/img/BFG-muffins.jpg'|theme }}" class="recipe-feature-image" alt="Muffins">
+                    </div>
+                    <div class="cell small-12 medium-6 large-8 recipe-snippet">
+                        <h1>Blueberry Muffins</h1>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Exercitationem quasi temporibus a eos illo labore totam saepe, vitae recusandae nobis magni quidem voluptas porro? Fuga doloribus at consequuntur libero fugiat.</p>
+                        <a href="/recipe" class="button primary large">View Recipe</a>
+                    </div>
+                </div>
+                <!--END FILLER CONTENT-->
+            </div>     
+        </div>
+    </div>
+</section>
+
+
+{% partial 'recipes-filter-mobile-menu' %}

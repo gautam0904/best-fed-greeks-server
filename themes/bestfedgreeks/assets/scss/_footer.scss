@@ -1,0 +1,79 @@
+/**********************************
+* Project Name: Best Fed Greeks | Footer SCSS
+* Author: Kelvin Minter
+***********************************/
+.footer-bar {
+    color: #primary-color;
+    background-color: $secondary-color;
+    margin-top: 0rem;
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    border-top: 1rem solid $primary-color;
+    border-bottom: 1rem solid $primary-color;
+
+    .logo-container {
+        @include breakpoint(small only) {
+            width: 100%;
+        }
+
+
+        img {
+            padding-right: .5rem;
+            height:120px;
+
+            @include breakpoint(small only) {
+                height:115px;
+            }
+        }
+
+        .copyright-text {
+
+            font-weight: bold;
+
+            @include breakpoint(small only) {
+                margin-top:60px;
+            }
+
+            @include breakpoint(medium up) {
+                margin-top: 2.2rem;
+                margin-left: 1.5rem;
+            }
+        }
+    }
+
+    .footer-left {
+        margin-left: 1rem;
+    }
+
+    .footer-right {
+        .menu {
+            float: right;
+        }
+    }
+
+    .copyright-container {
+        height: 100%;
+        padding-top: .5rem;
+        font-size: 1rem;
+    }
+
+    li a {
+        color: $primary-color;
+        font-size: .9rem;
+        font-weight: bold;
+        -webkit-transition: all .2s ease-out;
+
+        /* Safari */
+        transition: all .2s ease-out;
+
+        &:hover, &:focus {
+            color: $primary-color;
+            background-color: $white;
+            border-radius: $custom-radius;
+            -webkit-transition: all .4s ease-in-out;
+
+            /* Safari */
+            transition: all .4s ease-in-out;
+        }
+    }
+}

@@ -1,0 +1,121 @@
+/**********************************
+Project Name: RAHA Web Design V 2.0 | Header SCSS
+Author: Joaquin Minter
+Last Edit: 20161211
+Last Edit By: Joaquin Minter
+***********************************/
+
+.raha-sticky-header {
+    z-index: 2;
+    
+    .top-bar {
+        background-color: transparentize($white, 1);
+
+        .top-bar-right {
+
+            .menu {
+                padding-top: 1.5rem;
+                background-color: transparentize($white, 1);
+                font-weight: bold;
+                font-size: 1.35rem;
+
+                li {
+                    text-transform: capitalize;
+                    letter-spacing: 2px;
+
+                    @include breakpoint(medium down) {
+                        margin-top: 1.25rem;
+                    }
+                }
+
+                a {
+                    background-color: $primary-color;
+                    color: $white;
+                    border-radius: $custom-radius;
+                    margin: 0rem .75rem;
+                    padding: 1.25rem;
+                    font-variant-ligatures: no-common-ligatures;
+                    &:hover {
+                        -moz-transition: all .3s ease-in;
+                        -o-transition: all .3s ease-in;
+                        -webkit-transition: all .3s ease-in;
+                        transition: all .3s ease-in;
+                        background-color: darken($primary-color, .6);
+                        color: $white;
+                        border-radius: $custom-radius;
+                    }
+                }
+
+                .contact-button {
+                    padding-left: 1em;
+                    color: $white;
+                    cursor: pointer;
+
+                    /* @include breakpoint (medium only) {
+                        font-size:.9rem;
+                    }
+
+                    @include breakpoint (small only) {
+                        font-size:1.2rem;
+                        padding:.5rem;
+                        margin-top:.5rem;
+                    } */
+
+                    
+                    font-weight: 700;
+                    background-color: $secondary-color;
+                    border-radius: $custom-radius;
+                    
+                    &:hover {
+                        background-color: darken($secondary-color, 15%);
+                    }
+                }
+            }
+        }
+    }
+
+    .title-bar-left {
+        margin-left: 2.5rem;
+
+        img {
+            height: 150px;   
+        }
+    }
+
+    .title-bar {
+    background: url("../img/header-background.jpg") repeat top center;   
+    background-color: #cccccc;
+    z-index: 0;
+        @include breakpoint(medium up) {
+            padding-bottom:0;
+        }
+        @include breakpoint(medium down) {
+            background-color: $secondary-color;
+            z-index: 0;
+        }
+    }
+
+    .raha-header {
+        -webkit-box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.58);
+        -moz-box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.58);
+        box-shadow: 0px 0px 10px 1px rgba(0,0,0,0.58);
+        padding: 1.25rem;
+        //border-top: 12px solid $secondary-color;
+        //border-bottom: 12px solid $secondary-color;
+    }
+
+    .menu-text {
+        color: $white;
+        cursor: pointer;
+        padding-top: 2.25rem;
+        i {
+            font-size: 4rem;
+        }
+    }
+}
+
+.bfg-top-bar {
+    .chef-login {
+        color: white;
+    }
+}

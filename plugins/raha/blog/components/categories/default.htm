@@ -1,0 +1,14 @@
+{% if blogArchive is not empty %}
+<aside class="blog-categories filter-list-container">
+    <h2 class="header">{{ 'Categories'|_ }}</h2>
+    <ul class="list">
+        {% for category in blogCategories %}
+            {% set postCount = category.postCount %}
+            <li {% if category.slug == blogCurrentCategorySlug %}class="active"{% endif %}>
+                <a href="{{ blogCategoryPage|page({'filter': 'category', 'slug': category.slug }) }}/">{{ category.name }}</a> 
+                <!--<span class="badge">{{ postCount }}</span>-->
+            </li>
+        {% endfor %}
+    </ul>
+</aside>
+{% endif %}

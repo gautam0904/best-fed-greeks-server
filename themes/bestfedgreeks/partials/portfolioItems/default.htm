@@ -1,0 +1,55 @@
+==
+function onStart()
+{
+    $self = $this->vars;
+    $this->page->itemsPerPage = $this->controller->findComponentByName('portfolioItems')->property('itemsPerPage');
+}
+==
+<div class="row portfolio-item-list" data-equalizer>
+{% for item in items %}
+    <div class="columns large-4 medium-6 small-12 small-center container" data-equalizer-watch>
+        <div class="title"><a href="{{ item.url }}">{{ item.title }} <i class="fa fa-arrow-circle-right" aria-hidden="true"></i></a></div>
+        {% if item.hero_image %}
+            <a href="{{ item.url }}">
+                <div class="thumbnail portfolio-thumbnail center hero-image">
+                    <img src="{{ item.hero_image.getPath() }}">
+                    <div class="portfolio-thumbnail-overlay">
+                        <i class="fa fa-external-link-square center text-center"></i>
+                    </div>
+                </div>
+            </a>
+        {% endif %}
+        <div class="content text-center">
+            {% if item.tagline %}
+                {{ item.tagline }}
+            {% elseif item.description %}
+                {{ item.description | nl2br }}
+            {% else %}
+                &nbsp;
+            {% endif %}
+        </div>
+    </div>
+{% else %}
+    <p class="no-data">{{ noItemsMessage }}</p>
+{% endfor %}
+</div>
+
+{% if items.lastPage > 1 %}
+    <div class="row center portfolio-pagination-container">
+        <ul class="pagination">
+            {% if items.currentPage > 1 %}
+                <li><a href="{{ this.page.baseFileName|page({ (pageParam): (items.currentPage-1) }) }}">&larr; Prev</a></li>
+            {% endif %}
+    
+            {% for page in 1..items.lastPage %}
+                <li class="{{ items.currentPage == page ? 'active' : null }}">
+                    <a href="{{ this.page.baseFileName|page({ (pageParam): page }) }}">{{ page }}</a>
+                </li>
+            {% endfor %}
+    
+            {% if items.lastPage > items.currentPage %}
+                <li><a href="{{ this.page.baseFileName|page({ (pageParam): (items.currentPage+1) }) }}">Next &rarr;</a></li>
+            {% endif %}
+        </ul>
+    </div>
+{% endif %}

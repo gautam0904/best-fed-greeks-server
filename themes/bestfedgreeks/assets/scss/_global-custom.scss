@@ -1,0 +1,465 @@
+/**********************************
+Project Name: RAHA Web Design V 2.0 | Global Overrides SCSS
+Author: Joaquin Minter
+Last Edit: 20161210
+Last Edit By: Joaquin Minter
+***********************************/
+
+//  Table of Contents:
+//
+//   1. Global
+//   2. Breakpoints
+//   3. The Grid
+//   4. Base Typography
+//   5. Typography Helpers
+//   6. Abide
+//   7. Accordion
+//   8. Accordion Menu
+//   9. Badge
+//  10. Breadcrumbs
+//  11. Button
+//  12. Button Group
+//  13. Callout
+//  14. Close Button
+//  15. Drilldown
+//  16. Dropdown
+//  17. Dropdown Menu
+//  18. Flex Video
+//  19. Forms
+//  20. Label
+//  21. Media Object
+//  22. Menu
+//  23. Meter
+//  24. Off-canvas
+//  25. Orbit
+//  26. Pagination
+//  27. Progress Bar
+//  28. Reveal
+//  29. Slider
+//  30. Switch
+//  31. Table
+//  32. Tabs
+//  33. Thumbnail
+//  34. Title Bar
+//  35. Tooltip
+//  36. Top Bar
+
+
+// 1. Global
+
+// Custom Settings
+// ---------
+
+//Custom Swatches
+
+$swatch-1: #DC1D24;
+$swatch-2: #E3C826;
+$swatch-3: #F09547;
+$swatch-4: #1868A7;
+$swatch-5: #008A5C;
+$swatch-6: #482F88;
+$swatch-7: #19b545;
+$bfg-green: #3adb76;
+
+//Custom Global Properties
+
+.center-text {
+    text-align: center;
+}
+
+.white-link {
+  color: $white;
+
+  &:link {
+    color: transparentize($white, 0.15);
+  }
+  &:hover {
+    color: transparentize($white, 0.15);
+  }
+  &:active {
+    color: transparentize($white, 0.15);
+  }
+}
+
+.secondary-color-text {
+  color: $secondary-color;
+}
+
+p {
+    font-size: 1.3rem;
+    font-weight: 200;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-variant-ligatures: no-common-ligatures;
+}
+
+
+// Button Styles Custom
+
+button {
+  font-family: 'Rokkitt', 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif !important;
+}
+
+.border-radius {
+    border-radius:$custom-radius;
+}
+
+.bfg-button-1 {
+        border: 2px solid $secondary-color;
+        padding: 1rem;
+        color: $white;
+        cursor: pointer;
+
+        @include breakpoint (medium only) {
+            font-size:.9rem;
+        }
+
+        @include breakpoint (small only) {
+            font-size:.9rem;
+            padding:.5rem;
+        }
+
+        font-size: 1.4rem;
+        font-weight: 700;
+        background-color: $secondary-color;
+        
+        &:hover {
+            background-color: darken($secondary-color, 10%);
+            border: 2px solid darken($secondary-color, 10%);
+            color: $white;
+        }
+      transition: background-color .5s;
+      -webkit-transition: background-color .5s; /* Safari */
+      transition: border .5s;
+      -webkit-transition: border .5s; /* Safari */
+    }
+
+.bfg-button-2 {
+        border: 2.5px solid $secondary-color;
+        padding: 1rem;
+        color: $secondary-color;
+        cursor: pointer;
+
+        @include breakpoint (medium only) {
+            font-size:.9rem;
+        }
+
+        @include breakpoint (small only) {
+            font-size:.9rem;
+            padding:.5rem;
+        }
+
+        font-size: 1.4rem;
+        font-weight: 700;
+        background-color: rgba(255, 255, 255, 0);
+        
+        &:hover {
+            background-color: $secondary-color;
+            color: $white;
+        }
+      transition: background-color .5s;
+      -webkit-transition: background-color .5s; /* Safari */
+      transition: border .5s;
+      -webkit-transition: border .5s; /* Safari */
+    }
+    
+    
+    
+
+//Stripes
+
+.stripe-1 {
+  text-align: center;
+  padding-top: 2rem;
+  padding-bottom: 3.5rem;
+
+  i {
+    font-size: 3rem;
+  }
+
+  h1 {
+    text-transform: capitalize;
+    font-size: 4rem;
+    font-weight: bold;
+    padding-bottom: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.45rem;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  p {
+    text-align: left;
+    padding: 1rem 2rem;
+  }
+  img{
+    width: 80%;
+  }
+}
+
+
+
+//Hero Image Setup
+
+.hero-image {
+    position: relative;
+    margin-bottom: 1.75rem;
+
+    @include breakpoint (medium down) {
+        margin-bottom:1em;
+    }
+
+    img{
+        width: 100%;
+        padding: 0px;
+        border-radius: 0px;
+        border-bottom: 2rem solid $secondary-color;
+    }
+}
+
+.hero-image-overlay {
+    position: absolute;
+    bottom: 2rem;
+    background-color: transparentize($white, .25);
+    text-align: center;
+    color: $primary-color;
+    padding: 2.5rem;
+    
+    @include breakpoint (medium down) {
+        height:100%;
+        background-color: transparentize($white, .25);
+    }
+
+    .hero-content {
+        @include breakpoint (medium down) {
+            position:absolute;
+            bottom:0;
+        }
+
+        @include breakpoint (small only) {
+            padding-bottom:.5em;
+        }
+    }
+
+    h1 {
+        @include breakpoint (medium only) {
+            font-size:1.5em;
+        }
+
+        @include breakpoint (small only) {
+            font-size:1em;
+            padding-right:1em;
+        }
+
+        font-size: 2.25rem;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+    
+    h2 {
+        @include breakpoint (medium only) {
+            font-size:1rem;
+        }
+
+        @include breakpoint (small only) {
+            font-size:.75rem;
+        }
+
+        font-size: 1.75rem;
+        font-weight: normal;
+    }
+    
+    .button-1 {
+        border: 2px solid $primary-color;
+        padding: 1rem;
+        color: $white;
+        cursor: pointer;
+
+        @include breakpoint (medium only) {
+            font-size:.9rem;
+        }
+
+        @include breakpoint (small only) {
+            font-size:.9rem;
+            padding:.5rem;
+            margin-top:.5rem;
+        }
+
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-top: 1rem;
+        background-color: $primary-color;
+        border-radius: $custom-radius;
+        
+        &:hover {
+            background-color: darken($primary-color, 10%);
+            color: $white;
+        }
+        
+    }
+
+    .button-2 {
+        border: 2.5px solid $primary-color;
+        padding: 1rem;
+        color: $primary-color;
+        cursor: pointer;
+
+        @include breakpoint (medium only) {
+            font-size:.9rem;
+        }
+
+        @include breakpoint (small only) {
+            font-size:.9rem;
+            padding:.5rem;
+            margin-top:.5rem;
+        }
+
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-top: 1rem;
+        background-color: rgba(255, 255, 255, 0);
+        border-radius: $custom-radius;
+        
+        &:hover {
+            background-color: $primary-color;
+            color: $white;
+        }
+        
+    }
+    
+    transition: background-color .5s;
+    -webkit-transition: background-color .5s; /* Safari */
+    
+}
+
+
+
+/** Changes Color of placeholder text **/
+
+input, textarea {
+
+    &::-webkit-input-placeholder {
+       color: $dark-gray;
+    }
+    
+    &:-moz-placeholder { /* Firefox 18- */
+       color: $dark-gray;
+    }
+    
+    &::-moz-placeholder {  /* Firefox 19+ */
+       color: $dark-gray;
+    }
+    
+    &:-ms-input-placeholder {  
+       color: $dark-gray;
+    }
+
+    border-radius:$custom-radius;
+}
+
+$breakpoint-classes: (small medium large xlarge xxlarge);
+
+.medium-valign-middle {
+    @include breakpoint(medium up) {
+        display: table;
+
+        > .columns {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        > .columns, > [class*="column"] + [class*="column"]:last-child {
+            float: none;
+        }    
+    }
+}
+
+.large-valign-middle {
+    @include breakpoint(large up) {
+        display: table;
+
+        > .columns {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        > .columns, > [class*="column"] + [class*="column"]:last-child {
+            float: none;
+        }    
+    }
+}
+
+
+.valign-middle {
+    display: table;
+
+    > .columns {
+        display: table-cell;
+        vertical-align: middle;
+    }
+
+    > .columns, > [class*="column"] + [class*="column"]:last-child {
+        float: none;
+    }
+}
+
+.row .row {
+    margin-left:0;
+    margin-right:0;
+}
+
+.reveal-overlay {
+    z-index:9999999;
+}
+
+// Custom Breadcrumbs Styling
+
+.btw-breadcrumbs {
+    background-color: $dark-gray;
+    color: $white;
+    padding: 1.25rem .75rem;
+    
+    h2 {
+        font-size: 1.5rem;
+        @include breakpoint(small down) {
+            font-size: 2rem;
+            text-align: center;
+        }
+    }
+
+    ul {
+
+        li {
+            font-size: 1rem;
+            @include breakpoint(small down) {
+                font-size: 1.15rem;
+                text-align: center;
+                float: none;
+            }
+        }
+
+        a {
+            color: $white;
+        }
+    }
+
+    .breadcrumbs {
+        float: right;
+        @include breakpoint(small down) {
+            float: none;
+        }
+    }
+
+}
+
+
+.bfg-top-bar {
+    padding: 1rem 3rem;
+    .chef-login {
+        font-size: 1.25rem;
+        color: white;
+    }
+}

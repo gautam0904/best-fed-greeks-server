@@ -1,0 +1,14 @@
+subject = "{{ meal_time | raw }} Meal Plan Summary For {{ house_name }} On {{ date }}"
+layout = "bfg"
+==
+
+Dear Chef,
+
+Here is a breakdown of the meal plan "{{ meal_time }}" on the date {{ date }} for {{ house_name }}.
+
+{{ meal_plan_message }}
+==
+
+Dear Chef,<br/>
+Here is a breakdown of the meal plan "{{ meal_time }}" on the date {{ date }} for {{ house_name }}.<br/>
+{{ meal_plan_message | raw }}

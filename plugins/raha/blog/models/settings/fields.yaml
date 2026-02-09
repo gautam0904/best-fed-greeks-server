@@ -1,0 +1,69 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+tabs:
+    fields:
+
+        blogPost:
+            label: raha.blog::lang.settings.labels.render
+            tab: raha.blog::lang.settings.tabs.render
+            type: dropdown
+            default: none
+
+        defaultParent:
+            label: raha.blog::lang.settings.labels.parent
+            tab: raha.blog::lang.settings.tabs.render
+            type: dropdown
+            default: none
+
+        defaultBaseSlug:
+            label: raha.blog::lang.settings.labels.defaultbaseslug
+            commentAbove: raha.blog::lang.settings.labels.defaultbaseslugsubtext
+            tab: raha.blog::lang.settings.tabs.render
+            type: balloon-selector
+            options:
+                category: raha.blog::lang.settings.labels.defaultbaseslugcategory
+                post: raha.blog::lang.settings.labels.defaultbaseslugpost
+
+        markdownMode:
+            label: raha.blog::lang.settings.labels.editor
+            tab: raha.blog::lang.settings.tabs.editor
+            type: checkbox
+
+        sharethis:
+            label: raha.blog::lang.settings.labels.sharethis
+            tab: raha.blog::lang.settings.tabs.social
+
+        facebook:
+            label: raha.blog::lang.settings.labels.facebook
+            tab: raha.blog::lang.settings.tabs.social
+            type: checkbox
+
+        twitter:
+            label: raha.blog::lang.settings.labels.twitter
+            tab: raha.blog::lang.settings.tabs.social
+            type: checkbox
+
+        google:
+            label: raha.blog::lang.settings.labels.google
+            tab: raha.blog::lang.settings.tabs.social
+            type: checkbox
+
+        embedly:
+            label: raha.blog::lang.settings.labels.embedly
+            tab: raha.blog::lang.settings.tabs.api
+
+        bluemix_nlp_username:
+            label: raha.blog::lang.settings.labels.nlpuname
+            tab: raha.blog::lang.settings.tabs.api
+
+
+        bluemix_nlp_password:
+            label: raha.blog::lang.settings.labels.nlppass
+            tab: raha.blog::lang.settings.tabs.api
+
+        twitter_auth:
+            label: raha.blog::lang.settings.labels.twitterauth
+            tab: raha.blog::lang.settings.tabs.authentication
+            type: authenticatetwiter

@@ -1,0 +1,60 @@
+title = "Best Fed Greeks | See Our Sample Menus"
+url = "/menus"
+layout = "default"
+meta_title = "Best Fed Greeks | See Our Sample Menus"
+meta_description = "Please check out our sample menus for an inside look at what our extensive menus offer. Our catering menus are always made to suit the needs of our clients. We listen to what you like to create outstanding food options."
+is_hidden = 0
+seo_keywords = "sample menus, catering, food, options"
+robot_index = "index"
+robot_follow = "follow"
+==
+<?php
+use RAHA\BestFedGreeksUsers\Models\House;
+function onStart() {
+    $user = Auth::getUser();
+
+    $house = null;
+    if($user) {
+        $house = House::find($user['bfg_house_id']);
+    }
+
+    $this['menu_name'] = $house ? $house['menu_name'] : false;
+    $this['menu_path'] = $house ? $house['menu_path'] : false;
+}
+?>
+==
+<div class="menus-container">
+
+<!-- Start CTA -->
+ <div class="row bfg-menus-cta">
+    
+    <div class="row">
+      <div class="columns medium-12 large-1">
+         <p></p>
+      </div>
+      <div class="columns medium-12 large-5">
+          {% if menu_name == false %}
+            <img class="float-center" src="{{ 'assets/img/coming-soon.png' | theme }}">
+          {% endif %}
+      </div>
+      <div class="columns medium-12 large-5 menus-article">
+            {% if menu_name %}
+                <h3>{{ menu_name }}</h3>
+                <div class="menus-button"><a target="_blank" href="{{ menu_path | theme }}"><button class="border-radius bfg-button-1">MENU</button></a></div>
+            {% endif %}
+
+            {% if menu_name == false %}
+          		<h3>DON'T WORRY, WE CAN STILL HELP</h3>
+              	<p>We are currently working on providing online menu samples. In the meantime please contact us, and we will be happy to send you a sample menu straight to your inbox! We appreciate the visit and hope to hear from you soon!</p>
+              	<div class="menus-button"><a href="/contact-us"><button class="border-radius bfg-button-1">REQUEST A MENU</button></a></div>
+            {% endif %}
+          
+      </div>
+      <div class="columns medium-12 large-1">
+          <p></p>
+      </div>
+    </div>
+
+  </div>
+
+</div>

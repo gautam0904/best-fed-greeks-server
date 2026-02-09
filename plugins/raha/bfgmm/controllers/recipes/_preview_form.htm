@@ -1,0 +1,61 @@
+<?php
+	use Raha\Bfgmm\Models\UnitOfMeasurement;
+
+	$record = $extraParams['formModel']->attributes;
+	$name = $record['name'];
+	$photo = $extraParams['formModel']->photo ? $extraParams['formModel']->photo->getPath() : '';
+	$serving_amount = $record['serving_amount'];
+	$ingredients = json_decode($record['ingredients'], true);
+	$directions = $record['directions'];
+	$uom = UnitOfMeasurement::query()->get()->groupBy('id');
+	$uom = $uom->toArray();
+
+	foreach($ingredients as &$ingredient) {
+		if(array_key_exists($ingredient['bfg_unit_of_measurement_id'], $uom)) {
+			$ingredient['uom'] = $uom[$ingredient['bfg_unit_of_measurement_id']][0]['name'];
+		} else {
+			$ingredient['uom'] = 'N/A';
+		}
+	}
+	unset($ingredient);
+?>
+
+<div class="recipe-preview-container">
+	<div class="bfg-row">
+		<div class="bfg-4-column">
+			<div class="recipe-hero">
+				<h1><?=$name?></h1>
+				<img src="<?=$photo?>" alt="" width=260>
+				<h2 class="serving-size">Serving Size: <?=$serving_amount?></h2>
+			</div>
+			<div class="recipe-ingredients">
+				<hr />
+				<h2>Ingredients:</h2>
+				<hr />
+				<table>
+					<tbody>
+						<?php 
+						foreach($ingredients as $ingredient) {
+							echo '<tr><td class="table-ingredient-name">' . $ingredient['name'] . '</td><td class="table-ingredient-amount">' . ($ingredient['amount'] ?: '') . ' ' . $ingredient['uom'] . '</td></tr>';
+						}
+						?>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="bfg-6-column recipe-directions">
+			<h2>Directions:</h2>
+			<p><?=$directions?></p>
+		</div>
+	</div>
+</div>
+
+
+
+
+
+
+
+
+
+

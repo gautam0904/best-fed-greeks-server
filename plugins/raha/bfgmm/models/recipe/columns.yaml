@@ -1,0 +1,41 @@
+# ===================================
+#  Column Definitions
+# ===================================
+
+columns:
+
+    name:
+        label: Name
+        type: text
+        searchable: true
+
+    category:
+        label: Category
+        relation: bfg_recipe_category
+        select: name
+
+    status:
+        label: Status
+        type: text
+
+    public:
+        label: Public
+        type: switch
+    
+    created_by_user:
+        label: Created By
+        relation: created_by_user
+        select: CONCAT(first_name, ' ', last_name)
+
+    created_at:
+        label: Date Created
+        type: datetime
+
+    updated_by_user:
+        label: Edited By
+        relation: updated_by_user
+        select: CONCAT(first_name, ' ', last_name)
+
+    updated_at:
+        label: Last Edited
+        type: datetime

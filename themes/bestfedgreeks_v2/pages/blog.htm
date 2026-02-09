@@ -1,0 +1,30 @@
+title = "Blog"
+url = "/blog/:filter?/:slug?"
+layout = "default"
+is_hidden = 0
+
+[proBlogList]
+postsPerPage = 5
+pagination = 1
+filter_type = "none"
+parent = "blog"
+searchpage = "blog"
+render = "settings"
+
+[proBlogArchive]
+parent = "blog"
+render = "specific"
+specific = "blog-post"
+
+[proBlogTags]
+parent = "blog"
+TagPage = "blog"
+
+[proBlogCategories]
+parent = "blog"
+categoryPage = "blog"
+
+[searchForm]
+resultPage = "blog"
+==
+{% component 'proBlogList' %}

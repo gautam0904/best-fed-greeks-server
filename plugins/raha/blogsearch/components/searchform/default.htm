@@ -1,0 +1,43 @@
+<aside class="search-form">
+    <div class="input-group grid-x search-container valign-middle">
+        <div class="small-10 cell large-collapse">
+            <input type="text" name="keyword" class="form-control search-field" id="keyword" placeholder="Search by Keyword" value="{{ search_slug }}">
+        </div>
+        <div class="small-2 cell large-collapse">
+            <button class="btn btn-default search-now" type="button">
+                <span class="input-group-btn">
+                    <span class="fa fa-search"></span>
+                </span>
+            </button>
+        </div>
+    </div>
+</aside>
+{% put scripts %}
+<script type="text/javascript">
+var $ = window.jQuery;
+$(document).ready(function(){
+    $('#keyword').on('keypress', function (e) {
+    var keyCode = e.which;
+    if (keyCode == 13) {
+        //Trigger click event
+        $('.search-now').trigger('click');
+    }
+    });
+
+    $('.search-now').click(function(){
+        var k = $('#keyword'),
+            term = k.val().trim(),
+            searchTerm;
+
+        term = term.replace(' ','-');
+
+        if(term){
+            window.location =  "{{ __SELF__.resultPage|page({'filter': 'search', 'slug' : null}) }}" + '/' + term + '/';
+        }
+        else {
+            k.focus();
+        }
+    });
+});
+</script>
+{% endput %}

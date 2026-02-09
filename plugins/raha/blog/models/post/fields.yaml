@@ -1,0 +1,126 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+tabs:
+    fields:
+
+        title:
+            tab: raha.blog::lang.backend.post.fields.tab.general
+            label: raha.blog::lang.backend.post.fields.title
+            span: left
+            placeholder: New post title
+
+        slug:
+            tab: raha.blog::lang.backend.post.fields.tab.general
+            label: raha.blog::lang.backend.post.fields.slug
+            span: right
+            placeholder: new-post-slug
+            attributes:
+                data-input-preset: 'input[name="Post[title]"]'
+                data-input-preset-type: slug
+                data-input-preset-closest-parent: form
+
+        excerpt:
+            tab: raha.blog::lang.backend.post.fields.tab.general
+            label: raha.blog::lang.backend.post.fields.excerpt
+            type: textarea
+            size: small
+
+        featured_images:
+            tab: raha.blog::lang.backend.post.fields.tab.general
+            label: raha.blog::lang.backend.post.fields.featured
+            type: fileupload
+            options:
+                mode: image
+                image-width: 200
+                image-height: 200
+
+        # featured_media:
+        #     tab: raha.blog::lang.backend.post.fields.tab.general
+        #     label: raha.blog::lang.backend.post.fields.featured
+        #     type: mediafinder
+
+        content:
+            tab: raha.blog::lang.backend.post.fields.tab.content
+            type: richeditor
+
+        meta_title:
+            tab: raha.blog::lang.backend.post.fields.tab.metas
+            label: raha.blog::lang.backend.post.fields.metatitle
+            span: full
+            placeholder: meta title
+
+        meta_description:
+            tab: raha.blog::lang.backend.post.fields.tab.metas
+            label: raha.blog::lang.backend.post.fields.metadescription
+            type: textarea
+            span: left
+            placeholder: meta description
+
+        meta_keywords:
+            tab: raha.blog::lang.backend.post.fields.tab.metas
+            label: raha.blog::lang.backend.post.fields.metakeyword
+            type: textarea
+            span: right
+            placeholder: meta keywords
+
+        # optimize:
+        #     tab: raha.blog::lang.backend.post.fields.tab.optimizer
+        #     label: raha.blog::lang.backend.post.fields.optimize
+        #     type: optimizer
+        #     span: full
+
+        # post_twitter:
+        #     tab: Social
+        #     label: raha.blog::lang.backend.post.fields.twitter
+        #     type: posttotwitter
+        versions:
+            tab: Versions
+            type: posthistory
+
+secondaryTabs:
+    stretch: yes
+    fields:
+        parent:
+            label: raha.blog::lang.backend.post.fields.parent
+            tab: raha.blog::lang.backend.post.fields.tab.publish
+            type: dropdown
+
+        user:
+            label: raha.blog::lang.backend.post.fields.user
+            tab: raha.blog::lang.backend.post.fields.tab.publish
+            type: relation
+            nameFrom: login
+
+        published_at:
+            tab: raha.blog::lang.backend.post.fields.tab.publish
+            label: raha.blog::lang.backend.post.fields.publishedon
+            span: full
+            type: datepicker
+            options:
+                mode: datetime
+
+        published:
+            tab: raha.blog::lang.backend.post.fields.tab.publish
+            label: raha.blog::lang.backend.post.fields.published
+            span: full
+            type: checkbox
+
+        series:
+            tab: raha.blog::lang.backend.post.fields.tab.taxonomy
+            type: relation
+            commentAbove: raha.blog::lang.backend.post.fields.series_note
+            placeholder: none
+
+        categories:
+            tab: raha.blog::lang.backend.post.fields.tab.taxonomy
+            type: relation
+            commentAbove: raha.blog::lang.backend.post.fields.category_note
+            placeholder: none
+
+        tags:
+            tab: raha.blog::lang.backend.post.fields.tab.taxonomy
+            type: livetag
+            commentAbove: raha.blog::lang.backend.post.fields.tag_note
+            placeholder: none

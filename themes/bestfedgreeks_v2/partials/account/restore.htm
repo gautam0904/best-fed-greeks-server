@@ -1,0 +1,15 @@
+<h1>Lost your password?</h1>
+<p class="lead">
+    No problem! Enter your email address to verify your account.
+</p>
+
+<form
+    data-request="{{ __SELF__ }}::onRestorePassword"
+    data-request-update="'{{ __SELF__ }}::reset': '#partialUserResetForm'">
+    <div class="form-group">
+        <label for="userRestoreEmail">Email</label>
+        <input name="email" type="email" class="form-control" id="userRestoreEmail" placeholder="Enter your email">
+    </div>
+
+    <button type="submit" class="success large expanded button">Restore password</button>
+</form>

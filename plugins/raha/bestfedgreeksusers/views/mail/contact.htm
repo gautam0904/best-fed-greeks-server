@@ -1,0 +1,28 @@
+subject = "Public Contact from {{ name | raw }}"
+layout = "bfg"
+==
+
+Name: {{ name }}
+Email: {{ from_email }}
+Phone: {{ phone }}
+Campus: {{ campus }}
+Chapter: {{ chapter }}
+Chapter Size: {{ chapter_size }}
+Role in Chapter: {{ role_in_chapter}}
+How did you hear about us?
+{{ how_did_you_hear_about_us }}
+Anything else we should know?
+{{ formatted_custom_message | raw }}
+==
+
+<p>Name: {{ name }}</p>
+<p>Email: {{ from_email }}</p>
+<p>Phone: {{ phone }}</p>
+<p>Campus: {{ campus }}</p>
+<p>Chapter: {{ chapter }}</p>
+<p>Chapter Size: {{ chapter_size }}</p>
+<p>Role in Chapter: {{ role_in_chapter}}</p>
+<p>How did you hear about us?
+{{ how_did_you_hear_about_us }}</p>
+<p>Anything else we should know?
+{{ formatted_custom_message | raw }}</p>

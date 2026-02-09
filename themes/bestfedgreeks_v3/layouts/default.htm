@@ -1,0 +1,82 @@
+description = "Default layout"
+
+[SeoCmsPage]
+
+[account]
+paramCode = "code"
+forceSecure = 0
+==
+<!doctype html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="//d2wy8f7a9ursnm.cloudfront.net/v6/bugsnag.min.js"></script>
+    <script>window.bugsnagClient = bugsnag('54be22297ac949a3eeeee0ad3e14a5ed')</script>
+
+    {% component 'SeoCmsPage' %}
+
+    <link rel="icon" type="image/png" href="{{ 'dist/assets/img/bfg-favicon-32x32.png' | theme }}" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ 'dist/assets/img/bfg-favicon-16x16.png' | theme }}" sizes="16x16">
+<!--     <link rel="manifest" href="{{ 'dist/assets/img/manifest.json' | theme }}">
+    <link rel="mask-icon" href="{{ 'dist/assets/img/safari-pinned-tab.svg' | theme }}"  color="#5bbad5">
+    <link rel="shortcut icon" href="{{ 'dist/assets/img/favicon.ico' | theme }}">
+    <meta name="msapplication-config" content="{{ 'dist/assets/img/browserconfig.xml' | theme }}"> -->
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="{{ 'dist/assets/css/app.css?v=20' | theme }}">
+<!--     <link href="https://fonts.googleapis.com/css?family=Lato|Montserrat|Rokkitt|Rokkitt:bold" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Beth+Ellen&display=swap" rel="stylesheet"> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,500;0,600;1,300;1,500;1,600&family=Work+Sans:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css" integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/foundicons/3.0.0/foundation-icons.css">
+
+    <!-- Facebook Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window,document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+     fbq('init', '838977816669128'); 
+    fbq('track', 'PageView');
+    </script>
+    <noscript>
+     <img height="1" width="1" 
+    src="https://www.facebook.com/tr?id=838977816669128&ev=PageView
+    &noscript=1"/>
+    </noscript>
+    <!-- End Facebook Pixel Code -->
+</head>
+<body id="page-top" class="page-{{ this.page.id }}">
+    <!-- Google tag (gtag.js) -->
+    {% if this.environment == 'production' %}
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-9ZM5J05JF8"></script>
+        <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+
+          gtag('config', 'G-9ZM5J05JF8');
+        </script>
+    {% endif %}
+
+    {% partial 'top-bar' %}
+    {% partial 'header' %}
+    {% page %}
+    {% partial 'footer' %}
+    
+    <script type="text/javascript" src="{{ 'dist/assets/js/app.js?v=20' | theme }}"></script>
+    {% scripts %}
+    {% framework extras %}
+</body>
+</html>

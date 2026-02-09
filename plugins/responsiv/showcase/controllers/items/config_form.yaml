@@ -1,0 +1,16 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+name: responsiv.showcase::lang.item.menu_label
+form: ~/plugins/responsiv/showcase/models/item/fields.yaml
+modelClass: Responsiv\Showcase\Models\Item
+defaultRedirect: responsiv/showcase/items
+
+create:
+    redirect: responsiv/showcase/items/update/:id
+    redirectClose: responsiv/showcase/items
+
+update:
+    redirect: responsiv/showcase/items
+    redirectClose: responsiv/showcase/items

@@ -1,0 +1,100 @@
+.testimonials-container {
+    margin-top: -.15rem;
+    
+    .testimonial-header {
+        background-color: $secondary-color;
+        color: #fff;
+        padding: 1rem;
+    }
+    
+    h2, h3 {
+        font-weight:bold;
+    }
+}
+div.testimonials {
+    background-color:rgba(255, 255, 255, 0.0);
+    
+    button.orbit-navigation {
+        background-color:rgba(255, 255, 255, 0.0);
+        color: $secondary-color;
+        &:hover {
+            i {
+                color: $secondary-color;
+            }
+        }
+        i {
+            font-size:3em;
+            color: $secondary-color;
+            &:hover {
+                color: lighten($secondary-color, 20%);
+            }
+        }
+    }
+    .orbit-container {
+        outline:none;
+    }
+    
+    .orbit-next {
+        padding-right: 2rem;   
+    }
+    
+    .orbit-previous {
+        padding-left: 2rem;   
+    }
+    
+    @include breakpoint(large up) {
+        max-width:80%;
+    }
+    margin:auto;
+    padding-top:1em;
+    padding-bottom:1em;
+    
+    @include breakpoint(small only) {
+        padding-bottom:0em;
+        padding-top:0em;
+    }
+}
+.testimonials li.orbit-slide {
+    padding-top:1rem;
+}
+.testimonial-content-container {
+    text-align:left;
+    
+    h3,h4 {
+        margin-bottom:0rem;
+        padding-bottom:0rem;
+        line-height:1.2;
+        font-weight: 700;
+    }
+    
+    p {
+        font-size: 1.25rem;
+        font-weight: normal;
+        margin-top: .25rem;
+        line-height: 1.15rem;
+    }
+    
+    hr {
+        border-bottom:2px solid #A36C85;
+    }
+    
+}
+.main-section {
+    i.fa-star {
+        color: darken(yellow, 6%);
+    }
+}
+
+.testimonials-home-container {
+    background-color: $white;
+    -webkit-box-shadow: 0px 0px 15px 0px rgba(150,150,150,0.3);
+    -moz-box-shadow: 0px 0px 15px 0px rgba(150,150,150,0.3);
+    box-shadow: 0px 0px 15px 0px rgba(150,150,150,0.3);
+    padding-bottom: 1.5rem;
+    .test {
+        background-color: $secondary-color;
+        h2 {
+            color: $white;
+        }
+    }
+}

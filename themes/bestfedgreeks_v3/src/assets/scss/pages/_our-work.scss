@@ -1,0 +1,29 @@
+.portfolio-container {
+    .hero-image-container {
+        figure {
+            position: relative;
+            figcaption {
+                background: 
+                    linear-gradient(
+                        rgba(0, 0, 0, 0),
+                        rgba(0, 0, 0, 1)
+                    );
+                color: $white;
+                text-shadow: 1px 1px 6px $black;
+                font-size: 2.75rem;
+                width: 100%;
+                padding: 1.5rem;
+                display: block;
+                position: absolute;
+                bottom: 0;
+                left: 0;
+            }
+        }
+    }
+}
+
+.portfolio-item-container {
+    .item-tagline, .item-title {
+        font-weight: 100;
+    }
+}

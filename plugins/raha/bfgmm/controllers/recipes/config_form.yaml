@@ -1,0 +1,37 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: New Recipe
+
+# Model Form Field configuration
+form: ~/plugins/raha/bfgmm/models/recipe/fields.yaml
+
+# Model Class name
+modelClass: Raha\Bfgmm\Models\Recipe
+
+# # Default redirect location
+defaultRedirect: raha/bfgmm/recipes
+
+# Create page
+create:
+    title: New Recipe
+    redirect: raha/bfgmm/recipes/update/:id
+    # redirect: raha/bfgmm/recipes/preview/:id
+    redirectClose: raha/bfgmm/recipes
+    flashSave: Recipe has been created!
+
+# Update page
+update:
+    title: Edit Recipe
+    redirectClose: raha/bfgmm/recipes/preview/:id
+    flashSave: Recipe has been updated!
+    flashDelete: Recipe has been deleted.
+    # redirect: raha/bfgmm/recipes/update/:id
+    # redirectClose: raha/bfgmm/recipes/preview/:id
+
+preview:
+    title: View Recipe
+    form: ~/plugins/raha/bfgmm/models/recipe/preview_fields.yaml
+

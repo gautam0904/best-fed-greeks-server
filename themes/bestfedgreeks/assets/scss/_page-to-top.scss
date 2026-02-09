@@ -1,0 +1,17 @@
+.page-to-top {
+
+	a {
+
+		width: 4rem;
+		height: 4rem;
+		background-color: transparentize($light-gray, 0.6);
+		position: fixed;
+		bottom: 2rem;
+	    right: 2rem;
+		z-index: 10000;
+		border-radius: $custom-radius;
+		color: transparentize($light-gray, 0.25);
+		font-size: 2.5rem;
+		padding-left: 1.35rem;
+	}
+}

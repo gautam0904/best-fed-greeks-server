@@ -1,0 +1,14 @@
+{% set brands = __SELF__.brands %}
+{% set currentBrandSlug = __SELF__.currentBrandSlug %}
+
+<ul class="brand-list">
+    {% for brand in brands %}
+        {% set itemCount = brand.item_count %}
+        <li {% if brand.slug == currentBrandSlug %}class="active"{% endif %}>
+            <a href="{{ brand.url }}">{{ category.name }}</a> 
+            {% if itemCount %}
+                <span class="badge">{{ itemCount }}</span>
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>

@@ -1,0 +1,41 @@
+<div class="filter-mobile-menu hide-for-large">
+    <button type="button" data-toggle="filtersMenu"><i class="fas fa-sliders-h"></i></button>
+</div>
+
+<aside class="grid-y">
+	<div class="cell filter-oc-menu-wrapper">
+		<div class="off-canvas position-right" id="filtersMenu" data-off-canvas>
+            <div class="grid-x filters-menu-container">
+                <div class="cell small-12 medium-10">
+                    <aside class="search-form search-form-mobile">
+                        <div class="input-group grid-x search-container valign-middle">
+                            <div class="small-12 cell large-collapse">
+                                <input type="text" name="search" class="form-control search-field" value="{{ search }}" placeholder="Search by Keyword">
+                            </div>
+                        </div>
+                        <div class="filter-types">
+                            <fieldset>
+                                <legend>Filter by Dish Type</legend>
+                                <input name="dish_type" id="breakfast-filter-mobile" type="checkbox" value="breakfast" {{ 'breakfast' in dish_types ? 'checked' : '' }}><label for="breakfast-filter-mobile">Breakfast</label><br/>
+                                <hr>
+                                <input name="dish_type" id="brunch-filter-mobile" type="checkbox" value="brunch" {{ 'brunch' in dish_types ? 'checked' : '' }}><label for="brunch-filter-mobile">Brunch</label><br/>
+                                <hr>
+                                <input name="dish_type" id="lunch-filter-mobile" type="checkbox" value="lunch" {{ 'lunch' in dish_types ? 'checked' : '' }}><label for="lunch-filter-mobile">Lunch</label><br/>
+                                <hr>
+                                <input name="dish_type" id="dinner-filter-mobile" type="checkbox" value="dinner" {{ 'dinner' in dish_types ? 'checked' : '' }}><label for="dinner-filter-mobile">Dinner</label><br/>
+                                <hr>
+                                <input name="dish_type" id="entree-filter-mobile" type="checkbox" value="entree" {{ 'entree' in dish_types ? 'checked' : '' }}><label for="entree-filter-mobile">Entrees</label><br/>
+                                <hr>
+                                <input name="dish_type" id="sides-filter-mobile" type="checkbox" value="sides" {{ 'sides' in dish_types ? 'checked' : '' }}><label for="sides-filter-mobile">Sides</label><br/>
+                                <hr>
+                                <input name="dish_type" id="desserts-filter-mobile" type="checkbox" value="desserts" {{ 'desserts' in dish_types ? 'checked' : '' }}><label for="desserts-filter-mobile">Desserts</label>
+                                <hr>
+                            </fieldset>
+                        </div>
+                    </aside>
+                    <button class="large expanded primary button apply-recipe-filters-mobile" aria-label="Close menu" type="button" data-close>Apply Filters</button>
+                </div>
+            </div>
+		</div>
+	</div>
+</aside>

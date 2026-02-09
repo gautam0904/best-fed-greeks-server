@@ -1,0 +1,11 @@
+<?php foreach ($records as $record): ?>
+
+    <li data-record-sort-order="<?= $record->sort_order ?>">
+        <div class="record">
+            <a href="javascript:;" class="move"></a>
+            <span><?= $record->title ?></span>
+            <input name="record_ids[]" type="hidden" value="<?= $record->id ?>" />
+        </div>
+    </li>
+
+<?php endforeach ?>

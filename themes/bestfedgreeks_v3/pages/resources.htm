@@ -1,0 +1,30 @@
+title = "Resources"
+url = "/resources/:filter?/:slug?"
+layout = "default"
+is_hidden = 0
+
+[proBlogList]
+postsPerPage = 5
+pagination = 1
+filter_type = "none"
+parent = "resources"
+searchpage = "resources"
+render = "settings"
+
+[proBlogArchive]
+parent = "resources"
+render = "specific"
+specific = "resource"
+
+[proBlogTags]
+parent = "resources"
+TagPage = "resources"
+
+[proBlogCategories]
+parent = "resources"
+categoryPage = "resources"
+
+[searchForm]
+resultPage = "resources"
+==
+{% component 'proBlogList' %}

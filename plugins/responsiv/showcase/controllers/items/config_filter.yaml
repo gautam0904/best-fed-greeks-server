@@ -1,0 +1,29 @@
+# ===================================
+# Filter Scope Definitions
+# ===================================
+scopes:
+
+    category:
+
+        # Filter name
+        label: responsiv.showcase::lang.items.filter_category
+
+        # Model Class name
+        modelClass: Responsiv\Showcase\Models\Category
+
+        # Model attribute to display for the name
+        nameFrom: name
+
+        # Apply query scope
+        scope: FilterCategories
+
+    is_visible:
+
+        # Filter name
+        label: responsiv.showcase::lang.items.filter_is_visible
+
+        # Filter type
+        type: checkbox
+
+        # SQL Conditions
+        conditions: is_visible <> '1'

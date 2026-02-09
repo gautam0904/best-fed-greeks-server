@@ -1,0 +1,28 @@
+title = "House Weekly Menu"
+url = "/current-house-menu/:slug"
+layout = "menu"
+==
+<?php
+
+use RAHA\BestFedGreeksUsers\Models\House;
+use RAHA\BFGMM\Models\MenuDish;
+
+function onStart() {
+    $house = House::where('access_code', $this->param('slug'))->first();
+
+    if(!$house) return '<html><head></head><body><h2>Invalid url for accessing house menu. Please contact an administrator.</h2></body>';
+
+    $start_date = date('Y-m-d', strtotime('last monday'));
+
+    // Monday is today! Use it.
+    if(date('w') == 1) {
+        $start_date = date('Y-m-d');
+    }
+
+    $end_date = date('Y-m-d', strtotime('+6 days', strtotime($start_date)));
+
+    return MenuDish::viewMenu($house->id, $start_date, $end_date);
+}
+
+?>
+==

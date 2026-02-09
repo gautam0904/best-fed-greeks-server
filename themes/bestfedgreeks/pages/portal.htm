@@ -1,0 +1,426 @@
+title = "Portal"
+url = "/portal/:code?"
+layout = "default"
+is_hidden = 0
+robot_index = "index"
+robot_follow = "follow"
+
+[account]
+paramCode = "code"
+forceSecure = 0
+
+[session]
+security = "user"
+redirect = "login"
+==
+<?php
+use RAHA\BestFedGreeksUsers\Models\House;
+use RAHA\BestFedGreeksUsers\Models\MealPlan;
+use RAHA\BestFedGreeksUsers\Models\MealPlanRepeat;
+use RAHA\BFGMM\Models\MenuDish;
+
+function onStart() {
+    $user = Auth::getUser();
+
+    if(!$user) {
+        return Redirect::to('/login');
+    }
+
+    $house = House::find($user['bfg_house_id']);
+
+    if(!$house) {
+        throw new \Exception('Unknown house');
+    }
+
+    return;
+
+    $this['menu_name'] = $house ? $house['menu_name'] : false;
+    $this['menu_path'] = $house ? $house['menu_path'] : false;
+    $options = $house->getOptions();
+
+
+    $start_date = date('Y-m-d', strtotime('last monday'));
+
+    // Monday is today! Use it.
+    if(date('w') == 1) {
+    	$start_date = date('Y-m-d');
+    }
+
+    $end_date = date('Y-m-d', strtotime('+6 days', strtotime($start_date)));
+
+	$meal_times = $house->getMealTimes();
+
+    $monday_time = strtotime($start_date);
+    $dates_to_display = [];
+    $repeat_date_types = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+    for($i = 0; $i < 7; $i++) {
+    	$date_add_arg = $i != 0 ? '+ ' . $i . ' day' : 'now'; 
+    	$datetime = strtotime($date_add_arg, $monday_time);
+    	$dates_to_display[] = date('Y-m-d H:i:s', $datetime);
+    }
+
+    $all_my_meal_plans = MealPlan::query()
+    ->where('user_id', $user['id'])
+    ->whereIn('date', $dates_to_display)
+    ->get()
+    ->groupBy('date');
+
+    $all_my_repeat_meal_plans = MealPlanRepeat::query()
+    ->where('user_id', $user['id'])
+    ->whereIn('time_type', $repeat_date_types)
+    ->get()
+    ->groupBy('time_type');
+
+    $meal_plan_this_week = [];
+    foreach($dates_to_display as $date_to_display) {
+    	$datetime = strtotime($date_to_display);
+    	$meal_plan_date_key = date('Y-m-d H:i:s', strtotime($date_to_display));
+    	$display_key = date('D M jS', $datetime);
+
+        $time_type = strtolower(date('l', $datetime));
+    	$day_of_week = date('w', $datetime);
+
+    	$day_meal_plans = $all_my_meal_plans->has($meal_plan_date_key) ? $all_my_meal_plans[$meal_plan_date_key] : collect([]);
+    	$day_meal_plan_repeats = $all_my_repeat_meal_plans->has($time_type) ? $all_my_repeat_meal_plans[$time_type] : collect([]);
+    	$meal_plan_counts = $day_meal_plan_repeats->count();
+
+        $meal_plan = $day_meal_plans->groupBy('type');
+        $meal_plan_repeat = $day_meal_plan_repeats->groupBy('type');
+
+    	$meal_plans = [];
+    	foreach($meal_times as $meal_time) {
+            if(!$house->isMealTimeAvailableForDayOfWeek($meal_time, $day_of_week)) continue;
+    		
+            $meal_time_display = $house->getMealTimeDisplayForCalendar($meal_time);
+    		$specific_options = [];
+    		if($meal_plan->has($meal_time)) {
+    			$specific_options  = [
+                    'meal_plan_id'=>$meal_plan[$meal_time]->get(0)['id'],
+                    'sent'=>!!$meal_plan[$meal_time][0]['sent'],
+                    'display'=>$meal_time_display . ' Planned' . ($meal_plan[$meal_time][0]['sent'] ? ' and Sent' : '')
+                ];
+    		}
+    		else if($meal_plan_repeat->has($meal_time)) {
+				$specific_options = [
+                    'meal_plan_repeat_id'=>$meal_plan_repeat[$meal_time]->get(0)['id'],
+                    'sent'=>false,
+                    'display'=>$meal_time_display . ' Planned & Repeated'
+                ];
+    		}
+    		else {
+    			$specific_options = [
+                    'sent'=>false,
+                    'display'=>$meal_time_display . ' Not Planned'
+                ];
+    		}
+
+            $meal_plans[] = array_merge([
+                'display'=>''
+            ], $specific_options);
+    	}
+
+    	if(!$meal_plans) {
+    		$meal_plans = [[
+                'display'=>'No Meal Service',
+                'sent'=>false
+            ]];
+    	}
+
+    	$meal_plan_this_week[$display_key] = [
+    		'meal_plans'=>$meal_plans
+    	];
+    }
+
+    $this['meal_plan_this_week'] = $meal_plan_this_week;
+
+    $this['menu_link'] = MenuDish::getHouseMenuLinkForStudents($user['bfg_house_id'], $start_date, $end_date);
+}
+
+function onUpdate() {
+	unset($_POST['email']);
+	unset($_GET['email']);
+	unset($_REQUEST['email']);
+
+	try {
+		$this['account']->onUpdate();
+	}
+	catch(\Exception $e) {
+		return [
+			'success'=>false,
+			'result'=>$e->getMessage()
+		];
+	}
+
+	$user = Auth::getUser();
+	unset($user['password']);
+	unset($user['password_confirmation']);
+	$user['allergies'] = post('allergies', '');
+	$user->save();
+
+	Flash::purge();
+
+	return [
+		'success'=>true
+	];
+}
+
+function onDeleteMealPlan() {
+    // Either meal_plan or meal_plan_repeat for now.
+    $valid_types = ['meal_plan', 'meal_plan_repeat'];
+    $id = array_key_exists('type_id', $_REQUEST) ? $_REQUEST['type_id'] : 0;
+    $type = array_key_exists('type', $_REQUEST) ? $_REQUEST['type'] : '';
+
+    if(!$id) {
+        throw new \Exception('No id found');
+    }
+    if(!in_array($type, $valid_types)) {
+        throw new \Exception('Not a valid type');
+    }
+
+    $user = Auth::getUser();
+
+    if(!$user) return;
+
+
+
+    $model = NULL;
+    if($type == 'meal_plan_repeat') {
+        $model = MealPlanRepeat::where('user_id', $user['id'])->where('id', $id)->firstOrFail();
+    }
+    else {
+        $model = MealPlan::where('user_id', $user['id'])->where('id', $id)->firstOrFail();
+    }
+
+    if($model) {
+        $model->delete();
+    }
+}
+?>
+==
+{% flash %} 
+    <div class="alert alert-{{ type == 'error' ? 'alert' : 'success' }} callout" data-closable="slide-out-right">
+		{{ message }}
+		<button class="close-button" aria-label="Dismiss alert" type="button" data-close>
+		<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+{% endflash %}
+<div class="reveal" id="form-send-load-modal" data-reveal>
+	<img width=100 height=100 src="{{'assets/img/loading.gif' | theme}}"></img>
+	<p>Sending request, please wait...</p>
+</div>
+<div class="reveal" id="form-after-send-modal" data-reveal>
+	<h1></h1>
+	<p></p>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
+</div>
+
+<div class="tutorials-container">
+    <div class="row">
+        <div class="columns medium-12 large-6 large-offset-3 help-cta">
+            <h1>We are here to help!</h1>
+            <h2>If you need additional help using the Best Fed Greeks App please use the technical support page within the app for the fastest response.</h2>
+            <a href="https://app.bestfedgreeks.com" target="_blank"><button class="large expanded button success" >Launch App In Browser</button></a>
+            <a href="{{ 'assets/help/Full App Guide.pdf' | theme}}" target="_blank"><button class="large expanded button secondary">Download Guide</button></a>
+        </div>
+    </div>
+    <div class="row">
+        <div class="columns medium-12 large-4">
+            <figure>
+                <video width="320" height="240" controls>
+                    <source src="{{ 'assets/help/Dashboard Intro Student Final.mp4' | theme}}" type="video/mp4">
+                        Your browser does not support the video tag.
+                </video>
+                <figcaption>Dashboard Introduction</figcaption>
+            </figure>
+        </div>
+
+        <div class="columns medium-12 large-4">
+            <figure>
+                <video width="320" height="240" controls>
+                    <source src="{{ 'assets/help/Editing Meal Plan Student Final.mp4' | theme}}" type="video/mp4">
+                        Your browser does not support the video tag.
+                </video>
+                <figcaption>Editing Your Meal Plan</figcaption>
+            </figure>
+        </div>
+
+        <div class="columns medium-12 large-4">
+            <figure>
+                <video width="320" height="240" controls>
+                    <source src="{{ 'assets/help/Canceling Student Final.mp4' | theme}}" type="video/mp4">
+                        Your browser does not support the video tag.
+                </video>
+                <figcaption>Canceling Meal Plans</figcaption>
+            </figure>
+        </div>
+
+        <div class="columns medium-12 large-4">
+            <figure>
+                <video width="320" height="240" controls>
+                    <source src="{{ 'assets/help/Profile Student Final.mp4' | theme}}" type="video/mp4">
+                        Your browser does not support the video tag.
+                </video>
+                <figcaption>Your Profile</figcaption>
+            </figure>
+        </div>
+
+        <div class="columns medium-12 large-4">
+            <figure>
+                <video width="320" height="240" controls>
+                    <source src="{{ 'assets/help/Ratings Student Final.mp4' | theme}}" type="video/mp4">
+                        Your browser does not support the video tag.
+                </video>
+                <figcaption>Rating Meals And Chefs</figcaption>
+            </figure>
+        </div>
+
+        <div class="columns medium-12 large-4">
+            <figure>
+                <video width="320" height="240" controls>
+                    <source src="{{ 'assets/help/Chat Functionality Student Final.mp4' | theme}}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <figcaption>Chatting With Your Chef</figcaption>
+            </figure>
+        </div>
+    </div>
+</div>
+
+<!------------------ 
+ OLD PORTAL VERSION
+-------------------->
+
+<!-- <div class="row portal-bg">
+    <div class="row update-container">
+        
+        <div class="row">
+	        	<div class="columns small-12 medium-2">&nbsp;</div>
+		        <div class="columns small-12 medium-8 form-container">
+
+
+					{% if menu_name %}
+		                <div class="menus-button"><a target="_blank" href="{{ menu_path | theme }}"><button class="success expanded button">{{ menu_name }}</button></a></div>
+		            {% endif %}
+
+                    <hr class="form-divider">
+		        </div>
+	        	<div class="columns small-12 medium-2">&nbsp;</div>
+			</div> -->
+			<!-- <div class="row">
+				<div class="columns small-12 medium-2">&nbsp;</div>
+				<div class="columns medium-12 large-8 form-container">
+                    <div style="font-style:italic">If you need technical assistance with the system please email us at <b>support@rahadigital.com</b></div>
+                    <a href="/meal-plan"><button type="button" class="success expanded button"><strong>CREATE A MEAL PLAN</strong></button></a>
+                    <a href="/comments">
+                        <button type="button" class="success expanded button"><strong>COMMENTS &amp; SUGGESTIONS</strong><br />
+                        <small>(All comments are submitted anonymously)</small></button>
+                    </a>
+                    <h3><strong>Meal Plan This Week</strong></h3>
+                    {% if menu_link %}
+                        <a href="{{ menu_link }}" target="_blank"><h4 class="float-left">View this weeks menu</h4></a>
+                    {% endif %}
+                    <table>
+                    	<thead>
+                    		<th>Day</th>
+                    		<td>Info</td>
+                    	</thead>
+                    	<tbody>
+		                    {% for day in meal_plan_this_week|keys %}
+		                    	<tr>
+			                   	{% for meal_plan in meal_plan_this_week[day]['meal_plans'] %}
+			                   		{% if loop.first %}
+			                   			<td rowspan="{{ meal_plan_this_week[day]['meal_plans'] | length }}">{{ day }}</td>
+			                   		{% else %}
+			                   			</tr>
+			                   			<tr>
+                                    {% endif %}
+
+                                    {% if meal_plan['meal_plan_repeat_id'] %}
+                                        <td>
+                                            <span>
+                                                <i style='vertical-align:middle' class="fa fa-repeat"></i>
+                                                <i style='vertical-align:middle' class="fa fa-calendar"></i>
+                                                <i modelId="{{ meal_plan['meal_plan_repeat_id'] }}" style='vertical-align:middle; color:red; cursor:pointer' class="fa fa-remove delete-repeat-meal-plan"></i>
+                                            </span>
+                                            <span>
+                                                {{ meal_plan.display | raw}}
+                                            </span>
+                                        </td>
+                                    {% elseif meal_plan['meal_plan_id'] %}
+                                        <td>
+                                            <span>
+                                                <i style='vertical-align:middle' class="fa fa-calendar"></i>
+                                                {% if not meal_plan['sent'] %}
+                                                    <i modelId="{{ meal_plan['meal_plan_id'] }}" style='vertical-align:middle; color:red; cursor:pointer' class="fa fa-remove delete-meal-plan"></i>
+                                                {% endif %}
+                                            </span>
+                                            <span>
+                                                {{ meal_plan.display | raw}}
+                                            </span>
+                                        </td>
+                                    {% else %}
+			                   		    <td>{{ meal_plan.display | raw}}</td>
+                                    {% endif %}
+			                   	{% endfor %}
+			                   	</tr>
+		                    {% endfor %}
+                    	</tbody>
+                    </table>
+		        </div>
+		        <div class="columns small-12 medium-2">&nbsp;</div>
+			</div>
+			<div class="row">
+				<div class="columns small-12 medium-2">&nbsp;</div>
+				<div class="columns medium-12 large-8 form-container">
+                    <h3><strong>Update Account Information</strong></h3>
+		            {% component 'account::update' %}
+		        </div>
+		        <div class="columns small-12 medium-2">&nbsp;</div>
+		    </div>
+    </div> 
+</div>
+<form id="stub-form" method="POST"></form>
+<script type="text/javascript">
+
+	function deletePlan(mealPlanId) {
+        deleteRecord('meal_plan', mealPlanId);
+	}
+	function deleteRepeatPlan(mealPlanRepeatId) {
+        deleteRecord('meal_plan_repeat', mealPlanRepeatId);
+	}
+
+    function deleteRecord(key, id) {
+        $('#stub-form').request('onDeleteMealPlan', {
+            data:{
+                type:key,
+                type_id:id
+            },
+            confirm: 'Are you sure you want to delete this meal plan?',
+            success:function() {
+                window.location.href = '/portal';
+            }
+        });
+    }
+
+    $(document).ready(function(){
+        $('i.delete-repeat-meal-plan').each(function(idx, iconBtn) {
+            var $iconBtn = $(iconBtn);
+            $iconBtn.on('click', function() {
+                var modelId = $iconBtn.attr('modelId');
+                deleteRepeatPlan(modelId);
+            });
+        });
+        $('i.delete-meal-plan').each(function(idx, iconBtn) {
+            var $iconBtn = $(iconBtn);
+            $iconBtn.on('click', function() {
+                var modelId = $iconBtn.attr('modelId');
+                deletePlan(modelId);
+            });
+        });
+    });
+</script>
+
+-->

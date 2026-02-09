@@ -1,0 +1,8 @@
+{% for recipe in recipes %}
+	<div data-recipe-id="{{ recipe.id }}" data-recipe-url="<?=Backend::url('raha/bfgmm/recipes/preview')?>/{{ recipe.id }}"   class="recipe">
+		{{ recipe.name }}
+	</div>
+{% endfor %}
+{% if recipes|length > 0 %}
+	<a class="pagination__next"></a>
+{% endif %}

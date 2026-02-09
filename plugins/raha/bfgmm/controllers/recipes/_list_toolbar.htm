@@ -1,0 +1,51 @@
+<div data-control="toolbar">
+    <a
+        href="<?= Backend::url('raha/bfgmm/recipes/create') ?>"
+        class="btn btn-primary oc-icon-plus">New Recipe</a>
+
+    <!--
+    <button
+        class="btn btn-default oc-icon-magic"
+        disabled="disabled"
+        onclick="$(this).data('request-data', {
+        checked: $('.control-list').listWidget('getChecked')
+        })"
+        data-request="onPublish"
+        data-request-confirm="Publish Recipe?"
+        data-trigger-action="enable"
+        data-trigger=".control-list input[type=checkbox]"
+        data-trigger-condition="checked"
+        data-request-success="$('[button-needs-selection]').prop('disabled', true)"
+        data-stripe-load-indicator
+        button-needs-selection>
+        Publish
+    </button>
+    -->
+
+    <?php 
+        if($vars['is_super_chef']) {
+    ?>
+        <button
+            class="btn btn-default oc-icon-power-off"
+            disabled="disabled"
+            onclick="$(this).data('request-data', {
+            checked: $('.control-list').listWidget('getChecked')
+            })"
+            data-request="onDeactivate"
+            data-request-confirm="Deactivate Recipe?"
+            data-trigger-action="enable"
+            data-trigger=".control-list input[type=checkbox]"
+            data-trigger-condition="checked"
+            data-request-success="$('[button-needs-selection]').prop('disabled', true)"
+            data-stripe-load-indicator
+            button-needs-selection>
+            Deactivate
+        </button>
+    <?php
+        }
+    ?>
+
+    <!-- <a
+        href="<?= Backend::url('raha/bfgmm/recipes/preview') ?>"
+        class="btn btn-primary oc-icon-eye">View Recipe</a> -->
+</div>

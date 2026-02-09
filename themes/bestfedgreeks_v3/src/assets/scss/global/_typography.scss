@@ -1,0 +1,89 @@
+.white {
+	color: #ffffff;
+}
+
+.font-size-14 {
+	font-size: 14px;
+
+	@include breakpoint(small only) {
+        font-size: 14px;
+    }
+}
+
+.font-size-18 {
+	font-size: 18px !important;
+
+	li {
+		font-size: 18px !important;
+
+		@include breakpoint(small only) {
+        	font-size: 14px !important;
+    	}
+	}
+
+	@include breakpoint(small only) {
+        font-size: 14px !important;
+    }
+}
+
+.font-size-24 {
+	font-size: 24px !important;
+
+	@include breakpoint(small only) {
+        font-size: 18px !important;
+    }
+}
+
+.font-size-30 {
+	font-size: 30px !important;
+
+	@include breakpoint(small only) {
+        font-size: 20px !important;
+    }
+}
+
+.font-size-36 {
+	font-size: 36px !important;
+
+	@include breakpoint(small only) {
+        font-size: 24px !important;
+    }
+}
+
+.font-size-48 {
+	font-size: 48px !important;
+
+	@include breakpoint(small only) {
+        font-size: 36px !important;
+    }
+}
+
+.poppins-light {
+	font-family: 'Poppins';
+	font-weight: 300;
+}
+
+.poppins-medium {
+	font-family: 'Poppins';
+	font-weight: 500;
+}
+
+.work-sans-light {
+	font-family: 'Work Sans';
+	font-weight: 300;
+}
+
+.work-sans-regular {
+	font-family: 'Work Sans';
+	font-weight: 400;
+}
+
+.work-sans-medium {
+	font-family: 'Work Sans';
+	font-weight: 500;
+}
+
+.work-sans-semi-bold {
+	font-family: 'Work Sans';
+	font-weight: 600;
+}

@@ -1,0 +1,31 @@
+# ===================================
+#  Form Behavior Config
+# ===================================
+
+# Record name
+name: Series
+
+# Model Form Field configuration
+form: ~/plugins/raha/blog/models/series/fields.yaml
+
+# Model Class name
+modelClass: RAHA\Blog\Models\Series
+
+# Default redirect location
+defaultRedirect: raha/blog/series
+
+# Create page
+create:
+    title: Create Series
+    redirect: raha/blog/series/update/:id
+    redirectClose: raha/blog/series
+
+# Update page
+update:
+    title: Edit Series
+    redirect: raha/blog/series
+    redirectClose: raha/blog/series
+
+# Preview page
+preview:
+    title: Preview Series

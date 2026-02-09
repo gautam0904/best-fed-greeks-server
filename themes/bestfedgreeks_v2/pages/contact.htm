@@ -1,0 +1,92 @@
+title = "Best Fed Greeks | Contact Us Today"
+url = "/contact"
+layout = "default"
+meta_title = "Best Fed Greeks | Contact Us Today"
+meta_description = "Contact us today to learn more info about our catering services around the Lawrence, KS area. We offer wholesome food paired with exceptional customer service. We can't wait to hear from you!"
+is_hidden = 0
+seo_keywords = "contact, catering, lawrence, ks,  food, customer, services,"
+robot_index = "index"
+robot_follow = "follow"
+==
+<?php
+
+use RAHA\BFGMM\Models\Configurations;
+
+function onStart() {
+}
+
+function onContactFormSubmit() {
+    // Collect input
+	$name = post('name');
+	$subject = post('subject');
+	$email = post('email');
+	$message = post('message');
+
+	$to = Configurations::publicContactEmail();
+
+	$params = compact('name', 'subject', 'email','message');
+	$params['from_email'] = $params['email'];
+	$params['contact_message'] = str_replace(array("\r\n", "\n"), "<br/>", $params['message']);
+
+	Mail::send('raha.bestfedgreeksusers::mail.contact', $params, function($message) use ($name, $email, $to) {
+        $message->to($to);
+        $message->replyTo($email, $name);
+    });
+
+	return true;
+}
+?>
+==
+<div class="reveal" id="form-send-load-modal" data-reveal>
+	<img width=100 height=100 src="{{'dist/assets/img/loading.gif' | theme}}"></img>
+	<p>Sending message, please wait...</p>
+</div>
+<div class="reveal" id="form-after-send-modal" data-reveal>
+	<h1>Thanks!</h1>
+	<p>We will be in touch shortly.</p>
+	<button class="close-button" data-close aria-label="Close modal" type="button">
+		<span aria-hidden="true">&times;</span>
+	</button>
+</div>
+
+<form class="grid-x contact-form-tag stripe-2" onsubmit="return false" role="form">
+	<div class="cell small-12 large-5 stripe-image">
+		<img
+			src="{{ 'dist/assets/img/BFG-muffins.jpg'|theme }}"
+			alt="Picture of Best Fed Greeks Chef During Meal Service"
+			class="float-center"
+			style="width: 100%; height: 100%; object-fit: cover;"
+		>
+	</div>
+	<div class="cell small-12 large-7 add-padding contact-form">
+		<div class="cell small-12 large-12">
+			<h1>How Can We Help You?</h1>
+		</div>
+		<div class="cell small-12 large-6">
+			<label>
+				<input name="name" type="text" placeholder="Name" required>
+			</label>
+		</div>
+		<div class="cell small-12 large-6">
+			<label>
+				<input name="email" type="text" placeholder="Email Address" required>
+			</label>
+		</div>
+		<div class="cell small-12 large-12">
+			<label>
+				<input name="subject" type="text" placeholder="Subject" required>
+			</label>
+		</div>
+		<div class="cell small-12 large-12">
+			<label>
+				<textarea name="message" placeholder="Message" rows="8" required></textarea>
+			</label>
+		</div>
+
+		<div class="cell small-12 large-12">				
+			<input type="submit" class="bfg-button-1 expanded large button" value="SEND MESSAGE">
+		</div>
+	</div>
+</form>
+
+{% scripts %}

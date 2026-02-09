@@ -1,0 +1,81 @@
+<!-- <form
+    id="registrationForm"
+    data-request="onRegister"
+    data-request-success="registerAjaxSuccess(context, data)"
+    data-request-complete="registerAjaxComplete(context, data)"
+    >
+    <div class="form-group">
+        <label for="registerName">Name</label>
+        <input
+            name="name"
+            type="text"
+            class="form-control"
+            id="registerName"
+            placeholder="Enter your full name" />
+    </div>
+
+    <div class="form-group">
+        <label for="registerEmail">Email</label>
+        <input
+            name="email"
+            type="email"
+            class="form-control"
+            id="registerEmail"
+            placeholder="Enter your email" />
+    </div>
+
+    <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <input
+            name="password"
+            type="password"
+            class="form-control"
+            id="registerPassword"
+            placeholder="Choose a password" />
+    </div>
+
+
+    <div class="form-group">
+        <label for="accessCode">Access Code</label>
+        <input
+            name="access_code"
+            type="text"
+            class="form-control"
+            id="accessCode"
+            placeholder="Enter Access Code" />
+    </div>
+
+    <button type="submit" name="registerBtn" class="success expanded button">Register</button>
+</form> -->
+<script type="text/javascript">
+function registerAjaxSuccess(context, data) {
+
+}
+function registerAjaxComplete(context, data) {
+    var d = null
+
+    try {
+        d = $.parseJSON(data.responseText);
+    }
+    catch(e) {
+
+    }
+
+    if(!d || !d['success']) {
+        $('#form-after-send-modal h1').html('Error');
+        $('#form-after-send-modal p').html(d && d.result ? d.result : '');
+    }
+
+    if(d && d['success']) {
+        $('#form-after-send-modal h1').html('Registration Success');
+        $('#form-after-send-modal p').html('Successfully registered. Please check your email for an activation link.');
+        $('#form-send-load-modal').foundation('open');
+    }
+
+    $('#form-send-load-modal').foundation('close');
+    $('#form-after-send-modal').foundation('open');
+}
+$('button[name="registerBtn"]').on('click', function() {
+    $('#form-send-load-modal').foundation('open');
+});
+</script>

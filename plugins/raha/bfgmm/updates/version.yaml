@@ -1,0 +1,39 @@
+1.0.1:
+    - First version
+    - add_core_schema.php
+1.0.2:
+    - Backend user houses
+    - add_backend_user_houses.php
+1.0.3:
+    - Add additional menu dish fields
+    - add_additional_menu_dish_fields.php
+1.0.4:
+    - Add recipe_ingredients field
+    - add_recipe_ingredients_field.php
+1.0.5:
+    - Add order field
+    - add_menu_dish_order_field.php
+1.0.6:
+    - Add configurations
+    - add_configuration_table.php
+1.0.7:
+    - Add check list table
+    - add_checklist_table.php
+1.0.8:
+    - Add menu dish approval history
+    - add_menu_dish_approval_history.php
+2.0.0:
+    - Add public flag for recipe
+    - add_recipe_public_flag.php
+2.0.1:
+    - Add recipe description
+    - add_recipe_description_field.php
+3.0.0:
+    - Add bfg house locations
+    - add_house_locations.php
+3.0.1:
+    - Add meal plan repeats for house
+    - add_enable_meal_repeats_to_houses.php
+3.1.0:
+    - Add checklist setup table and modify checklists
+    - add_checklist_setup.php

@@ -1,0 +1,1100 @@
+<!-- Config -->
+<script type="text/javascript">
+	window.DASHBOARD_CONFIG = <?=json_encode($config)?>;
+</script>
+
+<!-- General Stuff -->
+
+<div class="ui modal generic-message-modal info">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		Title
+	</div>
+	<div class="content">
+		<h4 class="message">Message</h4>
+	</div>
+</div>
+
+<!-- Menu Details Window -->
+<div class="ui modal menu-details-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'>{{ house_text }}</div>
+		<div style="margin-top: 1em">
+			<div style="display: inline-block" class="ui positive button go-to-menu-button"><i class="calendar alternate outline icon"></i>View Menu</div>
+			<div style="display: inline-block" class="ui grey button submit-menu-button"><i class="arrow circle right icon"></i> Submit Menu</div>
+		</div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<div class="content">
+					<span class="week-menu-status">{{ week_menu_status }}</span>
+				</div>
+				<!-- <div class="ui grey button submit-menu-button"><i class="arrow alternate circle right icon"></i>Submit</div> -->
+			</div>
+			<div class="item menu-status-overview">
+				<div class="content status-details">
+					<!-- Placeholder, populated dynamically -->
+				</div>
+				<div style="display:none" class="ui error message comments">
+					<!-- Placeholder, populated dynamically -->
+				</div>
+			</div>
+			<div class="item">
+				<div class="content">
+					<h3>By Day:</h3>
+				</div>
+				<div class="content">
+					<div class="ui divided list by-day-status-list">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Meal Plan Status Modal -->
+<div class="ui modal meal-plan-details-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'>{{ house_text }}</div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<div class="content">
+					<span class="meal-plan-status">{{ week_menu_status }}</span>
+				</div>
+				<!-- <div class="ui grey button submit-menu-button"><i class="arrow alternate circle right icon"></i>Submit</div> -->
+			</div>
+			<div class="item meal-plan-status-overview">
+				
+			</div>
+			<div class="item">
+				<h3>Roster Signup</h3>
+				<div class="content">
+					<div class="ui divided list roster-sign-up-list">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- House Roster Modal -->
+<div class="ui modal house-roster-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'>{{ house_text }}</div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<h3>Student Roster</h3>
+				<div class="content">
+					<div class="ui divided list roster-list">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Ratings Summary Modal -->
+<div class="ui modal ratings-summary-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'>{{ house_text }}</div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item summary-section-container">
+				<h3 class="summary-section-title">Chef Rating</h3>
+				<div class="content">
+					<div class="ui divided list chef-ratings-summary">
+						
+					</div>
+				</div>
+			</div>
+			<div class="item summary-section-container">
+				<h3 class="summary-section-title">Meal Ratings</h3>
+				<div class="content">
+					<div class="ui divided list meal-ratings-summary">
+						
+					</div>
+				</div>
+			</div>
+			<div class="item summary-section-container">
+				<h3 class="summary-section-title">Requests &amp; Comments</h3>
+				<div class="content">
+					<div class="ui divided list requests-summary">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Meal Ratings Detail Modal -->
+<div class="ui modal meal-ratings-detail-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'></div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<div class="content">
+					<div class="ui divided list meal-ratings">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Chef Ratings Detail Modal -->
+<div class="ui modal chef-ratings-detail-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'></div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<div class="content">
+					<div class="ui divided list chef-ratings">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Requests Details Modal -->
+<div class="ui modal request-details-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'></div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<div class="content">
+					<div class="ui divided list requests">
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<div style="width:100%; height:100%" class="ui modal house-menu-week-view">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class='header-text'>[[ house_text menu week ]]</div>
+
+		{% if super_chef %}
+			<div class="ui positive ok button approve-button">
+				<i class="checkmark icon"></i>
+				Approve
+			</div>
+			<div class="ui negative cancel button deny-button">
+				<i class="thumbs down icon"></i>
+				Deny
+			</div>
+		{% endif %}
+	</div>
+</div>
+
+<div style="max-height:400px" class="ui modal confirm-remove-meal-repeats-modal">
+  <div class="ui icon header">
+    <i class="thumbs up icon"></i>
+    Confirm Action?
+  </div>
+  <div class="content">
+    <p>Do you want to turn off meal repeats and remove any meal repeats for this house?</p>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+{% if super_chef %}
+<div style="max-height:400px" class="ui modal deactivate-house-modal">
+  <div class="ui icon header">
+    <i class="thumbs up icon"></i>
+    Deactivate House?
+  </div>
+  <div class="content">
+    <p>Do you want to deactivate this house?</p>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+<div style="max-height:400px" class="ui modal approve-modal">
+  <div class="ui icon header">
+    <i class="thumbs up icon"></i>
+    Approve Menu?
+  </div>
+  <div class="content">
+    <p>Do you want to approve this menu?</p>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+<div style="max-height:400px" class="ui modal deny-modal">
+  <div class="ui icon header">
+    <i class="thumbs down icon"></i>
+    Deny Menu?
+  </div>
+  <div class="content">
+    <p>Do you want to deny this menu?</p>
+    <label>Reason:</label>
+    <br/>
+    <textarea style="width:400px; height: 150px">
+    </textarea>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+<!-- House Settings -->
+<div class="ui modal house-settings-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div><h4>House Name:</h4></div>
+		<div class="ui transparent icon input">
+			<input style="background-color: white !important" type="text" name="house_name">
+		</div>
+		<div class="ui positive ok button save-button">
+			<i class="checkmark icon"></i>
+			Save
+		</div>
+	</div>
+	<div class="scrolling content main-container">
+		<div class="ui relaxed divided list">
+			<div class="item">
+				<div class="content">
+					<fieldset>
+						<legend>Information</legend>
+						<div class="ui">
+							<label><h4>Access Code: </h4></label>
+							<span class="access-code-container"></span>
+						</div>
+						<div class="ui">
+							<label><h4>Live Out Student Access Code: </h4></label>
+							<span class="live-out-student-access-code-container"></span>
+						</div>
+						<div class="ui">
+							<label><h4>Test User Login/Pass: </h4></label>
+							<span class="test-user-login-container"></span>
+						</div>
+						<div class="ui grid">
+							<div class="sixteen wide column">
+								<label class="parent-house-label">
+									<h4>Location:
+									</h4>
+								</label><br/>
+								<div style="width:100% !important" class="ui selection dropdown house-location">
+									<input type="hidden" name="house_location">
+									<i class="dropdown icon"></i>
+									<div class="default text">House Location</div>
+									<div class="menu">
+									</div>
+								</div>
+							</div>
+							<div class="four wide column">
+								<label style="display:block"><h4>Max Registered Users: </h4></label>
+								<div class="ui input" style="max-width: 250px">
+									<input class="max-users" min="0" type="number" name="max_users" placeholder="Max users who can register"/>
+								</div>
+							</div>
+							<div class="four wide column">
+								<label style="display:block"><h4>Max Meals Per Week For Live Out Students: </h4></label>
+								<div class="ui input" style="max-width: 250px">
+									<input class="max-live-out-meals-per-week" min="0" type="number" name="max_live_out_meals_per_week" placeholder="Max meals per week for live out students"/>
+								</div>
+							</div>
+							<div class="eight wide column">
+							</div>
+							<div class="sixteen wide column">
+							</div>
+							<div class="eight wide column">
+								<label><h4>House Chef: </h4></label><br/>
+								<div style="width:90% !important" class="ui selection dropdown chef-select">
+									<input type="hidden" name="chef">
+									<i class="dropdown icon"></i>
+									<div class="default text">House Chef</div>
+									<div class="menu">
+									</div>
+								</div>
+							</div>
+							<div class="eight wide column">
+								<label><h4>Other House Chefs: </h4></label><br/>
+								<div style="width:100% !important" class="ui selection multiple dropdown other-chefs-select">
+									<input type="hidden" name="other_chefs">
+									<i class="dropdown icon"></i>
+									<div class="default text">Other House Chefs</div>
+									<div class="menu">
+									</div>
+								</div>
+							</div>
+							<div class="sixteen wide column" style="padding-top: .5em !important">
+								<label class="parent-house-label">
+									<h4>Parent House (Inherit house settings and menu):
+										<button class="ui negative button clear-parent-house">
+											Clear Selection
+										</button>
+									</h4>
+								</label><br/>
+								<div style="width:100% !important" class="ui selection dropdown parent-house">
+									<input type="hidden" name="parent_house">
+									<i class="dropdown icon"></i>
+									<div class="default text">Parent House</div>
+									<div class="menu">
+									</div>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+					<fieldset style="margin-top: 1rem">
+						<legend>Push Notification Options</legend>
+						<label><h4>Enable Chat Notification: </h4></label>
+						<div class="ui toggle checkbox enable-chat-notification">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Enable Menu Denied Notification: </h4></label>
+						<div class="ui toggle checkbox enable-menu-denied-notification">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Enable Signup Cutoff Notification: </h4></label>
+						<div class="ui toggle checkbox enable-signup-cutoff-notification">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Enable Menu Deadline Notification: </h4></label>
+						<div class="ui toggle checkbox enable-menu-deadline-notification">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Enable Budget Deadline Notification: </h4></label>
+						<div class="ui toggle checkbox enable-budget-deadline-notification">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Enable Signup Reminder Notification: </h4></label>
+						<div class="ui toggle checkbox enable-signup-reminder-notification">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div>
+					</fieldset>
+					<fieldset style="margin-top: .5em">
+						<legend>Other Options</legend>
+						<label><h4>Send Meal Plan Sign Up Emails: </h4></label>
+						<div class="ui toggle checkbox enable-meal-plan-signup-emails">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Can Bring Guest To Brunch (Sunday Only): </h4></label>
+						<div class="ui toggle checkbox bring-guest-for-brunch">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Enable Meal Repeats (Unchecking when this is checked removes repeats!): </h4></label>
+						<div class="ui toggle checkbox enable-meal-repeats">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Disable Meal Ratings In App: </h4></label>
+						<div class="ui toggle checkbox disable-meal-ratings">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Disable Chef Ratings In App: </h4></label>
+						<div class="ui toggle checkbox disable-chef-ratings">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Disable Requests & Comments In App</h4></label>
+						<div class="ui toggle checkbox disable-requests-comments">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Disable Meal Likes In App: </h4></label>
+						<div class="ui toggle checkbox disable-meal-likes">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Disable Chat In App: </h4></label>
+						<div class="ui toggle checkbox disable-chat">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div><br/>
+						<label><h4>Disable Chat Interactions In App: </h4></label>
+						<div class="ui toggle checkbox disable-chat-interactions">
+							<input type="checkbox">
+							<label>&nbsp;</label>
+						</div>
+					</fieldset>
+					<fieldset style="margin-top: .5em">
+						<legend>Checklist Setup</legend>
+						<button class="ui button add-checklist-item" style="margin-bottom: 5px">
+							Add Checklist Item
+						</button>
+						<div class="ui five column center aligned stackable divided grid segment house-checklist-setup-grid">
+							<div class="row header-row" style="border-bottom: 1px solid black;">
+								<div class="column grid-header">
+									Type
+								</div>
+								<div class="column grid-header">
+									Frequency
+								</div>
+								<div class="column grid-header">
+									Day of Week
+								</div>
+								<div class="column grid-header">
+									Hour of Day
+								</div>
+								<div class="column grid-header">
+									Action
+								</div>
+							</div>
+						</div>
+						<!-- <button class="ui negative button clear-parent-house">
+							Clear Selection
+						</button> -->
+					</fieldset>
+				</div>
+				<!--START CHECKBOXES-->
+				<div class="content edit-meal-service">
+					<h3>Meal Service Days</h3>
+
+					<!-- MONDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Monday</h3>
+						</div>
+						<div class="column monday-brunch-settings-container">
+							<div class="ui enable-meal-service checkbox monday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="monday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox monday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="monday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox monday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="monday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox monday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="monday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+
+					<!-- TUESDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Tuesday</h3>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox tuesday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="tuesday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox tuesday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="tuesday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox tuesday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="tuesday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox tuesday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="tuesday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+
+					<!-- WEDNESDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Wednesday</h3>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox wednesday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="wednesday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox wednesday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="wednesday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox wednesday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="wednesday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox wednesday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="wednesday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+
+					<!-- THURSDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Thursday</h3>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox thursday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="thursday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox thursday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="thursday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox thursday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="thursday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox thursday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="thursday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+
+					<!-- FRIDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Friday</h3>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox friday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="friday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox friday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="friday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox friday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="friday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox friday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="friday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+
+					<!-- SATURDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Saturday</h3>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox saturday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="saturday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox saturday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="saturday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox saturday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="saturday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox saturday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="saturday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+
+					<!-- SUNDAY -->
+					<div class="ui five column center aligned stackable divided grid segment meal-service-day-settings-grid">
+						<div class="column day-display-column">
+							<h3>Sunday</h3>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox sunday-brunch">
+								<input type="checkbox">
+								<label>Brunch</label>
+							</div>
+							<div day="sunday" type="brunch" class="extra-settings-container">
+							</div>
+						</div>
+						<div class="column">
+							<div class="ui enable-meal-service checkbox sunday-breakfast">
+								<input type="checkbox">
+								<label>Breakfast</label>
+							</div>
+							<div day="sunday" type="breakfast" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox sunday-lunch">
+								<input type="checkbox">
+								<label>Lunch</label>
+							</div>
+							<div day="sunday" type="lunch" class="extra-settings-container">
+							</div>
+						</div> 
+						<div class="column">
+							<div class="ui enable-meal-service checkbox sunday-dinner">
+								<input type="checkbox">
+								<label>Dinner</label>
+							</div>
+							<div day="sunday" type="dinner" class="extra-settings-container">
+							</div>
+						</div>
+					</div>
+				</div> <!--END CHECKBOXES-->
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Overall Settings -->
+<div class="ui modal overall-settings-modal">
+	<i style="right:0; top:0; color: white" class="close icon"></i>
+	<div class="header">
+		<div class="header-text">Settings</div>
+		<div class="ui positive ok button save-button">
+			<i class="checkmark icon"></i>
+			Save
+		</div>
+	</div>
+	<div class="content">
+		<div class="ui toggle checkbox enable-menu-cutoff">
+			<input type="checkbox">
+			<label>Enable Menu Cutoff (Tuesday 5 PM)</label>
+		</div><br/>
+		<div class="ui toggle checkbox enable-push-notifications">
+			<input type="checkbox">
+			<label>Enable Push Notifications</label>
+		</div><br/>
+		<div class="ui toggle checkbox enable-late-plate-emails">
+			<input type="checkbox">
+			<label>Enable Late Plate Emails</label>
+		</div>
+	</div>
+</div>
+
+{% endif %}
+
+<!-- Start of dashboard panels -->
+<div class="ui stackable two column grid">
+	<div class="ui active dimmer loading-mask">
+		<div class="ui loader"></div>
+	</div>
+	<div class="row">
+		<div class="sixteen wide column">
+			<label class="parent-house-label">
+				<h4>Location:
+				</h4>
+			</label><br/>
+			<div style="width:100% !important" class="ui selection dropdown house-location-picker">
+				<input type="hidden" name="house_location">
+				<i class="dropdown icon"></i>
+				<div class="default text">House Location</div>
+				<div class="menu">
+				</div>
+			</div>
+		</div>
+		<div class="sixteen wide column">
+			&nbsp;
+		</div>
+		<!-- Colum 1 Modules -->
+		<div class="column">
+			<div class="ui one stackable cards">
+
+				<!-- Welcome Card Module with Announcement Module -->
+				<div class="card">
+					<div class="content">
+						<div class="header">Welcome <span class="user">{{ user.first_name }} {{ user.last_name }}</span></div>
+						<!-- <h4 class="ui sub header">Your last login was <span>December 10, 2018 |  09:45:00am</span></h4> -->
+					</div>
+					<div class="content">
+						<div class="ui relaxed divided list">
+							{% if super_chef %}
+
+							<div class="item">
+								<div class="ui grey button edit-overall-settings"><i class="cogs icon"></i>Settings</div>
+							</div>
+							<div class="announcement-text announcement-text-edit">
+								<?=$richEditorField ? $richEditorField->render() : ''?>
+								<br/><div class="ui green button save-chef-announcement"><i class="save black icon"></i>Save</div>
+							</div>
+							{% else %}
+								<div class="chef-announcements">{{ announcements | raw }}</div>
+							{% endif %}
+						</div>
+						<div class="ui two column stackable grid">
+							<div class="row">
+								<div class="column">
+									<p class="header"><b>Dashboard Introduction</b></p>
+									<video width="100%" controls>
+										<source src="<?= '/plugins/raha/bfgmm/assets/help/Dashboard Intro Chef.mp4' ?>" type="video/mp4">
+											Your browser does not support the video tag.
+									</video>
+								</div>
+								<div class="column">
+									<p class="header"><b>App Introduction</b></p>
+									<video width="100%" controls>
+										<source src="<?= '/plugins/raha/bfgmm/assets/help/Intro to App Chef.mp4' ?>" type="video/mp4">
+											Your browser does not support the video tag.
+									</video>
+								</div>
+								<div class="column">
+									<p class="header"><b>Menu Calendar Management</b></p>
+									<video width="100%" controls>
+											<source src="<?= '/plugins/raha/bfgmm/assets/help/Menu Calendar Management Chef.mp4' ?>" type="video/mp4">
+												Your browser does not support the video tag.
+									</video>
+								</div>
+								<div class="column">
+									<p class="header"><b>Ratings and Requests</b></p>
+									<video width="100%" controls>
+										<source src="<?= '/plugins/raha/bfgmm/assets/help/Ratings and Requests Chef.mp4' ?>" type="video/mp4">
+											Your browser does not support the video tag.
+									</video>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- House List Card Super Chef -->
+				<div class="card">
+					<div class="content">
+						<div class="header house-list-header">
+							<span>House List</span> 
+							{% if super_chef %}
+							<button class="ui green button add-house-button">
+								Add House
+							</button>
+							{% endif %}
+						</div>	
+
+						<div class="content house-list">
+							<div class="ui middle aligned divided list">
+								{% for house in houses %}
+								<div class="item">
+
+									{% if super_chef %}
+										<div class="ui dropdown house-actions float-right">
+											<div class="text house-list-dropdown">Actions</div>
+											<i class="dropdown icon"></i>
+											<div class="menu house-actions-submenu">
+												<div class="ui grey item edit-house-settings" house-id="{{ house.id }}" house-name="{{ house.name }}">
+													<i class="cog icon"></i>
+													Edit
+												</div>
+												<div class="ui positive item view-house-menu" house-id="{{ house.id }}"><i class="calendar alternate outline icon"></i>View Menu</div>
+												<div class="ui positive item view-house-roster" house-id="{{ house.id }}" house-name="{{ house.name }}"><i class="users icon"></i>View Roster</div>
+												<div class="ui grey item view-ratings" house-id="{{ house.id }}" house-name="{{ house.name }}">
+													<i class="star icon"></i>
+													View Ratings/Requests
+												</div>
+												<div class="ui grey item deactivate-house" house-id="{{ house.id }}" house-name="{{ house.name }}">
+													<i class="delete icon"></i>
+													De/activate
+												</div>
+											</div>
+										</div>
+									{% else %}
+										<div class="ui dropdown house-actions float-right">
+											<div class="text">Actions</div>
+											<i class="dropdown icon"></i>
+											<div class="menu">
+												<div class="ui positive item view-house-menu" house-id="{{ house.id }}"><i class="calendar alternate outline icon"></i>View Menu</div>
+												<div class="ui positive item view-house-roster" house-id="{{ house.id }}" house-name="{{ house.name }}"><i class="users icon"></i>View Roster</div>
+												<div class="ui grey item view-ratings" house-id="{{ house.id }}" house-name="{{ house.name }}">
+													<i class="star icon"></i>
+													View Ratings/Requests
+												</div>
+											</div>
+										</div>
+									{% endif %}
+									<div class="content house-name">
+										{{ house.name }}
+									</div>
+								</div>
+								{% endfor %}
+							</div>                      
+						</div>
+					</div>
+				</div>
+
+			</div>          
+		</div>
+
+		<!-- Column Two Modules -->
+		<div class="column">
+			<div class="ui one stackable cards">
+
+				<!-- House Menu -->
+				<div class="card">
+					<div class="content">
+						<div class="header">House Menus</div>
+						<div class="content dash-house-menus">
+							<div class="ui styled fluid accordion">
+								{% for house in house_menu_weeks_with_status %}
+								<div class="{{ loop.first ? 'active' : '' }} title">
+									<small class="right floated"><strong>Upcoming Weeks Menu: <span class="upcoming-menu-status {{ house.upcoming_weeks_monday_date }}-status-monday-date-for-house-{{ house.id }}">{{ house.upcoming_weeks_menu_status }}</span></strong></small>
+									<i class="dropdown icon"></i>
+									{{ house.name }}
+								</div>
+								<div class="{{ loop.first ? 'active' : '' }} content week-menu-list">
+									<div class="ui middle aligned divided selection list">
+										{% for week in house.weeks %}
+										<div class="item" house-name="{{ house.name }}" house-id="{{ house.id }}" week-menu-data="{{ week | json_encode }}">
+											{% if week.menu_status == 'In Progress' %}
+											<div class="right floated content orange {{ week.monday_of_week }}-status-monday-date-for-house-{{ house.id }}">
+												<h4>In Progress <i class="circle outline icon"></i></h4>
+											</div>
+											{% elseif week.menu_status == 'Can Submit' %}
+											<div class="right floated content yellow {{ week.monday_of_week }}-status-monday-date-for-house-{{ house.id }}">
+												<h4>Can Submit <i class="hand point up outline icon"></i></h4>
+											</div>
+											{% elseif week.menu_status == 'Submitted' %}
+											<div class="right floated content blue {{ week.monday_of_week }}-status-monday-date-for-house-{{ house.id }}">
+												<h4>Submitted <i class="thumbs up outline icon"></i></h4>
+											</div>
+											{% elseif week.menu_status == 'Changes Needed' %}
+											<div class="right floated content red {{ week.monday_of_week }}-status-monday-date-for-house-{{ house.id }}">
+												<h4>Changes Needed <i class="exclamation circle icon"></i></h4>
+											</div>
+											{% elseif week.menu_status == 'Approved' %}
+											<div class="right floated content green {{ week.monday_of_week }}-status-monday-date-for-house-{{ house.id }}">
+												<h4>Approved <i class="check circle icon"></i></h4>
+											</div>
+											{% endif %}
+
+											<div class="content">
+												{{ week.display }}
+											</div>
+										</div>
+										{% endfor %}
+									</div>                                              
+								</div>
+								{% endfor %}
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Weekly Checklist - Not Super Chef -->
+				{% if check_list_items|length > 0 %}
+				<div class="card">
+					<div class="content">
+						<div class="header">Weekly Checklist For {{ this_weeks_date_range }}</div>
+					</div>
+					<div class="content weekly-checklist">
+						{% for check_list_item in check_list_items %}
+						<div>
+							<h4>{{ check_list_item.house }}</h4>
+						</div>
+						<div class="ui middle aligned divided list">
+							{% for item in check_list_item.items %}
+								<div class="item weekly-checklist-item">
+									<div class="left floated content">
+										{% if item.completed %}
+										<span completed="1" type="{{ item.type }}" checklist_setup_id="{{ item.id }}" class="checklist-check cursor-pointer"><i class="green check circle icon"></i></span>
+										{% else %}
+										<span completed="0" type="{{ item.type }}" checklist_setup_id="{{ item.id }}" class="checklist-check cursor-pointer"><i class="circle outline icon"></i></span>
+										{% endif %}
+									</div>
+									<div class="content">
+										<h4>{{ item.display }} | {{ item.due_display }}</h4>
+									</div>
+								</div>
+							{% endfor %}
+						</div>
+						{% endfor %}        
+					</div>
+				</div>
+				{% endif %}
+
+				<!-- House Meal Plans -->
+				{% if house_meal_plans_summary | length > 0 %}
+				<div class="card">
+					<div class="content">
+						<div class="header">House Meal Plans</div>
+						<div class="content">
+							<div class="ui styled fluid accordion">
+								{% for house in house_meal_plans_summary %}
+								<div class="{{ loop.first ? 'active' : '' }} title">
+									<i class="dropdown icon"></i>
+									{{ house.name }}
+								</div>
+								<div class="{{ loop.first ? 'active' : '' }} content meal-plan-summary-list">
+									<div class="ui middle aligned divided selection list">
+										{% for meal_plan_group in house.meal_plans_grouped %}
+										<h2>{{ meal_plan_group.display }}</h2>
+											{% for meal_plan in meal_plan_group.meal_times %}
+												<div class="meal-plan-summary-item item" house-name="{{ house.name }}" house-id="{{ house.id }}" meal-plan-data="{{ meal_plan | json_encode }}" house-meal-time="{{ house.meal_time }}|{{ house.meal_datetime}}">
+													{% if meal_plan.finalized == true %}
+														<div class="right floated content green">
+															<h4>Sign Ups Finalized <i class="check circle icon"></i></h4>
+														</div>
+													{% else %}
+														<div class="right floated content yellow">
+															<h4>Sign Ups Still Active <i class="exclamation circle icon yellow"></i></h4>
+														</div>
+													{% endif %}
+													<div class="content">
+														{{ meal_plan.meal_time }} - {{ meal_plan.count }} Signed Up
+													</div>
+												</div>
+											{% endfor %}
+										{% endfor %}
+									</div>                                              
+								</div>
+								{% endfor %}
+							</div>
+						</div>
+					</div>
+				</div>
+				{% endif %}
+			</div>
+		</div>
+	</div>
+</div>

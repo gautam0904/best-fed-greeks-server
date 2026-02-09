@@ -1,0 +1,17 @@
+==
+function onStart()
+{
+    $self = $this->vars;
+    $this->page->itemsPerPage = $this->controller->findComponentByName('portfolioItems')->property('itemsPerPage');
+}
+==
+{% for item in items %}
+    <div class="cell small-12 medium-6 large-4 hero-image-container">
+        <a href="{{ item.url }}">
+            <figure>
+                <img src="{{ item.hero_image.getPath() }}">
+                <figcaption><span>{{ item.title }}</span></figcaption>
+            </figure>
+        </a>
+    </div>
+{% endfor  %}

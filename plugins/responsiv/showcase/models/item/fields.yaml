@@ -1,0 +1,156 @@
+# ===================================
+#  Field Definitions
+# ===================================
+
+fields:
+
+    title:
+        label: responsiv.showcase::lang.item.title
+        span: left
+        placeholder: responsiv.showcase::lang.item.title_placeholder
+
+    slug:
+        label: responsiv.showcase::lang.item.slug
+        span: right
+        placeholder: responsiv.showcase::lang.item.slug_placeholder
+        preset: title
+
+    toolbar:
+        type: partial
+        path: item_toolbar
+        cssClass: collapse-visible
+
+secondaryTabs:
+    stretch: true
+    fields:
+        content:
+            tab: responsiv.showcase::lang.item.tab_content
+            stretch: true
+            type: richeditor
+            size: giant
+
+        # Visbility
+
+        is_visible:
+            label: responsiv.showcase::lang.item.is_visible
+            comment: responsiv.showcase::lang.item.is_visible_comment
+            tab: responsiv.showcase::lang.item.tab_visibility
+            span: left
+            type: checkbox
+            default: true
+
+        categories_section:
+            type: section
+            label: responsiv.showcase::lang.item.categories
+            comment: responsiv.showcase::lang.item.categories_comment
+            tab: responsiv.showcase::lang.item.tab_visibility
+
+        categories:
+            type: relation
+            placeholder: responsiv.showcase::lang.item.categories_placeholder
+            tab: responsiv.showcase::lang.item.tab_visibility
+
+        # Details
+
+        tagline:
+            tab: responsiv.showcase::lang.item.tab_details
+            label: responsiv.showcase::lang.item.tagline
+            comment: responsiv.showcase::lang.item.tagline_comment
+
+        description:
+            tab: responsiv.showcase::lang.item.tab_details
+            label: responsiv.showcase::lang.item.description
+            comment: responsiv.showcase::lang.item.description_comment
+            type: textarea
+            size: small
+
+        website:
+            tab: responsiv.showcase::lang.item.tab_details
+            label: responsiv.showcase::lang.item.website
+            comment: responsiv.showcase::lang.item.website_comment
+            span: auto
+
+        completed_at:
+            tab: responsiv.showcase::lang.item.tab_details
+            label: responsiv.showcase::lang.item.completed_at
+            comment: responsiv.showcase::lang.item.completed_at_comment
+            type: datepicker
+            mode: date
+            span: auto
+
+        # Imagery
+
+        hero_image:
+            tab: responsiv.showcase::lang.item.tab_imagery
+            label: responsiv.showcase::lang.item.hero_image
+            commentAbove: responsiv.showcase::lang.item.hero_image_comment
+            type: fileupload
+            mode: image
+            image-width: 300
+            image-height: 300
+            span: left
+
+        images:
+            tab: responsiv.showcase::lang.item.tab_imagery
+            label: responsiv.showcase::lang.item.images
+            commentAbove: responsiv.showcase::lang.item.images_comment
+            type: fileupload
+            mode: image
+            image-width: 150
+            image-height: 150
+            span: right
+
+        # Contact
+
+        quote:
+            tab: responsiv.showcase::lang.item.tab_contact
+            label: responsiv.showcase::lang.item.quote
+            comment: responsiv.showcase::lang.item.quote_comment
+            type: textarea
+            size: tiny
+
+        name:
+            tab: responsiv.showcase::lang.item.tab_contact
+            label: responsiv.showcase::lang.item.name
+            comment: responsiv.showcase::lang.item.name_comment
+            span: auto
+
+        avatar:
+            label: responsiv.showcase::lang.item.avatar
+            context: [create, update]
+            span: auto
+            tab: responsiv.showcase::lang.item.tab_contact
+            type: fileupload
+            mode: image
+            imageWidth: 65
+            imageHeight: 65
+
+        company:
+            tab: responsiv.showcase::lang.item.tab_contact
+            label: responsiv.showcase::lang.item.company
+            comment: responsiv.showcase::lang.item.company_comment
+            span: auto
+
+        logo:
+            label: responsiv.showcase::lang.item.logo
+            context: [create, update]
+            span: auto
+            tab: responsiv.showcase::lang.item.tab_contact
+            type: fileupload
+            mode: image
+            imageWidth: 265
+            imageHeight: 65
+
+        # Meta
+
+        meta_title:
+            tab: responsiv.showcase::lang.item.tab_meta
+            label: responsiv.showcase::lang.item.meta_title
+            comment: responsiv.showcase::lang.item.meta_title_comment
+
+        meta_description:
+            tab: responsiv.showcase::lang.item.tab_meta
+            label: responsiv.showcase::lang.item.meta_description
+            comment: responsiv.showcase::lang.item.meta_description_comment
+            type: textarea
+            size: small

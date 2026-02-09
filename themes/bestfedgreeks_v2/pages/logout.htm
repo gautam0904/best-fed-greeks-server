@@ -1,0 +1,16 @@
+title = "Login"
+url = "/logout"
+layout = "default"
+is_hidden = 0
+robot_index = "index"
+robot_follow = "follow"
+
+==
+<?php
+function onEnd() {
+	Auth::logout();
+	return Redirect::to('/');
+}
+?>
+==
+&nbsp;

@@ -1,0 +1,38 @@
+<div class="row sign-in-bg">
+    <div class="row login-container">
+        <div class="columns small-12 medium-2">&nbsp;</div>
+        <div class="columns small-12 medium-8">
+            {% if not user %}
+
+                <div class="row form-container">
+
+                    <div class="col-md-12 sign-in-container">
+                        <h3><strong>Help sign in for student</strong></h3>
+                        {% partial __SELF__ ~ '::signin' %}
+                    </div>
+
+
+
+                    <div class="col-md-12 register-container">
+
+                        {% partial __SELF__ ~ '::register' %}
+
+                        {% else %}
+
+                            {% partial __SELF__ ~ '::activation_check' %}
+
+                            {% partial __SELF__ ~ '::update' %}
+
+                            {% partial __SELF__ ~ '::deactivate_link' %}
+
+                        {% endif %}
+                    </div>
+
+                </div>
+        </div>
+        <div class="columns small-12 medium-2">&nbsp;</div>
+    </div>    
+</div>
+
+
+

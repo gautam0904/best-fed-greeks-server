@@ -1,0 +1,262 @@
+title = "Best Fed Greeks | Join Our Crew"
+url = "/work-with-us"
+layout = "default"
+meta_title = "Best Fed Greeks | Join Our Crew"
+meta_description = "Join The Best Fed Crew"
+is_hidden = 0
+seo_keywords = "serve, food, catering, experience, healthy,  5-star,  Lawrence, KS"
+robot_index = "index"
+robot_follow = "follow"
+
+[testimonials]
+==
+<?php
+
+use RAHA\BFGMM\Models\Configurations;
+use RAHA\BestfedGreeksUsers\Models\WorkWithUsContact;
+
+function onStart() {
+$this['work_with_us_page'] = true;
+}
+
+function onWorkWithUsFormSubmit() {
+    // Collect input
+    $request = request();
+    $name = post('name');
+    $email = post('email');
+    $message = post('message');
+
+    $to = Configurations::publicContactEmail();
+
+    $params = $request->all();
+    $params['from_email'] = $params['email'];
+    $params['custom_message'] = $params['message'];
+    $params['formatted_custom_message'] = str_replace(array("\r\n", "\n"), "<br/>", $params['message']);
+
+    $resume = null;
+    try {
+        $work_with_us_model = WorkWithUsContact::create($params);
+        $resume = $work_with_us_model->work_with_us_resume;
+    }
+    catch(\Exception $e) {
+        Log::error(new \October\Rain\Exception\ApplicationException($e->getMessage()));
+    }
+
+    Mail::send('raha.bestfedgreeksusers::mail.work_with_us', $params, function($message) use ($name, $email, $to, $resume) {
+        $message->to($to);
+        $message->replyTo($email, $name);
+
+        if($resume) {
+            $message->attach($_FILES['work_with_us_resume']['tmp_name'], ['as' => 'resume.pdf', 'mime' => 'application/pdf']);
+        }
+    });
+
+    return [
+        'success'=>true
+    ];
+}
+?>
+==
+<section class="work-with-us-hero-section">
+    <img class="hero-image" src="{{ 'dist/assets/img/cropped-headers/JoinOurCrew_header_7x5.jpg'|theme }}" alt="Best Fed Greeks">
+    <div class="hero-section-text">
+        <h4 class="poppins-light font-size-36">Want to join our team?</h4>
+        <h1 class="poppins-medium font-size-48">Get ready for the best job in the food service industry!</h1>
+        <p class="work-sans-light font-size-18">Best Fed Greeks is always looking for humble, passionate chefs to become part of the family.</p>
+    </div>
+</section>
+<section class="grid-x padding-top-1x padding-7-5-sides">
+<!-- 	<div class="small-12 medium-1">
+	</div> -->
+<!--     <div class="small-12 medium-2 padding-sides-quarter-1x">
+        <img src="{{ 'dist/assets/img/work-with-us/Chef1.jpg'|theme }}" alt="Best Fed Greeks">
+    </div> -->
+    <div class="small-12 medium-3 padding-sides-right-quarter-1x">
+        <img src="{{ 'dist/assets/img/work-with-us/Chef2.jpg'|theme }}" alt="Best Fed Greeks">
+    </div>
+    <div class="small-12 medium-3 padding-sides-right-quarter-1x">
+        <img src="{{ 'dist/assets/img/work-with-us/Chef3.jpg'|theme }}" alt="Best Fed Greeks">
+    </div>
+    <div class="small-12 medium-3 padding-sides-right-quarter-1x">
+        <img src="{{ 'dist/assets/img/work-with-us/Chef4.jpeg'|theme }}" alt="Best Fed Greeks">
+    </div>
+    <div class="small-12 medium-3 padding-sides-right-quarter-1x">
+        <img src="{{ 'dist/assets/img/work-with-us/Chef5.jpeg'|theme }}" alt="Best Fed Greeks">
+    </div>
+    <!-- <div class="small-12 medium-1">
+    </div> -->
+</section>
+<section class="grid-x padding-7-5-sides padding-top-1x padding-bottom-2x">
+    <div class="cell small-12 large-6 align-self-middle">
+    	<div class="padding-right-2x">
+	        <h3 class="poppins-light font-size-36">What you'll be doing</h3>
+	        <p class="work-sans-light font-size-18">As an executive chef for Best Fed Greeks, you will be responsible for creating delicious balanced meals from scratch daily, planning diverse weekly menus, managing a generous food budget, ordering from select food vendors, creating a positive and comfortable working relationship with co-workers and chapter members, and most importantly having fun. 
+	        </p>
+    	</div>
+    </div>
+    <div class="cell small-12 large-6 align-self-middle">
+        <img
+            src="{{ 'dist/assets/img/work-with-us/JoinOurCrew1.jpeg'|theme }}"
+            alt="What you'll be doing"
+            class="float-center"
+        >
+    </div>
+</section>
+<section class="grid-x padding-7-5-sides light-gray-container padding-top-1x">
+	<div class="small-12">
+		<h3 class="poppins-light font-size-36">What we bring to the table</h3>
+	</div>
+	<div class="small-12 show-for-medium medium-4 font-size-18">
+		<ul class="work-sans-light font-size-18 padding-1x">
+			<li>Highly competitive wages</li>
+			<li>Equal Opportunity Employer with a family friendly schedule</li>
+			<li>Consistent and predictable scheduling</li>
+			<li>Minimal nights and weekends</li>
+			<li>Summers off</li>
+			<li>Up to 6 weeks paid time off during all academic breaks</li>
+		</ul>
+	</div>
+    <div class="small-12 show-for-medium medium-4 font-size-18 padding-1x">
+    	<ul class="work-sans-light font-size-18">
+    		<li>Promotions from within</li>
+			<li>Health insurance options</li>
+			<li>Paid life insurance</li>
+			<li>Dental & vision insurance available</li>
+			<li>Company matching 401k plans available for all staff</li>
+    	</ul>
+    </div>
+	<div class="small-12 show-for-medium medium-4 font-size-18 padding-1x">
+		<ul class="work-sans-light font-size-18">
+    		<li>Paid Maternity & Paternity leave after one year of employment with the same benefits offered to LGBTQ+ and adopting parents</li>
+			<li>Culinary freedom to cook the food you’re passionate about</li>
+			<li>No corporate nonsense</li>
+    	</ul>
+    </div>
+    <div class="small-12 show-for-small-only medium-4 font-size-18 padding-1x">
+        <ul class="work-sans-light font-size-18">
+            <li>Highly competitive wages</li>
+            <li>Equal Opportunity Employer with a family friendly schedule</li>
+            <li>Consistent and predictable scheduling</li>
+            <li>Minimal nights and weekends</li>
+            <li>Summers off</li>
+            <li>Up to 6 weeks paid time off during all academic breaks</li>
+
+            <li>Promotions from within</li>
+            <li>Health insurance options</li>
+            <li>Paid life insurance</li>
+            <li>Dental & vision insurance available</li>
+            <li>Company matching 401k plans available for all staff</li>
+
+            <li>Paid Maternity & Paternity leave after one year of employment with the same benefits offered to LGBTQ+ and adopting parents</li>
+            <li>Culinary freedom to cook the food you’re passionate about</li>
+            <li>No corporate nonsense</li>
+        </ul>
+    </div>
+</section>
+<section class="grid-x padding-7-5-sides padding-top-2x padding-bottom-2x">
+    <div class="cell small-12 large-6 align-self-middle">
+        <img
+            src="{{ 'dist/assets/img/work-with-us/JoinOurCrew2.jpeg'|theme }}"
+            alt="What you'll be doing"
+            class="float-center"
+        >
+    </div>
+    <div class="cell small-12 large-6 align-self-middle padding-left-1x padding-top-1x">
+        <h3 class="poppins-light font-size-36">What we look for in our chefs</h3>
+    	<ul class="work-sans-light font-size-18">
+    		<li>3-5 years kitchen experience</li>
+			<li>Catering experience preferred</li>
+			<li>ServSafe certified</li>
+			<li>Experience cooking for dietary restrictions</li>
+			<li>Organized and clean</li>
+			<li>Service-minded</li>
+			<li>Effective communication skills</li>
+			<li>A great personality!</li>
+		</ul>
+    </div>
+</section>
+
+<div class="reveal" id="form-send-load-modal" data-reveal>
+    <img width=100 height=100 src="{{'dist/assets/img/loading.gif' | theme}}"></img>
+    <p>Sending application, please wait...</p>
+</div>
+<div class="reveal" id="form-after-send-modal" data-reveal>
+    <h1>Thanks!</h1>
+    <p>Give us time to review your application. We will get in touch!</p>
+    <button class="close-button" data-close aria-label="Close modal" type="button">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<section class="grid-x padding-2x padding-top-1x light-gray-container">
+    <div class="small-12">
+        <h3 class="poppins-light font-size-36 text-center">Like what you see?</h3>
+    </div>
+    <div class="small-12">
+        <h3 class="poppins-medium font-size-48 text-center">Apply to be part of the family</h3>
+    </div>
+    <div class="small-12">
+        <form class="grid-x work-with-us-form-tag padding-top-1x" onsubmit="return false" role="form" data-abide data-request-files novalidate>
+            <div data-abide-error id="form-error-validation-modal" class="alert callout" style="display: none; margin:auto">
+                <p><i class="fi-alert"></i> Please fill out all the fields with an "*" and make sure you entered a valid email</p>
+            </div>
+            <div class="cell small-12 large-8 large-offset-2 large-pull-2 add-padding contact-form">
+                <div class="grid-x">
+                    <div class="cell small-12 large-6">
+                            <div class="text-center">
+                                <label>
+                                        <input class="input" name="name" type="text" placeholder="Name*" required>
+                                </label>
+                            </div>
+                            <div class="text-center">
+                                <label>
+                                        <input class="input" name="email" type="email" pattern="email" placeholder="Email*" required>
+                                </label>
+                            </div>
+                            <div class="text-center">
+                                <label>
+                                        <input class="input" name="phone_number" type="text" placeholder="Phone Number* (E.G. 123-456-7890)" required>
+                                        <span class="form-error" data-form-error-for="phone_number">
+                                            Please enter a valid phone number (ex. 785-555-5555)
+                                        </span>
+                                </label>
+                            </div>
+                            <div class="text-center">
+                                <label>
+                                        <input class="input" name="city" type="text" placeholder="City*" required>
+                                </label>
+                            </div>
+                            <div class="text-center">
+                                <label>
+                                        <input class="input" name="state" type="text" placeholder="State*" required>
+                                </label>
+                            </div>
+                    </div>
+                    <div class="cell small-12 large-6 padding-left-large-1x">
+                            <div class="text-center">
+                                <label>
+                                        <textarea class="input" name="message" placeholder="Tell us about yourself?" rows="5" required></textarea>
+                                </label>
+                            </div>
+                            <div class="text-center">
+                                <div class="file-up" data-file-input>
+                                    <div class="">
+                                        Upload Resume*
+                                    </div>
+                                    <label for="file_upload">
+                                        <span class="file-up__label__text">
+                                            Select File
+                                        </span>
+                                        <input type="file" name="work_with_us_resume" id="file_upload" accept="application/pdf" required>
+                                    </label>
+                                </div>
+                            </div>
+                    </div>
+                </div>
+
+                <div class="cell small-12 large-6">             
+                    <input type="submit" class="bfg-button-1 expanded large button" style="background-color: #00A9E0; font-weight: bold" value="Submit">
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

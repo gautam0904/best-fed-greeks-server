@@ -1,0 +1,47 @@
+title = "Our Work"
+url = "/our-work/:page?"
+layout = "default"
+meta_title = "A Collection of Culinary Creations"
+meta_description = "This is a showcase of some of the meals that we have cooked for our chapters. We love what we do and are proud to show off some of our favorite meals"
+is_hidden = 0
+robot_index = "index"
+robot_follow = "follow"
+
+[showcaseItems portfolioItems]
+pageNumber = "{{ :page }}"
+itemsPerPage = 9
+noItemsMessage = "No items found"
+sortOrder = "sort_order asc"
+categoryPage = "portfolio-category"
+itemPage = "portfolio-item"
+
+[showcaseCategories portfolioCategories]
+slug = "{{ :slug }}"
+displayEmpty = 1
+categoryPage = "portfolio-category"
+==
+
+<section class="grid-x grid-padding-x stripe-1 shadow">
+    <div class="cell small-12 large-5 align-self-middle stripe-image">
+        <img
+            src="{{ 'dist/assets/img/BFG-Chef-3.jpg'|theme }}"
+            alt="Picture of Best Fed Greeks Chef Working"
+            class="float-center"
+			style="width: 100%; height: 100%; object-fit: cover;"
+        >
+    </div>
+    <div class="cell small-12 large-7 align-self-middle stripe-text">
+        <h1>Our Culinary Showcase</h1>
+        <p>This is a showcase of some of the meals that we have
+            cooked for our chapters. We love what we do and are
+            proud to show off some of our favorite meals. If you
+            are interested in what we do and would like to know
+            more we would love to hear from you.
+        </p>
+        <a href="/contact" class="button hollow large">Say Hello</a>
+    </div>
+</section>
+
+<div class="grid-x portfolio-container">
+        {% component 'portfolioItems' %}
+</div>

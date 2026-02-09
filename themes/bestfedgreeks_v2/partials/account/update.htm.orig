@@ -1,0 +1,30 @@
+<div class="columns small-12 medium-2">&nbsp;</div>
+<div class="columns small-12 medium-8">
+    {{ form_ajax('onUpdate', { model: user }) }}
+
+        <div class="form-group">
+            <label for="accountName">Name</label>
+            <input name="name" type="text" class="form-control" id="accountName" value="{{ form_value('name') }}">
+        </div>
+
+        <div class="form-group">
+            <label for="accountName">Food Allergies</label>
+            <textarea name="allergies" class="form-control" id="allergies" rows=5>{{ form_value('allergies') }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="accountPassword">New Password</label>
+            <input name="password" type="password" class="form-control" id="accountPassword">
+        </div>
+
+        <div class="form-group">
+            <label for="accountPasswordConfirm">Confirm New Password</label>
+            <input name="password_confirmation" type="password" class="form-control" id="accountPasswordConfirm">
+        </div>
+
+        <button type="submit" class="btn btn-default">Save</button>
+
+    {{ form_close() }}   
+</div>
+<div class="columns small-12 medium-2">&nbsp;</div>
+

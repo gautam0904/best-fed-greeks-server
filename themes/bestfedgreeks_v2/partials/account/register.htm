@@ -1,0 +1,32 @@
+<script type="text/javascript">
+function registerAjaxSuccess(context, data) {
+
+}
+function registerAjaxComplete(context, data) {
+    var d = null
+
+    try {
+        d = $.parseJSON(data.responseText);
+    }
+    catch(e) {
+
+    }
+
+    if(!d || !d['success']) {
+        $('#form-after-send-modal h1').html('Error');
+        $('#form-after-send-modal p').html(d && d.result ? d.result : '');
+    }
+
+    if(d && d['success']) {
+        $('#form-after-send-modal h1').html('Registration Success');
+        $('#form-after-send-modal p').html('Successfully registered. Please check your email for an activation link.');
+        $('#form-send-load-modal').foundation('open');
+    }
+
+    $('#form-send-load-modal').foundation('close');
+    $('#form-after-send-modal').foundation('open');
+}
+$('button[name="registerBtn"]').on('click', function() {
+    $('#form-send-load-modal').foundation('open');
+});
+</script>

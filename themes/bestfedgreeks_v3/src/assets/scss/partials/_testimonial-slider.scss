@@ -1,0 +1,26 @@
+.testimonials-home-container {
+    background: $primary-color;
+    padding: 3rem;
+    background-size: cover;
+    display: -webkit-flex; /* Safari */
+    display: flex;
+    border-top: 10px solid $primary-color;
+    border-bottom: 10px solid $primary-color;
+    @include breakpoint(small only) {
+        padding: 3rem 1rem;
+    }
+
+    .testimonial-content-container {
+        background-color: $primary-color;
+        color: $black;
+        padding: 2rem 4rem;
+        font-size: 1.25em;
+        @include breakpoint(small only) {
+            padding: 1rem;
+        }
+        h3,h4 {
+            font-size: 2em;
+            text-align: right;
+        }
+    }
+}

@@ -1,0 +1,289 @@
+.portfolio-breadcrumbs {
+    background-color: $dark-gray;
+    padding: 1.25rem .75rem;
+    line-height: 3rem;
+
+    a {
+        color: $white;
+        font-size: 1.5rem;
+        &:hover {
+            color:darken($white, 5%);
+        }
+        @include breakpoint(medium down) {
+            text-align: center;
+        }
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+.portfolio-container {
+    padding: 1.25rem;
+    h3 {
+        font-size: 2rem;
+        font-weight: bold;
+        color: $primary-color;
+    }
+}
+
+.portfolio-list-header-container {
+    margin-bottom: 3rem;
+    
+    .portfolio-list-header {
+        background-color: $dark-gray;
+        color: #fff;
+        height: 35px;
+    }
+
+    h4 {
+        float: left;
+        font-weight:bold;
+    }
+
+    h5 {
+        float: right;
+    }
+    
+}
+
+.portfolio-category-header-container,.portfolio-brand-header-container {
+    font-weight:bold;
+    color:$white;
+    width:100%;
+
+    a {
+        &:hover {
+            color:darken($white, 20%);
+        }
+    }
+}
+
+/**
+ * Sets the styling thumbnail overlay
+ */
+
+.portfolio-thumbmail {
+    position: relative;
+    border: 0px solid black;
+}
+
+.portfolio-thumbnail-overlay {
+    position: absolute;
+    bottom: 0;
+    top: 0;
+    right: 0;
+    left: 0;
+    background-color: transparentize(#000, .35);
+    border-radius: 0px 0px 6px 6px;
+    text-align: left;
+    color: #fff;
+    opacity: 0;
+    
+    &:hover {
+        -webkit-transition: opacity .4s ease-in;
+       -moz-transition: opacity .4s ease-in;
+        -o-transition: opacity .4s ease-in;
+        opacity: 1;
+    }
+    
+    i {
+        margin-left: 43%;
+        margin-right: auto;
+        margin-top: 30%;
+        font-size: 4rem;
+        opacity: .5;
+    }
+}
+
+/** Styles out the grid photos on the main portfolio landing page **/
+
+.portfolio-item-list {
+
+    .hero-image {
+        width:100%;
+        border: 0px solid black;
+        border-radius: 0px 0px 6px 6px;
+        display:block;
+        margin:auto;
+    }
+    .title {
+        text-align:center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        padding-left: .75rem;
+        padding-right: .75rem;
+        text-transform: capitalize;
+        background-color: $secondary-color;
+        border-radius: 6px 6px 0px 0px;
+    }
+    .column:last-child:not(:first-child), .columns:last-child:not(:first-child) {
+        float:left;
+    }
+    
+    .container {
+        margin-bottom:1rem;
+    }
+
+    .thumbnail {
+        margin:auto;
+        display:block;
+    }
+    .content {
+        margin-top:1rem;
+        margin-bottom:2rem;
+        font-style:italic;
+    }
+
+    .portfolio-thumbnail-overlay {
+        position:absolute;
+        bottom:0;
+        button {
+            bottom:0;
+            position:absolute;
+            margin:0;
+        }
+    }
+    
+    a {
+
+        color: $white;
+        
+        &:hover {
+            color: darken(#fff, 5%);
+        }
+    }
+}
+
+.portfolio-pagination-container {
+    .pagination li.active {
+        background-color:rgba(161, 38, 65, 0.28);
+    }
+}
+
+.back-to-portfolio-from-item {
+    color:$primary-color;
+
+    &:hover {
+        color:white;
+    }
+    
+    i {
+        padding-right:.5rem;
+    }
+}
+
+.portfolio-item-container {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    width: 98%;
+}
+
+.portfolio-item-content-container {
+    border-right: 1px solid #CCB8B8;
+    .title {
+        
+        h3 {
+            font-size: 1.75rem;
+            font-weight: bold;
+            color: $primary-color;
+        }
+        
+        h5 {
+            font-size: 1.15rem;
+            font-style:italic;
+            margin-bottom:1rem;
+        }
+        margin-bottom:1rem;
+    }
+    
+    .services-performed {
+        margin-top: 1.85rem;
+        margin-bottom: 1.85rem;
+    }
+    
+    .underline {
+        border-bottom: 1px solid #CCB8B8;
+    }
+}
+
+.portfolio-item-images-container {
+    .column:last-child:not(:first-child), .columns:last-child:not(:first-child) {
+        float:left;
+    }
+
+    .thumbnail {
+        display:block;
+        border: 0px solid black;
+    }
+    
+    img {
+        width:100%;
+        border-radius: $global-radius;
+    }
+    
+    .hero-image-portfolio-item {
+        width: 100%;
+        border-radius: $global-radius;
+    }
+}
+
+#fullScreenPhotos {
+    z-index:100000;
+    background-color:transparentize(lighten($black, 10%), .1);
+
+    .orbit-container {
+        &:focus {
+            outline: 0px solid black;
+        }
+    }
+
+    .close-button {
+        border-radius:$global-radius;
+        width:2rem;
+        height:2rem;
+        color:$white;
+        background-color:$secondary-color;
+        cursor: pointer;
+
+        &:hover {
+            background-color:darken($white, 3%);
+            color:darken($secondary-color, 2%);
+        }
+    }
+
+    .orbit-previous, .orbit-next {
+        z-index:100010;
+        border-radius:$global-radius;
+        width:3rem;
+        height:3rem;
+        color:$white;
+        background-color:lighten($primary-color, 10%);
+        cursor: pointer;
+
+        @include breakpoint (medium down) {
+            display:none;            
+        }
+
+        &:hover {
+            background-color:darken($white, 5%);
+            color:lighten($primary-color, 10%);
+        }
+    }
+
+    .close-button {
+        z-index:100010;
+    }
+
+
+    img {
+        border-radius: $global-radius;
+        display:block;
+        margin:auto;
+        max-height:70%;
+        margin-top:3rem;
+    }
+}

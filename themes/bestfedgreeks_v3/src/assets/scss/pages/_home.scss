@@ -1,0 +1,253 @@
+$hero-height: 80vh;
+
+img.hero-image {
+    width: 100%;
+    object-fit: cover;
+    height: auto;
+    max-height: 980px;
+}
+.home-hero-section {
+    img.hero-image {
+        object-position: center;
+        @include breakpoint(large up) {
+            filter: brightness(0.8);
+        }
+        @include breakpoint(medium only) {
+            filter: brightness(0.7);
+        }
+
+        @include breakpoint(small only) {
+            filter: brightness(0.6);
+        }
+    }
+
+    .hero-section-text {
+        max-width: 40%;
+        position: absolute;
+        top: 50%;
+        color: $white;
+        padding-left: 7.5%;
+        @include breakpoint(medium only) {
+            max-width: 80%;
+            position: absolute;
+            top: 40%;
+        }
+        @include breakpoint(small only) {
+            max-width: 100%;
+            position: absolute;
+            top: 15%;
+            padding-left: 2.5%;
+            padding-right: 2.5%;
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+        }
+    }
+}
+
+.meet-us-hero-section {
+    img.hero-image {
+        /*-webkit-transform: scaleX(-1);
+        transform: scaleX(-1);*/
+        object-position: top;
+        @include breakpoint(large up) {
+            filter: brightness(.9);
+        }
+        @include breakpoint(medium only) {
+            filter: brightness(0.5);
+        }
+
+        @include breakpoint(small only) {
+            filter: brightness(0.5);
+        }
+    }
+
+    .hero-section-text {
+        max-width: 40%;
+        position: absolute;
+        bottom: 10%;
+        left: 0%;
+        color: $white;
+        padding-left: 7.5%;
+        @include breakpoint(medium only) {
+            max-width: 80%;
+            position: absolute;
+            top: unset;
+            bottom: 20%;
+        }
+        @include breakpoint(small only) {
+            max-width: 100%;
+            position: absolute;
+            top: 15%;
+            padding-left: 2.5%;
+            padding-right: 2.5%;
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+        }
+    }
+}
+
+.the-food-hero-section {
+    img.hero-image {
+        filter: brightness(0.75);
+    }
+
+    .hero-section-text {
+        filter: brightness(1);
+        max-width: 40%;
+        position: absolute;
+        top: 50%;
+        color: $white;
+        padding-left: 7.5%;
+        @include breakpoint(medium only) {
+            max-width: 80%;
+            top: 20%;
+        }
+        @include breakpoint(small only) {
+            max-width: 100%;
+            position: absolute;
+            top: 15%;
+            padding-left: 2.5%;
+            padding-right: 2.5%;
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+        }
+    }
+}
+
+.the-experience-hero-section {
+    img.hero-image {
+        filter: brightness(0.75);
+        object-position: top;
+    }
+
+    .hero-section-text {
+        max-width: 45%;
+        position: absolute;
+        top: 40%;
+        padding-left: 7.5%;
+        color: $white;
+        @include breakpoint(medium only) {
+            max-width: 80%;
+            top: 15%;
+        }
+        @include breakpoint(small only) {
+            max-width: 100%;
+            top: 15%;
+            padding-left: 2.5%;
+            padding-right: 2.5%;
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+        }
+    }
+}
+
+.work-with-us-hero-section {
+    img.hero-image {
+        filter: brightness(1);
+        object-position: top
+    }
+
+
+    .hero-section-text {
+        max-width: 50%;
+        position: absolute;
+        top: 40%;
+        color: $white;
+        padding-left: 7.5%;
+        @include breakpoint(medium only) {
+            max-width: 80%;
+            top: 15%;
+        }
+        @include breakpoint(small only) {
+            max-width: 100%;
+            top: 15%;
+            padding-left: unset;
+            padding-left: 2.5%;
+            padding-right: 2.5%;
+            padding-top: .5rem;
+            padding-bottom: .5rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+        }
+    }
+}
+
+.bfg-formula {
+    .cell {
+        padding: 4rem;
+        @include breakpoint(small only) {
+            padding: 2rem 1rem;
+        }
+    }
+    h1 {
+        font-size: 2.8rem;
+        color: $primary-color;
+    }
+}
+
+.quote-hero {
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, .75),
+            rgba(0, 0, 0, .75)
+        ),
+        url('../img/fresh-salad.jpg') center center no-repeat;
+    background-size: cover;
+    text-align: right;
+    display: -webkit-flex; /* Safari */
+    display: flex;
+    -webkit-align-items: baseline;
+    align-items: baseline;
+    justify-content: left;
+    position: relative;
+    @include breakpoint(medium down) {
+        text-align: left;
+    }
+
+    .hero-section-text {
+        color: $white;
+        padding: 2rem;
+        @include breakpoint(medium down) {
+            position: unset;
+            padding: 2rem 1rem;
+        }
+        h1,h2,h3,h4,h5,h6,p {
+            color: $white;
+            text-shadow: 1px 1px 2px $black;
+        }
+        p {
+            font-size: 2.5rem;
+            @include breakpoint(small only) {
+                font-size: 2rem;
+            }
+        }
+        .signature {
+            font-family: 'Poppins', sans-serif;
+        }
+        .button.hollow {
+            border: 2px solid $white;
+            color: $white;
+            @include breakpoint(small only) {
+                width: 100%;
+            }
+            &:hover {
+                border: 2px solid $white;
+                background-color: $white;
+                color: $dark-gray;
+            }
+        }
+    }
+}

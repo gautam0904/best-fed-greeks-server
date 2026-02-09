@@ -1,0 +1,443 @@
+<script type="text/javascript">
+	window.MENU_BUILDER_CONFIG = <?=json_encode($config)?>
+</script>
+<div class="ui active dimmer loading-mask">
+    <div class="ui loader"></div>
+  </div>
+<div class="ui modal print-only-available-for-week-view">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Error
+  </div>
+  <div>
+  	<h4>Print only available for week view. Please click on the "Week" button at the top to print.</h4>
+  </div>
+</div>
+
+<div class="ui modal entire-week-past-cutoff-date">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Error
+  </div>
+  <div>
+    <h4>You cannot add to this week as it is past the cutoff date. Please note the cutoff time is Tuesday at 9 PM the week before a menu week.</h4>
+  </div>
+</div>
+
+<div class="ui modal unable-to-edit-houses-menu">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Error
+  </div>
+  <div>
+    <h4>You cannot edit this houses menu.</h4>
+  </div>
+</div>
+
+<div class="ui modal day-past-cutoff-date coupled-modal">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Error
+  </div>
+  <div>
+    <h4>The selected date is past the cutoff date. Please pick a date that is before the cutoff date.</h4>
+  </div>
+</div>
+
+<div class="ui modal quick-add-only-available-for-week-view">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Error
+  </div>
+  <div>
+    <h4>Quick Add is only available for week view. Please click on the "Week" button at the top to use the Quick Menu Builder.</h4>
+  </div>
+</div>
+
+<div class="ui modal cannot-remove-approved-dish coupled-modal">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Error
+  </div>
+  <div>
+    <h4>You cannot remove a dish that has already been approved.</h4>
+  </div>
+</div>
+
+<div class="ui modal generic-message-modal info">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Title
+  </div>
+  <div>
+    <h4 class="message">Message</h4>
+  </div>
+</div>
+
+<div class="ui modal change-house-modal">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Select a House
+  </div>
+  <div class="content">
+   <div class="ui selection dropdown house-dropdown">
+     <i class="dropdown icon"></i>
+     <div class="default text">House</div>
+     <div class="menu">
+     </div>
+   </div>
+  </div>
+</div>
+
+<div class="ui modal copy-menu-dishes-modal">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Copy Menu Dishes
+  </div>
+  <div class="content">
+   <div class="copy-from-date-label"></div><br/>
+   <div class="ui selection dropdown copy-to-house-dropdown">
+     <i class="dropdown icon"></i>
+     <div class="default text">House</div>
+     <div class="menu">
+     </div>
+   </div><br/>
+   <div class='copy-to-date-label'><b>Copy To:</b></div>
+   <input type="text" class="datepicker">
+   <br/>
+   <br/>
+   <div class="ui positive ok button copy-button">
+      <i class="checkmark icon"></i>
+      Copy
+    </div>
+  </div>
+</div>
+
+<div class="ui modal choose-recipe-category-modal coupled-modal">
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Choose a recipe category
+  </div>
+  <div class="content">
+   <div class="ui selection dropdown recipe-category-dropdown">>
+     <i class="dropdown icon"></i>
+     <div class="default text">Recipe Category</div>
+     <div class="menu">
+     </div>
+   </div>
+  </div>
+</div>
+
+<div class="ui modal fullscreen-modal quick-add-modal coupled-modal">
+  <div class="ui dimmer quick-add-loader">
+    <div class="ui loader"></div>
+  </div>
+  <i style="right:0; top:0; color: white" class="close icon"></i>
+  <div class="header">
+    Quick Menu Builder
+  </div>
+  <h2 class="quick-add-week"></h2>
+  <div class="scrolling content quick-builder-grid">
+    <div class="ui celled grid">
+      <div class="row">
+        <div class="column one wide header">
+          <div class="column"></div>
+        </div>
+        <div class="column fifteen wide header">
+          <div class="ui grid">
+            <div class="four column row">
+              <div class="column">Breakfast</div>
+              <div class="column">Lunch</div>
+              <div class="column">Dinner</div>
+              <div class="column">Brunch</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">MON</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">TUE</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">WED</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">THU</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">FRI</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">SAT</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row dow">
+        <div class="column one wide header">
+          <div class="column">SUN</div>
+        </div>
+        <div class="column fifteen wide">
+          <div class="ui internally celled grid">
+            <div class="four column row">
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+              <div class="column meal-cell"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ui modal meal-time-modal">
+  <div class="header">
+    Choose a meal time
+  </div>
+  <div class="content">
+	<div class="ui selection dropdown meal-time-options">>
+	  <i class="dropdown icon"></i>
+	  <div class="default text">Meal Time</div>
+	  <div class="menu">
+	  </div>
+	</div>
+  </div>
+</div>
+
+<div class="ui modal approve-modal">
+  <div class="ui icon header">
+    <i class="thumbs up icon"></i>
+    Approve Selected Dates?
+  </div>
+  <div class="content">
+    <p>Do you want to approve the selected dates?</p>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+<div class="ui modal deny-modal">
+  <div class="ui icon header">
+    <i class="thumbs down icon"></i>
+    Deny Selected Dates?
+  </div>
+  <div class="content">
+    <p>Do you want to deny the selected dates?</p>
+    <label>Reason:</label>
+    <br/>
+    <textarea style="width:400px; height: 150px">
+    </textarea>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+<div class="ui modal submit-menu-modal">
+  <div class="ui icon header">
+    <i class="thumbs up icon"></i>
+    Submit menu?
+  </div>
+  <div class="content">
+    <p>Do you want to submit this weeks menu?</p>
+  </div>
+  <div class="actions">
+    <div class="ui positive ok button">
+      <i class="checkmark icon"></i>
+      Yes
+    </div>
+    <div class="ui negative cancel button">
+      <i class="remove icon"></i>
+      No
+    </div>
+  </div>
+</div>
+
+<div class="ui modal view-event-modal recipe-modal">
+  <i style="right:0; top:0; color: red" class="close icon"></i>
+  <div class="ui icon header recipe-name">
+    Recipe
+  </div>
+  <div class="content">
+  </div>
+    <div class="actions">
+    <div class="ui positive view-recipe fluid button">
+      <i class="checkmark icon"></i>
+      View Recipe
+    </div>
+    <div class="ui negative remove-event fluid button">
+      <i class="remove icon"></i>
+      Remove Recipe
+    </div>
+  </div>
+</div>
+
+<!-- Main Menu -->
+<?php if(!$calendar_only): ?>
+  <div class="layout-row min-size">
+  <?=$this->makeLayoutPartial('mainmenu') ?>
+  </div>
+<?php endif ?>
+
+<div class="menu-builder-wrapper two column stackable ui grid">
+  <!-- Sidebar Starts -->
+  <div class="column four wide">
+    <div class="sidebar-container">
+      <div class="ui floating multiple dropdown labeled icon primary button category-dropdown">
+  			<i class="filter icon"></i>
+  			<span class="text">Filter Categories</span>
+  			<div class="menu">
+  				<div class="ui icon search input">
+  					<i class="search icon"></i>
+  					<input type="text" placeholder="Search categories...">
+  				</div>
+				<div class="divider"></div>
+				<div class="scrolling menu">
+				</div>
+			</div>
+  		</div>
+		<br/>
+    <!-- Search Container Starts --> 
+		<div class="ui icon input search-container">
+			<input type="text" placeholder="Search...">
+			<i class="search icon"></i>
+		</div>
+    <!-- Recipe Scroll Container Start -->
+		<div class="recipe-scroll-container">
+			<div class="recipe-container">
+			</div>
+			<div class="page-load-status">
+			  <div class="loader-ellips infinite-scroll-request">
+			    <span class="loader-ellips__dot"></span>
+			    <span class="loader-ellips__dot"></span>
+			    <span class="loader-ellips__dot"></span>
+			    <span class="loader-ellips__dot"></span>
+			  </div>
+			  <hr />
+			  <p class="infinite-scroll-last">End Of Recipes</p>
+			  <hr />
+			</div>
+			<button class="view-more-button fluid ui green button">View More</button>
+		</div>
+    <!-- Calendar Legend Start -->
+    <div class="meal-type-legend-container">  
+      <h3>Meal Type Legend</h3>
+      <div class="ui list">
+        <div class="breakfast item">
+          <div class="content">
+            Breakfast
+          </div>
+        </div>
+        <div class="lunch item">
+          <div class="content">
+            Lunch
+          </div>
+        </div>
+        <div class="dinner item">
+          <div class="content">
+            Dinner
+          </div>
+        </div>
+        <div class="brunch item">
+          <div class="content">
+            Brunch
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="calendar-container column twelve wide">
+    <div class="calendar-grid-container">
+		<div id='calendar'></div>
+	</div>
+  </div>
+</div>

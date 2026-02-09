@@ -1,0 +1,26 @@
+title = "Blog Post"
+url = "/blog-post-old/:slug?/"
+layout = "default"
+is_hidden = 0
+
+[proBlogPost]
+slug = ":slug"
+searchpage = "blog"
+
+[proBlogCategories]
+parent = "blog"
+categoryPage = "blog"
+
+[proBlogTags]
+parent = "blog"
+TagPage = "blog"
+
+[proBlogArchive]
+parent = "blog"
+render = "specific"
+specific = "blog-post"
+
+[searchForm]
+resultPage = "blog"
+==
+{% component 'proBlogPost' %}
